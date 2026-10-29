@@ -120,6 +120,10 @@
   /* Cargo's own colours, fixed: the panel shows what a terminal really prints
      (bold green status verb, default foreground for the rest), not the page palette. */
   #term { color: #d0cfcc; }
+  /* Scrollback opens up once the replay has finished. */
+  #term.done { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / .14) transparent; }
+  #term.done::-webkit-scrollbar-track { background: transparent; }
+  #term.done::-webkit-scrollbar-thumb { border-color: transparent; background-clip: padding-box; }
   .ansi-green { color: #33d17a; font-weight: 700; }
   .ansi-dim   { color: #5e5c64; }
   .term-line { opacity: 0; transform: translateY(3px); }

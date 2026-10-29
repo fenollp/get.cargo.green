@@ -159,16 +159,22 @@
   const CG = window.CG || { lines: [], crates: 0, wall: 0 };
   const L = CG.lines;
 
-  const caret = document.createElement('div');
-  caret.innerHTML = '<span class="ansi-dim">$ </span><span class="caret"></span>';
-  caret.className = 'term-line in';
-
   const span = (cls, text) => {
     const s = document.createElement('span');
     if (cls) s.className = cls;
     s.textContent = text;
     return s;
   };
+
+  // Once the replay is over, the prompt comes back and the same command is typed
+  // again, key by key, as if someone were about to run it a second time. The fresh
+  // target dir only mattered for the recording, so it isn't retyped.
+  const command = ((L.find(([, k]) => k === 'cmd') || [])[2] || '')
+    .replace(/^\$ /, '').replace('CARGO_TARGET_DIR=$(mktemp -d) ', '');
+  const prompt = document.createElement('div');
+  prompt.className = 'term-line whitespace-pre in';
+  const typed = document.createElement('span');
+  prompt.append(span('ansi-dim', '$ '), typed, span('caret', ''));
 
   // Cargo prints its status verb in bold green and the rest of the line in the
   // terminal's default foreground; the replay reproduces exactly that, so the
@@ -201,11 +207,28 @@
   };
   setStats(0, 0);
 
+  // Hand the panel over to the visitor: scrollable, like a terminal's scrollback.
+  function finish() {
+    term.classList.add('done');
+    term.appendChild(prompt);
+    term.scrollTop = term.scrollHeight;
+  }
+
+  function typeCommand() {
+    let n = 0;
+    const key = () => {
+      typed.textContent = command.slice(0, ++n);
+      if (n < command.length) setTimeout(key, 45 + Math.random() * 90);
+    };
+    setTimeout(key, 700);
+  }
+
   function renderAll() {
     term.innerHTML = '';
     L.forEach(([, k, t]) => term.appendChild(lineNode(k, t, true)));
-    term.scrollTop = term.scrollHeight;
     setStats(CG.crates, CG.wall);
+    typed.textContent = command;
+    finish();
   }
 
   function play() {
@@ -232,8 +255,8 @@
       if (i < L.length || elapsed < CG.wall) {
         requestAnimationFrame(frame);
       } else {
-        term.appendChild(caret);
-        term.scrollTop = term.scrollHeight;
+        finish();
+        typeCommand();
       }
     };
     requestAnimationFrame(frame);
