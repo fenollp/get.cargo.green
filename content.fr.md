@@ -20,7 +20,7 @@ links:
   - Installer | #use-install
   - Fonctionnement | #how
   - Sécurité | #security
-  - Configuration | #config
+  - Docs | /getting-started/
   - Entreprise | #enterprise
   - Tarifs | #pricing
 
@@ -120,7 +120,7 @@ envoyer ou faire expirer.
 
 ## install
 heading: Une installation. Un mot de plus.
-link: Documentation d'installation complète | https://github.com/fenollp/supergreen#installation
+link: Documentation d'installation complète | /installation/
 default_tab: build
 
 `cargo green` est un plugin cargo. Vos commandes, votre `Cargo.toml` et votre CI ne changent pas.
@@ -290,7 +290,7 @@ Pour les équipes sous `nix`. Le cache vit dans un cache binaire Nix, toujours p
 
 ## security
 heading: Compiler un crate ne devrait pas lui livrer votre {machine}.
-link: Lire le modèle de sécurité | https://github.com/fenollp/supergreen#security
+link: Lire le modèle de sécurité | /security/
 limits_heading: Ce que le bac à sable ne couvre pas
 limits_intro: Il désamorce les attaques courantes sur la chaîne d'approvisionnement, pas toutes :
 
@@ -352,11 +352,11 @@ points:
 
 ## config
 heading: Fonctionne par défaut. Configurable au besoin.
-link: Référence complète | https://github.com/fenollp/supergreen#configuration
+link: Référence complète | /configuration/
 reference_title: Chaque option, documentée
 reference_body: Chaque réglage est documenté avec sa valeur par défaut, un exemple et sa variable d'environnement.
 reference_cta: Lire la référence de configuration
-reference_href: https://github.com/fenollp/supergreen#configuration
+reference_href: /configuration/
 
 Définissez les options dans `[package.metadata.green]` de `Cargo.toml`, ou avec les variables
 d'environnement `$CARGOGREEN_*`. Les variables d'environnement sont prioritaires, ce qui convient à
@@ -364,7 +364,7 @@ la CI.
 
 ### Cache et partage
 icon: database
-href: https://github.com/fenollp/supergreen#caching
+href: /caching/
 chips:
   - cache-images
   - cache-from-images
@@ -375,7 +375,7 @@ Où les crates en cache sont lus et écrits, pour que votre équipe, les forks e
 
 ### Moteur de build
 icon: split
-href: https://github.com/fenollp/supergreen#cargogreen_runner
+href: /configuration/#cargogreen_runner
 chips:
   - runner
   - $DOCKER_HOST
@@ -385,7 +385,7 @@ Quel moteur compile (`docker`, `podman` ou Nix) et sur quelle machine.
 
 ### Environnement de build
 icon: box
-href: https://github.com/fenollp/supergreen#cargogreen_base_image
+href: /configuration/#cargogreen_base_image
 chips:
   - base-image
   - deps.<crate>.network
@@ -397,7 +397,7 @@ Avec quoi chaque crate est compilé : image de base, paquets système, composan
 
 ### Diagnostic
 icon: scroll-text
-href: https://github.com/fenollp/supergreen#cargogreen_log
+href: /configuration/#cargogreen_log
 chips:
   - $CARGOGREEN_LOG
   - $CARGOGREEN_LOG_PATH
@@ -407,7 +407,7 @@ Les journaux, et les réglages exacts utilisés par `cargo green`, pour quand un
 
 ### Artefacts et provenance
 icon: file-output
-href: https://github.com/fenollp/supergreen#cargogreen_final_path
+href: /configuration/#cargogreen_final_path
 chips:
   - final-path
 
@@ -584,7 +584,7 @@ vérification du cache peut prendre plus de temps que la compilation. `cargo-che
 toutes les dépendances dans une seule couche Docker : une mise à jour les recompile toutes.
 cargo-green compile chaque crate dans une étape isolée et figée : les clés correspondent d'une
 machine à l'autre, le cache est par crate, et une correspondance partielle fait quand même gagner
-du temps. Voir la [comparaison](https://github.com/fenollp/supergreen#alternatives) complète dans
+du temps. Voir la [comparaison](/alternatives/) complète dans
 le README.
 
 ### BuildKit ou Nix ?
@@ -647,12 +647,14 @@ links:
 
 ### Docs
 links:
-  - Configuration | https://github.com/fenollp/supergreen#configuration
-  - Exécution distante | https://github.com/fenollp/supergreen#remote-execution
-  - Cache | https://github.com/fenollp/supergreen#caching
-  - Travailler hors ligne | #offline
+  - Premiers pas (en anglais) | /getting-started/
+  - Commandes | /commands/
+  - Configuration | /configuration/
+  - Exécution distante | /remote-execution/
+  - Cache | /caching/
+  - Travailler hors ligne | /working-offline/
   - Sécurité | #security
-  - Alternatives | https://github.com/fenollp/supergreen#alternatives
+  - Alternatives | /alternatives/
 
 ### Entreprise
 links:
