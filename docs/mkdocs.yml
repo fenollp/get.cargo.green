@@ -1,0 +1,103 @@
+# Material for MkDocs config of the docs pages. ./docs.py copies it next to the composed pages,
+# fills in the Commands and Reference entries of nav, and renders with the pinned Material image.
+# Pages land at the site's root, next to the landing page: cargo.green/build is `cargo green build`.
+
+site_name: cargo green
+site_url: https://get.cargo.green/
+site_description: Documentation of cargo green, the cached, sandboxed and remote-ready Rust builder.
+repo_url: https://github.com/fenollp/supergreen
+repo_name: fenollp/supergreen
+edit_uri: ""
+copyright: >-
+  © 2026 cargo.green · CLI licensed AGPL-3.0 ·
+  Command references come from <a href="https://doc.rust-lang.org/cargo/">the Cargo Book</a>
+  and <a href="https://doc.rust-lang.org/clippy/">the Clippy Book</a> (MIT OR Apache-2.0) ·
+  cargo green is not affiliated with the Rust Foundation or the Rust Project.
+
+docs_dir: src
+site_dir: site
+use_directory_urls: true
+strict: true
+
+validation:
+  links:
+    anchors: warn
+
+theme:
+  name: material
+  custom_dir: overrides
+  font: false             # self-hosted, from the landing page's assets/fonts.css
+  logo: assets/docs/logo.svg
+  favicon: assets/docs/logo.svg
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+    # Dark first, like the landing page. Both pages share the visitor's choice (overrides/main.html).
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light theme
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark theme
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.tracking
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.tabs.link
+
+extra_css:
+  - assets/docs/green.css
+extra_javascript:
+  - assets/docs/green.js
+
+plugins:
+  - search
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+
+nav:
+  - Get started:
+      - getting-started.md
+      - installation.md
+      - Guides:
+          - guides/github.md
+          - guides/company.md
+          - guides/remote.md
+          - guides/untrusted-code.md
+          - guides/containerfile.md
+  - Commands:
+      - Overview: commands.md
+      # commands: filled in by docs.py, one page per subcommand main.rs handles
+  - Reference:
+      # reference: filled in by docs.py, one page per section of supergreen's README

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {#- The landing page's self-hosted fonts: the docs are published next to it. -#}
+  <link rel="stylesheet" href="{{ base_url }}/assets/fonts.css">
+  <script>
+    /* One theme for the whole site: the landing page keeps the visitor's choice in
+       localStorage.theme ("light" or "dark", else the OS preference). Hand it to Material
+       before it paints; assets/docs/green.js writes Material's toggles back to it. */
+    (function () {
+      var t;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      var light = t === 'light';
+      __md_set('__palette', { index: light ? 1 : 0,
+        color: { scheme: light ? 'default' : 'slate', primary: 'custom', accent: 'custom' } });
+    })();
+  </script>
+{% endblock %}
