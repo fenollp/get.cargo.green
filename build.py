@@ -557,6 +557,50 @@ def render_how(how: Block, hits: Block, engines: Block) -> str:
 </section>"""
 
 
+def render_security(security: Block, offline: Block) -> str:
+    """The sandbox: what each build step can't do, what it doesn't cover, then building offline."""
+    cards = "".join(f"""<div class="reveal glass glass-hover rounded-2xl p-7">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-moss-400/20 bg-moss-500/10">{icon(c.get('icon'), 'h-5 w-5 text-moss-400')}</div>
+        <h3 class="mt-5 font-display text-lg font-semibold text-white">{esc(c.name)}</h3>
+        {prose(c, 'mt-2.5 text-[14.5px] leading-relaxed text-slate-400')}
+      </div>""" for c in security.items)
+
+    limits = "".join(f'<li class="flex gap-3 text-[14px] text-slate-400">'
+                     f'{icon("dot", "h-[18px] w-[18px] shrink-0 text-slate-500")}<span>{inline(p)}</span></li>'
+                     for p in security.list("limits"))
+
+    steps = "".join(f'<li class="flex gap-3 text-[14px] text-slate-400">'
+                    f'{icon("check", "mt-0.5 h-[18px] w-[18px] shrink-0 text-moss-400")}<span>{inline(p)}</span></li>'
+                    for p in offline.list("points"))
+
+    return f"""<section id="security" class="relative scroll-mt-8 pt-16 pb-24 sm:pt-20 sm:pb-32">
+  <span id="offline" class="absolute top-0 scroll-mt-8" aria-hidden="true"></span>
+  <div class="mx-auto max-w-screen px-6">
+    {section_head(security, "security")}
+    <div class="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">{cards}</div>
+    <div class="mt-8 grid gap-5 lg:grid-cols-[1fr_1fr]">
+      <div class="reveal glass rounded-2xl p-8">
+        <div class="flex items-center gap-3">{icon('triangle-alert', 'h-5 w-5 text-slate-400')}
+          <h3 class="font-display text-lg font-semibold text-white">{esc(security.get('limits_heading'))}</h3>
+        </div>
+        <p class="mt-3 text-[14.5px] leading-relaxed text-slate-400">{inline(security.get('limits_intro'))}</p>
+        <ul class="mt-6 space-y-3">{limits}</ul>
+      </div>
+      <div class="reveal glass rounded-2xl p-8">
+        <div class="flex items-center gap-3">{icon(offline.get('icon'), 'h-5 w-5 text-moss-400')}
+          <h3 class="font-display text-lg font-semibold text-white">{anchor('offline', esc(offline.get('heading')))}</h3>
+        </div>
+        {prose(offline, 'mt-3 text-[14.5px] leading-relaxed text-slate-400')}
+        <div class="theme-dark mt-6 rounded-xl border border-white/[0.08] bg-[#070A0E]/90">
+          <pre class="overflow-x-auto px-4 py-4 font-mono text-[12px] leading-[1.85] text-slate-300 sm:text-[12.5px]"><code>{highlight(offline.code, offline.lang)}</code></pre>
+        </div>
+        <ul class="mt-6 space-y-3">{steps}</ul>
+      </div>
+    </div>
+  </div>
+</section>"""
+
+
 def render_config(config: Block) -> str:
     cards = []
     for c in config.items:
@@ -789,7 +833,8 @@ def content(lang: str) -> dict[str, Block]:
     sections = parse(source.read_text(encoding="utf-8"))
 
     required = ["meta", "nav", "hero", "registries", "problem", "answer", "ci",
-                "install", "commands", "how", "hits", "engines", "config", "enterprise",
+                "install", "commands", "how", "hits", "engines", "security", "offline",
+                "config", "enterprise",
                 "pricing", "table", "faq", "cta", "footer", "ui"]
     missing = [name for name in required if name not in sections]
     if missing:
@@ -810,6 +855,7 @@ def render_body(lang: str, S: dict[str, Block], replay: dict) -> str:
         render_problem(S["problem"], S["answer"], S["ci"]),
         render_install(S["install"], S["commands"], ui),
         render_how(S["how"], S["hits"], S["engines"]),
+        render_security(S["security"], S["offline"]),
         render_config(S["config"]),
         render_enterprise(S["enterprise"]),
         render_pricing(S["pricing"], S["table"], ui),

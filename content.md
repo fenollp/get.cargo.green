@@ -69,6 +69,7 @@ links:
   - Why | #problem
   - Install | #use-install
   - How it works | #how
+  - Security | #security
   - Configuration | #config
   - Enterprise | #enterprise
   - Pricing | #pricing
@@ -245,8 +246,9 @@ cargo green supergreen push
   env:
     CARGOGREEN_CACHE_IMAGES: docker-image://ghcr.io/acme/api
 
-# Warm the cache for offline / air-gapped runners
-- run: cargo green supergreen sync
+# Fetch while online, build offline
+- run: cargo green fetch
+- run: cargo green build --frozen
 ```
 
 ## commands
@@ -263,8 +265,8 @@ desc: Show the settings in use
 ### cargo green supergreen doc
 desc: Explain each setting
 
-### cargo green supergreen sync
-desc: Download everything for offline builds
+### cargo green supergreen doctor
+desc: Diagnose the setup, runner and builder
 
 <!--### cargo green supergreen push-->
 <!--desc: Push the shared cache, all tags-->
@@ -332,6 +334,65 @@ config: runner = "nix"
 
 For teams on `nix`. Cache lives in a Nix binary cache, still per crate.
 
+## security
+heading: Building a crate shouldn't hand it your {laptop}.
+link: Read the security model | https://github.com/fenollp/supergreen#security
+limits_heading: What the sandbox doesn't cover
+limits_intro: It takes the sting out of common supply chain attacks, not out of everything:
+
+Build scripts and procedural macros run code, yours and your dependencies'. Plain `cargo` runs it
+as you, with your files, your secrets and your network. `cargo green` runs each `rustc` call and
+build script in a sandboxed build step instead, so a compromised or typosquatted crate can't read
+your credentials, phone home or tamper with other packages while it builds.
+
+limits:
+  - What you run isn't sandboxed: `cargo green run`, `test` and `bench` execute what was built.
+  - `rustdoc` and `clippy-driver` run on your machine, with the proc-macros they expand.
+  - A project's own `[package.metadata.green]` is trusted: read it before building code you didn't write.
+  - Cached results are trusted: only use caches that people you trust can write.
+  - These are containers, not virtual machines: the kernel is shared.
+
+### No network
+icon: wifi-off
+
+Compilation and build scripts run with `--network=none`. Grant it to the few dependencies that
+need it, by name and version.
+
+### No access to your home
+icon: folder-lock
+
+A step sees the toolchain and what it mounts: not your SSH keys, not your registry tokens, not the
+rest of your environment.
+
+### Read-only sources
+icon: lock
+
+Only outputs come back, into `target/`. No build script can modify your sources, your
+`$CARGO_HOME`, your toolchain or another crate.
+
+### Pinned and replayable
+icon: fingerprint
+
+Images are locked by digest, crate archives checked against their SHA-256, git dependencies added
+at their locked commit. Every build is a Containerfile you can read and replay.
+
+## offline
+icon: plane
+heading: Working offline
+
+Fetch while online, then build on a plane, in a train or behind an air gap.
+
+```sh
+cargo green fetch
+cargo green fetch --target aarch64-unknown-linux-gnu
+cargo green build --target aarch64-unknown-linux-gnu --offline
+```
+
+points:
+  - `fetch` pulls your crates, your git dependencies and the base each build starts from
+  - Cross compiling? Fetch once per `--target`: each has a base with its own `std`
+  - Offline or not, build steps never touch the network unless you allow it
+
 ## config
 heading: Works by default. Configurable when needed.
 link: Full reference | https://github.com/fenollp/supergreen#configuration
@@ -369,12 +430,12 @@ icon: box
 href: https://github.com/fenollp/supergreen#cargogreen_base_image
 chips:
   - base-image
-  - with-network
+  - deps.<crate>.network
   - components
   - add.apt
   - add.apk
 
-What each crate compiles with: base image, system packages, toolchain components, network access.
+What each crate compiles with: base image, system packages, toolchain components, and which dependencies may reach the network.
 
 ### Diagnostics
 icon: scroll-text
@@ -574,8 +635,9 @@ branch that bumps a dependency still reuses everything else.
 
 ### Can it build without network access?
 
-Yes. `cargo green supergreen sync` downloads every image and crate up front; builds then need no
-network. Air-gapped setups are supported on Enterprise.
+Yes. `cargo green fetch` downloads your crates, git dependencies and base images up front; then
+`cargo green build --offline` needs no network. Build steps never get network access anyway,
+unless you grant it to a dependency. Air-gapped setups are supported on Enterprise.
 
 ### What is free?
 
@@ -621,13 +683,15 @@ links:
   - Configuration | https://github.com/fenollp/supergreen#configuration
   - Remote execution | https://github.com/fenollp/supergreen#remote-execution
   - Caching | https://github.com/fenollp/supergreen#caching
+  - Working offline | #offline
+  - Security | #security
   - Alternatives | https://github.com/fenollp/supergreen#alternatives
 
 ### Company
 links:
   - GitHub | https://github.com/fenollp/supergreen
   - Contact sales | mailto:sales@cargo.green
-  - Security | #enterprise
+  - Security | #security
   - Status | #
 
 ## ui
