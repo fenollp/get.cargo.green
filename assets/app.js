@@ -231,13 +231,22 @@
     finish();
   }
 
+  // The replay's clock only runs on frames the visitor can see. Browsers throttle
+  // hidden tabs (Firefox keeps firing frames there, just slower), so measuring from a
+  // start time would have a background tab play the whole build unseen, and show it
+  // already over, scrolled to the end, once looked at. Each frame advances the clock by
+  // at most MAX_STEP: a hidden tab or a stalled frame pauses the replay instead.
+  const MAX_STEP = 0.5;
+
   function play() {
     term.innerHTML = '';
-    const started = performance.now();
+    let last = null, elapsed = 0;
     let i = 0, crates = 0;
 
-    const frame = () => {
-      const elapsed = (performance.now() - started) / 1000;
+    const frame = (now) => {
+      if (document.hidden) { last = null; requestAnimationFrame(frame); return; }
+      if (last !== null) elapsed += Math.min((now - last) / 1000, MAX_STEP);
+      last = now;
 
       // Several crates can share a timestamp; emit every line that is now due.
       while (i < L.length && L[i][0] <= elapsed) {
@@ -265,13 +274,18 @@
   if (reduced) {
     renderAll();
   } else {
-    // Start the replay once, when the hero is on screen.
-    let played = false;
+    // Start the replay once, when the hero is on screen in a tab that is being looked at.
+    let played = false, onScreen = false;
+    const start = () => {
+      if (played || !onScreen || document.hidden) return;
+      played = true;
+      setTimeout(play, 350);
+    };
     const heroObs = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting && !played) { played = true; setTimeout(play, 350); }
-      });
+      entries.forEach(e => { onScreen = e.isIntersecting; });
+      start();
     }, { threshold: 0.25 });
     heroObs.observe(term);
+    document.addEventListener('visibilitychange', start);
   }
 })();
