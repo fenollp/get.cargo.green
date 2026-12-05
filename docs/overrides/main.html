@@ -17,3 +17,22 @@
     })();
   </script>
 {% endblock %}
+
+{#- The landing page's backdrop: emerald bloom, engineering grid, film grain. -#}
+{% block header %}
+  <div class="bg-stage" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-grain" aria-hidden="true"></div>
+  {{ super() }}
+{% endblock %}
+
+{#- The sections are links in the header row (partials/header.html), not a row of their own. -#}
+{% block tabs %}{% endblock %}
+
+{#- An eyebrow over each page's title: where it sits in the nav. -#}
+{% block content %}
+  {% if page.ancestors %}
+    <p class="eyebrow">{{ page.ancestors | reverse | map(attribute="title") | join(" / ") }}</p>
+  {% endif %}
+  {{ super() }}
+{% endblock %}

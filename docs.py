@@ -315,7 +315,7 @@ def command_page(command: str, lock: dict, commands: set[str]) -> str:
         f"description: {yaml_str(fields.get('description', ''))}",
         "---",
         "",
-        f"# cargo green {command}",
+        f'# cargo <span class="hl">green</span> {command}',
         "",
         f'<p class="lede">{fields.get("lede", "")}</p>' if fields.get("lede") else "",
         "",
@@ -397,7 +397,7 @@ def compose(lock: dict) -> tuple[Path, list[str]]:
     cards = []
     for command in commands + ["supergreen"]:
         lede = front_matter((COMMANDS / f"{command}.md").read_text(encoding="utf-8"))[0].get("lede", "")
-        cards.append(f"-   [**`cargo green {command}`**]({command}.md)\n\n    ---\n\n    {lede}\n")
+        cards.append(f"-   [**`cargo green {command}`**]({command}.md)\n\n    {lede}\n")
     index = src / "commands.md"
     index.write_text(index.read_text(encoding="utf-8").replace(
         "{{ commands }}", '<div class="grid cards" markdown>\n\n' + "\n".join(cards) + "\n</div>"), encoding="utf-8")
