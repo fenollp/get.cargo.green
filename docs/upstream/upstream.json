@@ -1,0 +1,38 @@
+{
+  "supergreen": {
+    "repo": "https://github.com/fenollp/supergreen",
+    "commit": "0aae0bcbd40522522ce24f9eb139043591e6943d"
+  },
+  "handled": [
+    "supergreen",
+    "b",
+    "bench",
+    "build",
+    "c",
+    "check",
+    "clippy",
+    "d",
+    "doc",
+    "fetch",
+    "install",
+    "package",
+    "publish",
+    "r",
+    "run",
+    "rustc",
+    "rustdoc",
+    "t",
+    "test",
+    "update"
+  ],
+  "cargo": {
+    "repo": "https://github.com/rust-lang/cargo",
+    "tag": "0.101.0",
+    "rust": "1.100.1"
+  },
+  "clippy": {
+    "repo": "https://github.com/rust-lang/rust-clippy",
+    "tag": "rust-1.100.0"
+  },
+  "fetched": "2026-12-04"
+}

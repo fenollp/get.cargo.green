@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {#- The landing page's self-hosted fonts: the docs are published next to it. -#}
+  <link rel="stylesheet" href="{{ base_url }}/assets/fonts.css">
+  <script>
+    /* One theme for the whole site: the landing page keeps the visitor's choice in
+       localStorage.theme ("light" or "dark", else the OS preference). Hand it to Material
+       before it paints; assets/docs/green.js writes Material's toggles back to it. */
+    (function () {
+      var t;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      var light = t === 'light';
+      __md_set('__palette', { index: light ? 1 : 0,
+        color: { scheme: light ? 'default' : 'slate', primary: 'custom', accent: 'custom' } });
+    })();
+  </script>
+{% endblock %}
+
+{#- The landing page's backdrop: emerald bloom, engineering grid, film grain. -#}
+{% block header %}
+  <div class="bg-stage" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-grain" aria-hidden="true"></div>
+  {{ super() }}
+{% endblock %}
+
+{#- The sections are links in the header row (partials/header.html), not a row of their own. -#}
+{% block tabs %}{% endblock %}
+
+{#- An eyebrow over each page's title: where it sits in the nav. -#}
+{% block content %}
+  {% if page.ancestors %}
+    <p class="eyebrow">{{ page.ancestors | reverse | map(attribute="title") | join(" / ") }}</p>
+  {% endif %}
+  {{ super() }}
+{% endblock %}

@@ -1,11 +1,19 @@
 OUT ?= ./index.html
 
 .DEFAULT_GOAL := all
-.PHONY: all debug record clean help
+.PHONY: all debug record docs docs-fetch clean help
 
 ## all: build ./index.html from content.md and content.fr.md (default)
 all: Makefile content.md content.fr.md build.py assets/theme.css assets/app.js assets/tailwind.config.js assets/replay.json
 	./build.py --out $(OUT)
+
+## docs: render the docs pages (/build, /configuration, /guides/...) next to index.html; needs docker
+docs:
+	./docs.py build
+
+## docs-fetch: refresh docs/upstream/ from supergreen's main and cargo's latest stable tag
+docs-fetch:
+	./docs.py fetch
 
 ## record: re-record the hero terminal replay by running the build for real
 record:

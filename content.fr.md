@@ -19,7 +19,8 @@ links:
   - Pourquoi | #problem
   - Installer | #use-install
   - Fonctionnement | #how
-  - Configuration | #config
+  - Sécurité | #security
+  - Docs | /getting-started/
   - Entreprise | #enterprise
   - Tarifs | #pricing
 
@@ -119,7 +120,7 @@ envoyer ou faire expirer.
 
 ## install
 heading: Une installation. Un mot de plus.
-link: Documentation d'installation complète | https://github.com/fenollp/supergreen#installation
+link: Documentation d'installation complète | /installation/
 default_tab: build
 
 `cargo green` est un plugin cargo. Vos commandes, votre `Cargo.toml` et votre CI ne changent pas.
@@ -199,8 +200,9 @@ cargo green supergreen push
   env:
     CARGOGREEN_CACHE_IMAGES: docker-image://ghcr.io/acme/api
 
-# Préchauffez le cache pour les runners hors ligne / isolés
-- run: cargo green supergreen sync
+# Téléchargez en ligne, compilez hors ligne
+- run: cargo green fetch
+- run: cargo green build --frozen
 ```
 
 ## commands
@@ -217,8 +219,8 @@ desc: Affiche les réglages utilisés
 ### cargo green supergreen doc
 desc: Explique chaque réglage
 
-### cargo green supergreen sync
-desc: Télécharge tout pour compiler hors ligne
+### cargo green supergreen doctor
+desc: Diagnostique l'installation, le runner et le builder
 
 <!--### cargo green supergreen push-->
 <!--desc: Publie le cache partagé, tous les tags-->
@@ -286,13 +288,75 @@ config: runner = "nix"
 
 Pour les équipes sous `nix`. Le cache vit dans un cache binaire Nix, toujours par crate.
 
+## security
+heading: Compiler un crate ne devrait pas lui livrer votre {machine}.
+link: Lire le modèle de sécurité | /security/
+limits_heading: Ce que le bac à sable ne couvre pas
+limits_intro: Il désamorce les attaques courantes sur la chaîne d'approvisionnement, pas toutes :
+
+Les build scripts et les proc-macros exécutent du code, le vôtre et celui de vos
+dépendances. `cargo` seul l'exécute en votre nom, avec vos fichiers, vos secrets et votre réseau.
+`cargo green` exécute chaque appel à `rustc` et chaque build script dans une étape isolée : un
+crate compromis ou usurpé ne peut ni lire vos identifiants, ni appeler l'extérieur, ni altérer
+d'autres paquets pendant sa compilation.
+
+limits:
+  - Ce que vous exécutez n'est pas isolé : `cargo green run`, `test` et `bench` lancent ce qui a été compilé.
+  - `rustdoc` et `clippy-driver` tournent sur votre machine, avec les proc-macros qu'ils développent.
+  - Le `[package.metadata.green]` d'un projet fait foi : lisez-le avant de compiler du code qui n'est pas le vôtre.
+  - Les résultats en cache font foi : n'utilisez que des caches où seules des personnes de confiance écrivent.
+  - Ce sont des conteneurs, pas des machines virtuelles : le noyau est partagé.
+
+### Pas de réseau
+icon: wifi-off
+
+La compilation et les build scripts tournent avec `--network=none`. Accordez-le aux rares
+dépendances qui en ont besoin, par nom et par version.
+
+### Pas d'accès à votre dossier personnel
+icon: folder-lock
+
+Une étape ne voit que la toolchain et ce qu'elle monte : ni vos clés SSH, ni vos jetons de
+registre, ni le reste de votre environnement.
+
+### Sources en lecture seule
+icon: lock
+
+Seuls les résultats reviennent, dans `target/`. Aucun build script ne peut modifier vos
+sources, votre `$CARGO_HOME`, votre toolchain ni un autre crate.
+
+### Épinglé et rejouable
+icon: fingerprint
+
+Les images sont verrouillées par empreinte, les archives de crates vérifiées par SHA-256, les
+dépendances git ajoutées à leur commit verrouillé. Chaque build est un Containerfile que vous
+pouvez lire et rejouer.
+
+## offline
+icon: plane
+heading: Travailler hors ligne
+
+Téléchargez tant que vous êtes en ligne, puis compilez dans l'avion, dans le train ou derrière un
+réseau isolé.
+
+```sh
+cargo green fetch
+cargo green fetch --target aarch64-unknown-linux-gnu
+cargo green build --target aarch64-unknown-linux-gnu --offline
+```
+
+points:
+  - `fetch` récupère vos crates, vos dépendances git et la base de départ de chaque build
+  - Compilation croisée ? Un `fetch` par `--target` : chacune a sa base, avec sa propre `std`
+  - En ligne ou non, les étapes de build n'ont jamais accès au réseau, sauf si vous l'autorisez
+
 ## config
 heading: Fonctionne par défaut. Configurable au besoin.
-link: Référence complète | https://github.com/fenollp/supergreen#configuration
+link: Référence complète | /configuration/
 reference_title: Chaque option, documentée
 reference_body: Chaque réglage est documenté avec sa valeur par défaut, un exemple et sa variable d'environnement.
 reference_cta: Lire la référence de configuration
-reference_href: https://github.com/fenollp/supergreen#configuration
+reference_href: /configuration/
 
 Définissez les options dans `[package.metadata.green]` de `Cargo.toml`, ou avec les variables
 d'environnement `$CARGOGREEN_*`. Les variables d'environnement sont prioritaires, ce qui convient à
@@ -300,7 +364,7 @@ la CI.
 
 ### Cache et partage
 icon: database
-href: https://github.com/fenollp/supergreen#caching
+href: /caching/
 chips:
   - cache-images
   - cache-from-images
@@ -311,7 +375,7 @@ Où les crates en cache sont lus et écrits, pour que votre équipe, les forks e
 
 ### Moteur de build
 icon: split
-href: https://github.com/fenollp/supergreen#cargogreen_runner
+href: /configuration/#cargogreen_runner
 chips:
   - runner
   - $DOCKER_HOST
@@ -321,19 +385,19 @@ Quel moteur compile (`docker`, `podman` ou Nix) et sur quelle machine.
 
 ### Environnement de build
 icon: box
-href: https://github.com/fenollp/supergreen#cargogreen_base_image
+href: /configuration/#cargogreen_base_image
 chips:
   - base-image
-  - with-network
+  - deps.<crate>.network
   - components
   - add.apt
   - add.apk
 
-Avec quoi chaque crate est compilé : image de base, paquets système, composants de la toolchain, accès réseau.
+Avec quoi chaque crate est compilé : image de base, paquets système, composants de la toolchain, et quelles dépendances peuvent accéder au réseau.
 
 ### Diagnostic
 icon: scroll-text
-href: https://github.com/fenollp/supergreen#cargogreen_log
+href: /configuration/#cargogreen_log
 chips:
   - $CARGOGREEN_LOG
   - $CARGOGREEN_LOG_PATH
@@ -343,7 +407,7 @@ Les journaux, et les réglages exacts utilisés par `cargo green`, pour quand un
 
 ### Artefacts et provenance
 icon: file-output
-href: https://github.com/fenollp/supergreen#cargogreen_final_path
+href: /configuration/#cargogreen_final_path
 chips:
   - final-path
 
@@ -520,7 +584,7 @@ vérification du cache peut prendre plus de temps que la compilation. `cargo-che
 toutes les dépendances dans une seule couche Docker : une mise à jour les recompile toutes.
 cargo-green compile chaque crate dans une étape isolée et figée : les clés correspondent d'une
 machine à l'autre, le cache est par crate, et une correspondance partielle fait quand même gagner
-du temps. Voir la [comparaison](https://github.com/fenollp/supergreen#alternatives) complète dans
+du temps. Voir la [comparaison](/alternatives/) complète dans
 le README.
 
 ### BuildKit ou Nix ?
@@ -536,9 +600,10 @@ de restauration préalable. Une branche qui met à jour une dépendance réutili
 
 ### Peut-on compiler sans accès réseau ?
 
-Oui. `cargo green supergreen sync` télécharge à l'avance toutes les images et tous les crates ; les
-builds n'ont ensuite plus besoin du réseau. Les environnements isolés sont pris en charge avec le
-forfait Entreprise.
+Oui. `cargo green fetch` télécharge à l'avance vos crates, vos dépendances git et les images de
+base ; `cargo green build --offline` n'a ensuite plus besoin du réseau. Les étapes de build n'y ont
+de toute façon pas accès, sauf si vous l'accordez à une dépendance. Les environnements isolés sont
+pris en charge avec le forfait Entreprise.
 
 ### Qu'est-ce qui est gratuit ?
 
@@ -582,16 +647,20 @@ links:
 
 ### Docs
 links:
-  - Configuration | https://github.com/fenollp/supergreen#configuration
-  - Exécution distante | https://github.com/fenollp/supergreen#remote-execution
-  - Cache | https://github.com/fenollp/supergreen#caching
-  - Alternatives | https://github.com/fenollp/supergreen#alternatives
+  - Premiers pas (en anglais) | /getting-started/
+  - Commandes | /commands/
+  - Configuration | /configuration/
+  - Exécution distante | /remote-execution/
+  - Cache | /caching/
+  - Travailler hors ligne | /working-offline/
+  - Sécurité | #security
+  - Alternatives | /alternatives/
 
 ### Entreprise
 links:
   - GitHub | https://github.com/fenollp/supergreen
   - Contacter les ventes | mailto:sales@cargo.green
-  - Sécurité | #enterprise
+  - Sécurité | #security
   - Statut | #
 
 ## ui
