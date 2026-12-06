@@ -7,7 +7,7 @@
   --md-code-font: "JetBrains Mono";
   --g-display: "Instrument Sans", system-ui, sans-serif;
   --g-mono: "JetBrains Mono", ui-monospace, monospace;
-  --g-header: 3.2rem;   /* 64px, as on the landing page */
+  --g-header: 64px;   /* as on the landing page */
 }
 
 /* ---------- Dark (default, like the landing page) ---------- */
@@ -121,7 +121,7 @@ body { -webkit-font-smoothing: antialiased; }
 a:focus-visible, button:focus-visible, label:focus-visible, input:focus-visible {
   outline: 2px solid rgb(var(--g-moss-400)); outline-offset: 3px; border-radius: 6px;
 }
-* { scrollbar-width: thin; scrollbar-color: rgb(var(--g-white) / .14) transparent; }
+body * { scrollbar-width: thin; scrollbar-color: rgb(var(--g-white) / .14) transparent; }
 
 /* ---------- Backdrop: emerald bloom + engineering grid + film grain (main.html adds the layers) ---------- */
 .md-main, .md-container, .md-content { background: transparent; }
@@ -148,104 +148,113 @@ a:focus-visible, button:focus-visible, label:focus-visible, input:focus-visible 
 [data-md-color-scheme="default"] .bg-stage { opacity: .7; }
 [data-md-color-scheme="default"] .bg-grain { opacity: .12; }
 
-/* ---------- Header: the landing page's, one row ---------- */
-.md-header { background: transparent; box-shadow: none; color: rgb(var(--g-slate-200)); }
+/* ---------- Header: the landing page's (index.html + assets/theme.css), in px like it ----------
+   Transparent over the page's top, glass once scrolled (green.js sets .gh--scrolled, as
+   assets/app.js sets .nav-scrolled). Same 1240px row, 24px gutters, sizes and colours. */
+.md-header {
+  height: 64px; background: transparent; box-shadow: none; color: rgb(var(--g-slate-400));
+  border-bottom: 1px solid transparent; transition: background-color .3s ease, border-color .3s ease;
+  font-family: Inter, system-ui, sans-serif;
+}
 /* The glass is a layer of its own: a backdrop-filter on the header itself would trap the fixed
    search overlay of small screens inside the header's box. */
 .md-header::before {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  background: rgb(var(--g-page) / .85);
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .3s ease;
+  background: rgb(var(--g-page) / .72);
   -webkit-backdrop-filter: blur(20px) saturate(140%);
           backdrop-filter: blur(20px) saturate(140%);
-  border-bottom: 1px solid rgb(var(--g-white) / .08);
 }
+.md-header.gh--scrolled { border-bottom-color: rgb(var(--g-white) / .08); }
+.md-header.gh--scrolled::before { opacity: 1; }
 .md-header--shadow { box-shadow: none; }
-.md-header__inner { height: var(--g-header); padding: 0 .6rem; gap: .2rem; }
-.md-header__button { margin: 0; }
-.md-header__button.md-icon { color: rgb(var(--g-slate-300)); }
 
-.gh-brand { display: flex; align-items: center; gap: .5rem; margin-left: .2rem; color: inherit; }
+.gh-row {
+  display: flex; align-items: center; justify-content: space-between;
+  max-width: 1240px; height: 64px; margin: 0 auto; padding: 0 24px;
+}
+.gh-start { display: flex; align-items: center; gap: 4px; }
+.md-header .gh-drawer { margin: 0 4px 0 -8px; padding: 4px; color: rgb(var(--g-slate-300)); }
+.md-header .gh-drawer svg { width: 24px; height: 24px; }
+@media screen and (min-width: 76.25em) { .md-header .gh-drawer { display: none; } }
+
+.gh-brand { display: flex; align-items: center; gap: 10px; }
 .gh-brand svg { flex: none; transition: transform .3s ease; }
 .gh-brand:hover svg { transform: rotate(8deg); }
 .gh-word {
-  font-family: var(--g-display); font-size: .75rem; font-weight: 600; letter-spacing: -.01em;
+  font-family: var(--g-display); font-size: 15px; line-height: 22px; font-weight: 600; letter-spacing: -.025em;
   white-space: nowrap; color: rgb(var(--g-white));
 }
 .gh-word span { color: rgb(var(--g-moss-400)); }
-.gh-docs {
-  margin-left: .5rem; padding: .1rem .4rem; border-radius: .3rem;
-  font-family: var(--g-mono); font-size: .55rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
-  color: rgb(var(--g-moss-400)); background: rgb(16 185 129 / .08); border: 1px solid rgb(52 211 153 / .25);
-}
-.md-header .gh-docs:hover { color: rgb(var(--g-moss-300)); border-color: rgb(52 211 153 / .45); }
 
-.gh-tabs { display: none; flex: 1; justify-content: center; gap: 1.6rem; margin: 0; padding: 0; list-style: none; }
-.gh-tab {
-  position: relative; white-space: nowrap; font-size: .675rem; font-weight: 500; color: rgb(var(--g-slate-400)); transition: color .15s ease;
+.gh-links { display: none; align-items: center; gap: 16px; }
+@media (min-width: 1024px) { .gh-links { display: flex; } }
+@media (min-width: 1280px) { .gh-links { gap: 32px; } }
+.md-header .gh-link {
+  font-size: 13.5px; line-height: 20px; font-weight: 500; color: rgb(var(--g-slate-400));
+  transition: color .15s cubic-bezier(.4, 0, .2, 1);
 }
-.md-header .gh-tab:hover { color: rgb(var(--g-white)); }
-.md-header .gh-tab--active { color: rgb(var(--g-white)); }
-.gh-tab--active::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: -.35rem; height: 1px;
-  background: linear-gradient(90deg, transparent, rgb(var(--g-moss-400)), transparent);
-}
-@media screen and (min-width: 76.25em) { .gh-tabs { display: flex; } }
+.md-header .gh-link:hover, .md-header .gh-link--active { color: rgb(var(--g-white)); }
 
-.gh-tools { display: flex; align-items: center; gap: .4rem; margin-left: auto; }
-@media screen and (min-width: 76.25em) { .gh-tools { margin-left: 0; } }
-@media screen and (min-width: 60em) { .gh-tools > label[for="__search"] { display: none; } }
+.gh-tools { display: flex; align-items: center; gap: 8px; }
 
-/* Bordered controls, 32px high, like the landing page's theme toggle and GitHub link */
-.md-header__option .md-header__button.md-icon,
-.gh-tools > label.md-header__button.md-icon {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 1.6rem; height: 1.6rem; padding: 0; border-radius: .4rem;
-  border: 1px solid rgb(var(--g-white) / .1); transition: border-color .15s ease, color .15s ease;
-}
-.md-header__option .md-header__button.md-icon[hidden] { display: none; }
-.md-header__option .md-header__button.md-icon svg,
-.gh-tools > label.md-header__button.md-icon svg { width: .8rem; height: .8rem; }
-.md-header__option .md-header__button.md-icon:hover,
-.gh-tools > label.md-header__button.md-icon:hover { border-color: rgb(var(--g-white) / .2); color: rgb(var(--g-white)); opacity: 1; }
-.md-header__option { margin: 0; max-width: none; }
-
-.gh-btn {
-  display: none; align-items: center; gap: .4rem; height: 1.6rem; padding: 0 .6rem; border-radius: .4rem;
+/* 32px bordered squares: the theme toggle, and the search button of small screens */
+.gh-palette { display: contents; }
+.md-header .gh-icon {
+  display: flex; align-items: center; justify-content: center; flex: none;
+  width: 32px; height: 32px; border-radius: 8px; cursor: pointer;
   border: 1px solid rgb(var(--g-white) / .1); color: rgb(var(--g-slate-300));
-  font-size: .65rem; font-weight: 500; white-space: nowrap; transition: border-color .15s ease, color .15s ease;
+  transition: border-color .15s cubic-bezier(.4, 0, .2, 1), color .15s cubic-bezier(.4, 0, .2, 1);
 }
-.gh-btn svg { width: .8rem; height: .8rem; }
-.md-header .gh-btn:hover { border-color: rgb(var(--g-white) / .2); color: rgb(var(--g-white)); }
-.gh-cta {
-  display: none; align-items: center; height: 1.6rem; padding: 0 .7rem; border-radius: .4rem;
+.md-header .gh-icon[hidden] { display: none; }
+.md-header .gh-icon:hover { border-color: rgb(var(--g-white) / .2); color: rgb(var(--g-white)); }
+.md-header .gh-icon svg, .gh-github svg { width: 16px; height: 16px; stroke-width: 1.6; }
+@media screen and (min-width: 60em) { .md-header .gh-search-button { display: none; } }
+
+.md-header .gh-github {
+  display: none; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 8px;
+  border: 1px solid rgb(var(--g-white) / .1); color: rgb(var(--g-slate-300));
+  font-size: 13px; line-height: 20px; font-weight: 500; white-space: nowrap;
+  transition: border-color .15s cubic-bezier(.4, 0, .2, 1), color .15s cubic-bezier(.4, 0, .2, 1);
+}
+.md-header .gh-github:hover { border-color: rgb(var(--g-white) / .2); color: rgb(var(--g-white)); }
+.md-header .gh-cta {
+  display: none; padding: 6px 14px; border-radius: 8px;
   background: rgb(var(--g-white)); color: rgb(var(--g-page));
-  font-size: .65rem; font-weight: 600; white-space: nowrap; transition: background-color .15s ease;
+  font-size: 13px; line-height: 19px; font-weight: 600; white-space: nowrap;
+  transition: background-color .15s cubic-bezier(.4, 0, .2, 1);
 }
 .md-header .gh-cta:hover { background: rgb(var(--g-moss-400)); color: rgb(var(--g-page)); }
-@media screen and (min-width: 30em) { .gh-btn, .gh-cta { display: inline-flex; } }
+@media (min-width: 640px) { .md-header .gh-github { display: flex; } .md-header .gh-cta { display: block; } }
 
-/* Search: a bordered field, like the controls next to it */
+/* Search: a 32px bordered field with its one lens; it grows leftwards when open, over the links */
 @media screen and (min-width: 60em) {
-  .md-search { padding: 0; }
+  .md-search { position: relative; width: 168px; height: 32px; padding: 0; }
+  .md-search__inner { position: absolute; top: 0; right: 0; width: 168px; padding: 0; float: none; }
+  [data-md-toggle="search"]:checked ~ .md-header .md-search__inner { width: 560px; }
   .md-search__form {
-    height: 1.6rem; border-radius: .4rem; background: transparent;
-    border: 1px solid rgb(var(--g-white) / .1); transition: border-color .15s ease, background-color .15s ease;
+    height: 32px; border-radius: 8px; background: transparent; box-shadow: none;
+    border: 1px solid rgb(var(--g-white) / .1);
+    transition: border-color .15s cubic-bezier(.4, 0, .2, 1), background-color .15s ease;
   }
-  .md-search__form:hover { background: rgb(var(--g-white) / .03); border-color: rgb(var(--g-white) / .2); }
+  .md-search__form:hover { background: transparent; border-color: rgb(var(--g-white) / .2); }
   [data-md-toggle="search"]:checked ~ .md-header .md-search__form {
-    background: rgb(var(--g-ink-900)); border-color: rgb(52 211 153 / .35); border-radius: .4rem .4rem 0 0;
+    background: rgb(var(--g-ink-900)); border-color: rgb(52 211 153 / .35); border-radius: 8px 8px 0 0; box-shadow: none;
   }
-  .md-search__input { height: 1.6rem; padding-left: 1.9rem; font-size: .65rem; background: transparent; }
-  .md-search__input::placeholder { color: rgb(var(--g-slate-500)); }
-  .md-search__icon[for="__search"] { top: .3rem; left: .5rem; }
-  .md-search__icon svg { width: .8rem; height: .8rem; }
-  .md-search__options { top: .2rem; }
-  /* The field keeps its place when it opens: it grows leftwards, over the section links. */
-  .md-search { position: relative; width: 9.5rem; height: 1.6rem; }
-  .md-search__inner { position: absolute; top: 0; right: 0; width: 9.5rem; float: none; }
-  [data-md-toggle="search"]:checked ~ .md-header .md-search__inner { width: 28rem; }
-  .md-search__output { top: 1.6rem; border-radius: 0 0 .6rem .6rem; }
-  .md-search__scrollwrap { background: rgb(var(--g-ink-900)); border: 1px solid rgb(52 211 153 / .2); border-top: 0; border-radius: 0 0 .6rem .6rem; }
+  .md-search__input {
+    height: 30px; padding: 0 64px 0 34px; font-size: 13px; font-weight: 500; background: transparent;
+    color: rgb(var(--g-slate-200));
+  }
+  .md-search__input::placeholder { color: rgb(var(--g-slate-400)); }
+  .md-search__input ~ .md-search__icon { top: 7px; left: 11px; width: 16px; height: 16px; color: rgb(var(--g-slate-300)); }
+  .md-search__icon svg { width: 16px; height: 16px; }
+  .md-search__options { top: 6px; right: 6px; display: flex; align-items: center; height: 18px; }
+  .md-search__options > .md-icon { display: flex; }
+  .md-search__options > .md-icon { margin: 0 0 0 4px; }
+  .md-search__suggest { padding: 0 64px 0 34px; font-size: 13px; line-height: 30px; }
+  .md-search__output { top: 32px; border-radius: 0 0 12px 12px; }
+  .md-search__scrollwrap {
+    background: rgb(var(--g-ink-900)); border: 1px solid rgb(52 211 153 / .2); border-top: 0; border-radius: 0 0 12px 12px;
+  }
 }
 .md-search-result__meta {
   background: transparent; color: rgb(var(--g-slate-500));
@@ -254,6 +263,13 @@ a:focus-visible, button:focus-visible, label:focus-visible, input:focus-visible 
 .md-search-result__link:hover, .md-search-result__link:focus,
 .md-search-result__more > summary:hover > div { background: rgb(52 211 153 / .06); }
 .md-search-result mark { color: rgb(var(--g-moss-400)); }
+
+/* Material grows its root font size on wide screens; the landing page doesn't, so neither do the docs. */
+html { font-size: 125%; }
+@media screen and (min-width: 100em) { html { font-size: 125%; } }
+@media screen and (min-width: 125em) { html { font-size: 125%; } }
+/* The content below lines up with the header row */
+.md-grid { max-width: 1240px; }
 
 /* ---------- Layout under a 64px header ---------- */
 @media screen and (min-width: 60em) { .md-sidebar--secondary { top: var(--g-header); } }
@@ -479,3 +495,12 @@ a:focus-visible, button:focus-visible, label:focus-visible, input:focus-visible 
   * { transition: none !important; }
   .md-typeset .grid.cards > ul > li:hover, .md-footer__link:hover { transform: none; }
 }
+
+/* Line the sidebars up with the header's 24px gutter */
+@media screen and (min-width: 76.25em) { .md-main__inner.md-grid { padding: 0 8px; } }
+/* Every other admonition: glass edge and a moss icon, not Material's per-type blues and greens */
+.md-typeset :is(.admonition, details):not(.warning, .caution, .attention, .danger, .error, .failure, .bug) {
+  border-color: var(--g-glass-edge);
+}
+.md-typeset :is(.admonition, details):not(.warning, .caution, .attention, .danger, .error, .failure, .bug)
+  > :is(.admonition-title, summary)::before { background-color: rgb(var(--g-moss-400)); }
