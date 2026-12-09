@@ -1,7 +1,7 @@
 {
   "supergreen": {
     "repo": "https://github.com/fenollp/supergreen",
-    "commit": "0aae0bcbd40522522ce24f9eb139043591e6943d"
+    "commit": "0ef5ae35132c0b116ad0cff0c5975a81cbea2d1e"
   },
   "handled": [
     "supergreen",
@@ -34,5 +34,5 @@
     "repo": "https://github.com/rust-lang/rust-clippy",
     "tag": "rust-1.100.0"
   },
-  "fetched": "2026-12-04"
+  "fetched": "2026-12-09"
 }
