@@ -114,7 +114,7 @@
           <path d="M4.6 9.6 16 16m0 0 11.4-6.4M16 16v12.8" stroke="#34D399" stroke-width="1.6" stroke-opacity=".45" stroke-linejoin="round"/>
           <circle cx="16" cy="16" r="2.6" fill="#34D399"/>
         </svg>
-        <span class="gh-word">cargo<span> green</span></span>
+        <span class="gh-word">cargo<span> <span class="cg">green</span></span></span>
       </a>
     </div>
 
@@ -228,7 +228,7 @@
   <img src="../assets/docs/logo.svg" alt="logo">
 
     </a>
-    cargo green
+    cargo <span class="cg">green</span>
   </label>
   
     <div class="md-nav__source">
@@ -659,7 +659,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green bench
+    cargo <span class="cg">green</span> bench
   
 
     
@@ -687,7 +687,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green build
+    cargo <span class="cg">green</span> build
   
 
     
@@ -715,7 +715,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green check
+    cargo <span class="cg">green</span> check
   
 
     
@@ -743,7 +743,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green clippy
+    cargo <span class="cg">green</span> clippy
   
 
     
@@ -771,7 +771,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green doc
+    cargo <span class="cg">green</span> doc
   
 
     
@@ -799,7 +799,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green fetch
+    cargo <span class="cg">green</span> fetch
   
 
     
@@ -827,7 +827,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green install
+    cargo <span class="cg">green</span> install
   
 
     
@@ -855,7 +855,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green package
+    cargo <span class="cg">green</span> package
   
 
     
@@ -883,7 +883,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green publish
+    cargo <span class="cg">green</span> publish
   
 
     
@@ -920,7 +920,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green run
+    cargo <span class="cg">green</span> run
   
 
     
@@ -938,7 +938,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green run
+    cargo <span class="cg">green</span> run
   
 
     
@@ -969,7 +969,7 @@
   <a href="#with-cargo-green" class="md-nav__link">
     <span class="md-ellipsis">
       
-        With cargo green
+        With cargo <span class="cg">green</span>
       
     </span>
   </a>
@@ -1209,7 +1209,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green rustc
+    cargo <span class="cg">green</span> rustc
   
 
     
@@ -1237,7 +1237,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green rustdoc
+    cargo <span class="cg">green</span> rustdoc
   
 
     
@@ -1265,7 +1265,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green test
+    cargo <span class="cg">green</span> test
   
 
     
@@ -1293,7 +1293,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green update
+    cargo <span class="cg">green</span> update
   
 
     
@@ -1321,7 +1321,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green supergreen
+    cargo <span class="cg">green</span> supergreen
   
 
     
@@ -1657,7 +1657,7 @@
   <a href="#with-cargo-green" class="md-nav__link">
     <span class="md-ellipsis">
       
-        With cargo green
+        With cargo <span class="cg">green</span>
       
     </span>
   </a>
@@ -1902,18 +1902,18 @@
 <h1 id="cargo-green-run">cargo <span class="hl">green</span> run<a class="headerlink" href="#cargo-green-run" title="Permanent link">&para;</a></h1>
 <p class="lede">Build your binary out of the cache, then run it.</p>
 
-<p><code>cargo green run</code> builds the binary like <a href="../build/"><code>cargo green build</code></a>, then runs it on your
+<p><code>cargo <span class="cg">green</span> run</code> builds the binary like <a href="../build/"><code>cargo <span class="cg">green</span> build</code></a>, then runs it on your
 machine, as <code>cargo run</code> does.</p>
-<h2 id="with-cargo-green">With cargo green<a class="headerlink" href="#with-cargo-green" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>cargo<span class="w"> </span>green<span class="w"> </span>run
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>cargo<span class="w"> </span>green<span class="w"> </span>run<span class="w"> </span>--release<span class="w"> </span>--bin<span class="w"> </span>server<span class="w"> </span>--<span class="w"> </span>--port<span class="w"> </span><span class="m">8080</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>cargo<span class="w"> </span>green<span class="w"> </span>run<span class="w"> </span>--example<span class="w"> </span>demo
+<h2 id="with-cargo-green">With cargo <span class="cg">green</span><a class="headerlink" href="#with-cargo-green" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>cargo<span class="w"> </span><span class="cg">green</span><span class="w"> </span>run
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>cargo<span class="w"> </span><span class="cg">green</span><span class="w"> </span>run<span class="w"> </span>--release<span class="w"> </span>--bin<span class="w"> </span>server<span class="w"> </span>--<span class="w"> </span>--port<span class="w"> </span><span class="m">8080</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>cargo<span class="w"> </span><span class="cg">green</span><span class="w"> </span>run<span class="w"> </span>--example<span class="w"> </span>demo
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="c1"># Short form</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>cargo<span class="w"> </span>green<span class="w"> </span>r
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>cargo<span class="w"> </span><span class="cg">green</span><span class="w"> </span>r
 </code></pre></div>
 <p>Compile on a beefier machine and run the result locally:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nv">DOCKER_HOST</span><span class="o">=</span>ssh://build-box<span class="w"> </span>cargo<span class="w"> </span>green<span class="w"> </span>run<span class="w"> </span>--release
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nv">DOCKER_HOST</span><span class="o">=</span>ssh://build-box<span class="w"> </span>cargo<span class="w"> </span><span class="cg">green</span><span class="w"> </span>run<span class="w"> </span>--release
 </code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Not sandboxed</p>
@@ -1923,11 +1923,11 @@ machine, as <code>cargo run</code> does.</p>
 <p><strong>See also:</strong> <a href="../remote-execution/">remote execution</a>.</p>
 <div class="admonition tip">
 <p class="admonition-title">Alias</p>
-<p><code>cargo green r</code> is short for <code>cargo green run</code>, as with <code>cargo</code>.</p>
+<p><code>cargo <span class="cg">green</span> r</code> is short for <code>cargo <span class="cg">green</span> run</code>, as with <code>cargo</code>.</p>
 </div>
 <h2 id="cargo-run-reference"><code>cargo run</code> reference<a class="headerlink" href="#cargo-run-reference" title="Permanent link">&para;</a></h2>
 <div class="upstream">
-<p>Everything below is <a href="https://doc.rust-lang.org/cargo/commands/cargo-run.html">Cargo's own documentation</a> for <code>cargo run</code>, from <a href="https://github.com/rust-lang/cargo/blob/0.101.0/doc/book/src/commands/cargo-run.md">cargo 0.101.0</a> (Rust 1.100.1). <code>cargo green run</code> takes the same options and passes them on to <code>cargo</code>. <a class="edit" href="https://github.com/rust-lang/cargo/edit/master/doc/man/cargo-run.md" title="Edit the cargo-run man page on GitHub" aria-label="Edit the cargo-run man page on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></a></p>
+<p>Everything below is <a href="https://doc.rust-lang.org/cargo/commands/cargo-run.html">Cargo's own documentation</a> for <code>cargo run</code>, from <a href="https://github.com/rust-lang/cargo/blob/0.101.0/doc/book/src/commands/cargo-run.md">cargo 0.101.0</a> (Rust 1.100.1). <code>cargo <span class="cg">green</span> run</code> takes the same options and passes them on to <code>cargo</code>. <a class="edit" href="https://github.com/rust-lang/cargo/edit/master/doc/man/cargo-run.md" title="Edit the cargo-run man page on GitHub" aria-label="Edit the cargo-run man page on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></a></p>
 </div>
 <h3 id="name">NAME<a class="headerlink" href="#name" title="Permanent link">&para;</a></h3>
 <p>cargo-run --- Run the current package</p>
@@ -2308,7 +2308,7 @@ details on environment variables that Cargo reads.</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                cargo green publish
+                cargo <span class="cg">green</span> publish
               </div>
             </div>
           </a>
@@ -2321,7 +2321,7 @@ details on environment variables that Cargo reads.</p>
                 Next
               </span>
               <div class="md-ellipsis">
-                cargo green rustc
+                cargo <span class="cg">green</span> rustc
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -2338,7 +2338,7 @@ details on environment variables that Cargo reads.</p>
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      © 2026 cargo.green · CLI licensed AGPL-3.0 · Command references come from <a href="https://doc.rust-lang.org/cargo/">the Cargo Book</a> and <a href="https://doc.rust-lang.org/clippy/">the Clippy Book</a> (MIT OR Apache-2.0) · cargo green is not affiliated with the Rust Foundation or the Rust Project.
+      © 2026 cargo.green · CLI licensed AGPL-3.0 · Command references come from <a href="https://doc.rust-lang.org/cargo/">the Cargo Book</a> and <a href="https://doc.rust-lang.org/clippy/">the Clippy Book</a> (MIT OR Apache-2.0) · cargo <span class="cg">green</span> is not affiliated with the Rust Foundation or the Rust Project.
     </div>
   
   

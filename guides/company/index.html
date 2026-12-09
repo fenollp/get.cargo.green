@@ -114,7 +114,7 @@
           <path d="M4.6 9.6 16 16m0 0 11.4-6.4M16 16v12.8" stroke="#34D399" stroke-width="1.6" stroke-opacity=".45" stroke-linejoin="round"/>
           <circle cx="16" cy="16" r="2.6" fill="#34D399"/>
         </svg>
-        <span class="gh-word">cargo<span> green</span></span>
+        <span class="gh-word">cargo<span> <span class="cg">green</span></span></span>
       </a>
     </div>
 
@@ -228,7 +228,7 @@
   <img src="../../assets/docs/logo.svg" alt="logo">
 
     </a>
-    cargo green
+    cargo <span class="cg">green</span>
   </label>
   
     <div class="md-nav__source">
@@ -801,7 +801,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green bench
+    cargo <span class="cg">green</span> bench
   
 
     
@@ -829,7 +829,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green build
+    cargo <span class="cg">green</span> build
   
 
     
@@ -857,7 +857,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green check
+    cargo <span class="cg">green</span> check
   
 
     
@@ -885,7 +885,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green clippy
+    cargo <span class="cg">green</span> clippy
   
 
     
@@ -913,7 +913,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green doc
+    cargo <span class="cg">green</span> doc
   
 
     
@@ -941,7 +941,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green fetch
+    cargo <span class="cg">green</span> fetch
   
 
     
@@ -969,7 +969,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green install
+    cargo <span class="cg">green</span> install
   
 
     
@@ -997,7 +997,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green package
+    cargo <span class="cg">green</span> package
   
 
     
@@ -1025,7 +1025,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green publish
+    cargo <span class="cg">green</span> publish
   
 
     
@@ -1053,7 +1053,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green run
+    cargo <span class="cg">green</span> run
   
 
     
@@ -1081,7 +1081,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green rustc
+    cargo <span class="cg">green</span> rustc
   
 
     
@@ -1109,7 +1109,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green rustdoc
+    cargo <span class="cg">green</span> rustdoc
   
 
     
@@ -1137,7 +1137,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green test
+    cargo <span class="cg">green</span> test
   
 
     
@@ -1165,7 +1165,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green update
+    cargo <span class="cg">green</span> update
   
 
     
@@ -1193,7 +1193,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green supergreen
+    cargo <span class="cg">green</span> supergreen
   
 
     
@@ -1647,7 +1647,7 @@ controls. Nothing leaves your network.</p>
 project <code>platform/payments</code>. Swap in your own.</p>
 <h2 id="what-runs-where">What runs where<a class="headerlink" href="#what-runs-where" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong><code>cargo green</code></strong> runs where <code>cargo</code> runs: laptops, CI jobs.</li>
+<li><strong><code>cargo <span class="cg">green</span></code></strong> runs where <code>cargo</code> runs: laptops, CI jobs.</li>
 <li><strong>BuildKit</strong> compiles. It runs in a <code>docker</code> daemon (local, or Docker-in-Docker in CI) or as a
   shared <code>buildkitd</code> on a build server.</li>
 <li><strong>The cache</strong> is a set of images in a registry, here GitLab's own:
@@ -1663,9 +1663,9 @@ project <code>platform/payments</code>. Swap in your own.</p>
 </code></pre></div>
 <p>Then, on each laptop:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>cargo<span class="w"> </span>install<span class="w"> </span>--locked<span class="w"> </span>cargo-green
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="o">{</span><span class="w"> </span>cargo<span class="w"> </span>green<span class="w"> </span>supergreen<span class="w"> </span>setup<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="o">||</span><span class="w"> </span>true<span class="p">;</span><span class="w"> </span><span class="o">}</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>/bin/sh<span class="w"> </span>-xe
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="o">{</span><span class="w"> </span>cargo<span class="w"> </span><span class="cg">green</span><span class="w"> </span>supergreen<span class="w"> </span>setup<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="o">||</span><span class="w"> </span>true<span class="p">;</span><span class="w"> </span><span class="o">}</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>/bin/sh<span class="w"> </span>-xe
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>cargo<span class="w"> </span>clean
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>cargo<span class="w"> </span>green<span class="w"> </span>build
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>cargo<span class="w"> </span><span class="cg">green</span><span class="w"> </span>build
 </code></pre></div>
 <h2 id="a-ci-image">A CI image<a class="headerlink" href="#a-ci-image" title="Permanent link">&para;</a></h2>
 <p>CI jobs need Rust, a <code>docker</code> client with <code>buildx</code>, and <code>cargo-green</code>. Build that image once and
@@ -1691,7 +1691,7 @@ cache: merge requests read it and can't poison it.</p>
 <a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">      </span><span class="nt">alias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker</span>
 <a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">  </span><span class="nt">before_script</span><span class="p">:</span>
 <a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"</span>
-<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cargo green supergreen setup</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cargo <span class="cg">green</span> supergreen setup</span>
 <a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>
 <a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="nt">variables</span><span class="p">:</span>
 <a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">  </span><span class="nt">DOCKER_HOST</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tcp://docker:2376</span>
@@ -1706,14 +1706,14 @@ cache: merge requests read it and can't poison it.</p>
 <a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a><span class="w">        </span><span class="nt">CARGOGREEN_CACHE_TO_IMAGES</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker-image://$CI_REGISTRY_IMAGE/cargo-green-cache</span>
 <a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">when</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">on_success</span>
 <a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a><span class="w">  </span><span class="nt">script</span><span class="p">:</span>
-<a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cargo green fetch --locked</span>
-<a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cargo green clippy --frozen --all-targets -- -D warnings</span>
-<a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cargo green test --frozen</span>
+<a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cargo <span class="cg">green</span> fetch --locked</span>
+<a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cargo <span class="cg">green</span> clippy --frozen --all-targets -- -D warnings</span>
+<a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cargo <span class="cg">green</span> test --frozen</span>
 </code></pre></div>
 <ul>
 <li>Docker-in-Docker needs <a href="https://docs.gitlab.com/ci/docker/using_docker_build/">privileged runners</a>.
   If yours aren't, use a shared builder, below.</li>
-<li>With <code>$DOCKER_HOST</code> set, <code>cargo green</code> creates a builder in that daemon and pools its connections
+<li>With <code>$DOCKER_HOST</code> set, <code>cargo <span class="cg">green</span></code> creates a builder in that daemon and pools its connections
   to it. See <a href="../../configuration/#buildx_builder"><code>$BUILDX_BUILDER</code></a>.</li>
 <li><code>$CI_REGISTRY_IMAGE</code> is <code>registry.acme.internal/platform/payments</code>, the same image laptops read.</li>
 </ul>
@@ -1721,7 +1721,7 @@ cache: merge requests read it and can't poison it.</p>
 <p>A Docker-in-Docker job starts with an empty builder and relies on the registry cache alone. A
 long-lived BuildKit daemon on a build server keeps its own cache between jobs, and laptops can use
 it too, to compile on a bigger machine. Run <code>buildkitd</code> there with
-<a href="https://docs.docker.com/build/builders/drivers/remote/">TLS</a>, then point <code>cargo green</code> at it:</p>
+<a href="https://docs.docker.com/build/builders/drivers/remote/">TLS</a>, then point <code>cargo <span class="cg">green</span></code> at it:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># .gitlab-ci.yml (no dind service, no privileged runner)</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nt">variables</span><span class="p">:</span>
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span><span class="nt">BUILDKIT_HOST</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tcp://buildkit.acme.internal:1234</span>
@@ -1730,7 +1730,7 @@ it too, to compile on a bigger machine. Run <code>buildkitd</code> there with
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># On a laptop: compile there, run here</span>
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">BUILDKIT_HOST</span><span class="o">=</span>tcp://buildkit.acme.internal:1234
 <a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="nb">export</span><span class="w"> </span><span class="nv">CARGOGREEN_BUILDKIT_TLSDIR</span><span class="o">=</span>~/.config/buildkit/certs
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>cargo<span class="w"> </span>green<span class="w"> </span><span class="nb">test</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>cargo<span class="w"> </span><span class="cg">green</span><span class="w"> </span><span class="nb">test</span>
 </code></pre></div>
 <p>Or reach a build server's <code>docker</code> daemon over SSH: see <a href="../remote/">compile on a bigger machine</a>.</p>
 <h2 id="behind-a-proxy-with-your-own-images">Behind a proxy, with your own images<a class="headerlink" href="#behind-a-proxy-with-your-own-images" title="Permanent link">&para;</a></h2>
@@ -1758,7 +1758,7 @@ whatever it can read in its sandbox. See <a href="../../security/">security</a> 
 <div class="admonition warning">
 <p class="admonition-title">Not supported yet: private git dependencies and private registries</p>
 <p>Dependencies on your own git repositories (<code>git = "ssh://git@gitlab.acme.internal/…"</code>) and
-crates from a registry other than crates.io don't build with <code>cargo green</code> yet: builds fetch
+crates from a registry other than crates.io don't build with <code>cargo <span class="cg">green</span></code> yet: builds fetch
 them without your credentials. Crates of your own workspace, and <code>path</code> dependencies, are fine.
 It's on the <a href="https://github.com/fenollp/supergreen/blob/main/ROADMAP.md">roadmap</a>; if you need
 it, <a href="https://github.com/fenollp/supergreen/issues">say so</a>.</p>
@@ -1770,7 +1770,7 @@ it, <a href="https://github.com/fenollp/supergreen/issues">say so</a>.</p>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> a CI image with Rust, <code>docker</code>, <code>buildx</code> and <code>cargo-green</code></li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> registry mirrors and base image from your own registry, if you can't reach Docker Hub</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> network grants reviewed like dependencies</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> <code>cargo green supergreen doctor</code> passes on laptops and in CI</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> <code>cargo <span class="cg">green</span> supergreen doctor</code> passes on laptops and in CI</li>
 </ul>
 
 
@@ -1853,7 +1853,7 @@ it, <a href="https://github.com/fenollp/supergreen/issues">say so</a>.</p>
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      © 2026 cargo.green · CLI licensed AGPL-3.0 · Command references come from <a href="https://doc.rust-lang.org/cargo/">the Cargo Book</a> and <a href="https://doc.rust-lang.org/clippy/">the Clippy Book</a> (MIT OR Apache-2.0) · cargo green is not affiliated with the Rust Foundation or the Rust Project.
+      © 2026 cargo.green · CLI licensed AGPL-3.0 · Command references come from <a href="https://doc.rust-lang.org/cargo/">the Cargo Book</a> and <a href="https://doc.rust-lang.org/clippy/">the Clippy Book</a> (MIT OR Apache-2.0) · cargo <span class="cg">green</span> is not affiliated with the Rust Foundation or the Rust Project.
     </div>
   
   

@@ -114,7 +114,7 @@
           <path d="M4.6 9.6 16 16m0 0 11.4-6.4M16 16v12.8" stroke="#34D399" stroke-width="1.6" stroke-opacity=".45" stroke-linejoin="round"/>
           <circle cx="16" cy="16" r="2.6" fill="#34D399"/>
         </svg>
-        <span class="gh-word">cargo<span> green</span></span>
+        <span class="gh-word">cargo<span> <span class="cg">green</span></span></span>
       </a>
     </div>
 
@@ -228,7 +228,7 @@
   <img src="../assets/docs/logo.svg" alt="logo">
 
     </a>
-    cargo green
+    cargo <span class="cg">green</span>
   </label>
   
     <div class="md-nav__source">
@@ -654,7 +654,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green bench
+    cargo <span class="cg">green</span> bench
   
 
     
@@ -682,7 +682,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green build
+    cargo <span class="cg">green</span> build
   
 
     
@@ -710,7 +710,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green check
+    cargo <span class="cg">green</span> check
   
 
     
@@ -738,7 +738,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green clippy
+    cargo <span class="cg">green</span> clippy
   
 
     
@@ -766,7 +766,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green doc
+    cargo <span class="cg">green</span> doc
   
 
     
@@ -794,7 +794,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green fetch
+    cargo <span class="cg">green</span> fetch
   
 
     
@@ -822,7 +822,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green install
+    cargo <span class="cg">green</span> install
   
 
     
@@ -850,7 +850,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green package
+    cargo <span class="cg">green</span> package
   
 
     
@@ -878,7 +878,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green publish
+    cargo <span class="cg">green</span> publish
   
 
     
@@ -906,7 +906,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green run
+    cargo <span class="cg">green</span> run
   
 
     
@@ -934,7 +934,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green rustc
+    cargo <span class="cg">green</span> rustc
   
 
     
@@ -962,7 +962,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green rustdoc
+    cargo <span class="cg">green</span> rustdoc
   
 
     
@@ -990,7 +990,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green test
+    cargo <span class="cg">green</span> test
   
 
     
@@ -1018,7 +1018,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green update
+    cargo <span class="cg">green</span> update
   
 
     
@@ -1046,7 +1046,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green supergreen
+    cargo <span class="cg">green</span> supergreen
   
 
     
@@ -1408,7 +1408,7 @@
 
 <h1 id="remote-execution">Remote execution<a class="headerlink" href="#remote-execution" title="Permanent link">&para;</a></h1>
 <p>Say you have a bigger machine in your <code>~/.ssh/config</code> called <code>extra-oomph</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nv">DOCKER_HOST</span><span class="o">=</span>ssh://extra-oomph<span class="w"> </span>cargo<span class="w"> </span>green<span class="w"> </span><span class="nb">test</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nv">DOCKER_HOST</span><span class="o">=</span>ssh://extra-oomph<span class="w"> </span>cargo<span class="w"> </span><span class="cg">green</span><span class="w"> </span><span class="nb">test</span>
 </code></pre></div>
 <p>This will compile the tests on the remote machine and run then locally.
 TODO: also run tests remotely, like <code>cross</code> does: <a href="https://github.com/cross-rs/cross/blob/49cd054de9b832dfc11a4895c72b0aef533b5c6a/README.md#supported-targets">https://github.com/cross-rs/cross/blob/49cd054de9b832dfc11a4895c72b0aef533b5c6a/README.md#supported-targets</a></p>
@@ -1501,7 +1501,7 @@ TODO: also run tests remotely, like <code>cross</code> does: <a href="https://gi
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      © 2026 cargo.green · CLI licensed AGPL-3.0 · Command references come from <a href="https://doc.rust-lang.org/cargo/">the Cargo Book</a> and <a href="https://doc.rust-lang.org/clippy/">the Clippy Book</a> (MIT OR Apache-2.0) · cargo green is not affiliated with the Rust Foundation or the Rust Project.
+      © 2026 cargo.green · CLI licensed AGPL-3.0 · Command references come from <a href="https://doc.rust-lang.org/cargo/">the Cargo Book</a> and <a href="https://doc.rust-lang.org/clippy/">the Clippy Book</a> (MIT OR Apache-2.0) · cargo <span class="cg">green</span> is not affiliated with the Rust Foundation or the Rust Project.
     </div>
   
   

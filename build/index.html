@@ -114,7 +114,7 @@
           <path d="M4.6 9.6 16 16m0 0 11.4-6.4M16 16v12.8" stroke="#34D399" stroke-width="1.6" stroke-opacity=".45" stroke-linejoin="round"/>
           <circle cx="16" cy="16" r="2.6" fill="#34D399"/>
         </svg>
-        <span class="gh-word">cargo<span> green</span></span>
+        <span class="gh-word">cargo<span> <span class="cg">green</span></span></span>
       </a>
     </div>
 
@@ -228,7 +228,7 @@
   <img src="../assets/docs/logo.svg" alt="logo">
 
     </a>
-    cargo green
+    cargo <span class="cg">green</span>
   </label>
   
     <div class="md-nav__source">
@@ -659,7 +659,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green bench
+    cargo <span class="cg">green</span> bench
   
 
     
@@ -696,7 +696,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green build
+    cargo <span class="cg">green</span> build
   
 
     
@@ -714,7 +714,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green build
+    cargo <span class="cg">green</span> build
   
 
     
@@ -745,7 +745,7 @@
   <a href="#with-cargo-green" class="md-nav__link">
     <span class="md-ellipsis">
       
-        With cargo green
+        With cargo <span class="cg">green</span>
       
     </span>
   </a>
@@ -985,7 +985,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green check
+    cargo <span class="cg">green</span> check
   
 
     
@@ -1013,7 +1013,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green clippy
+    cargo <span class="cg">green</span> clippy
   
 
     
@@ -1041,7 +1041,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green doc
+    cargo <span class="cg">green</span> doc
   
 
     
@@ -1069,7 +1069,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green fetch
+    cargo <span class="cg">green</span> fetch
   
 
     
@@ -1097,7 +1097,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green install
+    cargo <span class="cg">green</span> install
   
 
     
@@ -1125,7 +1125,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green package
+    cargo <span class="cg">green</span> package
   
 
     
@@ -1153,7 +1153,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green publish
+    cargo <span class="cg">green</span> publish
   
 
     
@@ -1181,7 +1181,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green run
+    cargo <span class="cg">green</span> run
   
 
     
@@ -1209,7 +1209,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green rustc
+    cargo <span class="cg">green</span> rustc
   
 
     
@@ -1237,7 +1237,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green rustdoc
+    cargo <span class="cg">green</span> rustdoc
   
 
     
@@ -1265,7 +1265,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green test
+    cargo <span class="cg">green</span> test
   
 
     
@@ -1293,7 +1293,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green update
+    cargo <span class="cg">green</span> update
   
 
     
@@ -1321,7 +1321,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green supergreen
+    cargo <span class="cg">green</span> supergreen
   
 
     
@@ -1657,7 +1657,7 @@
   <a href="#with-cargo-green" class="md-nav__link">
     <span class="md-ellipsis">
       
-        With cargo green
+        With cargo <span class="cg">green</span>
       
     </span>
   </a>
@@ -1902,26 +1902,26 @@
 <h1 id="cargo-green-build">cargo <span class="hl">green</span> build<a class="headerlink" href="#cargo-green-build" title="Permanent link">&para;</a></h1>
 <p class="lede">Compile your package and its dependencies, each crate in its own sandboxed, cached build step.</p>
 
-<p><code>cargo green build</code> runs <code>cargo build</code> with <code>cargo-green</code> set as <code>$RUSTC_WRAPPER</code>. Cargo still
+<p><code>cargo <span class="cg">green</span> build</code> runs <code>cargo build</code> with <code>cargo-green</code> set as <code>$RUSTC_WRAPPER</code>. Cargo still
 resolves and schedules the build; each <code>rustc</code> call and build script then runs in a pinned,
 network-less sandbox, and its result goes to the cache. A crate that was already built, by you, a
 teammate or CI, is downloaded instead of compiled. The files in <code>target/</code> are the same as with
 <code>cargo build</code>.</p>
-<h2 id="with-cargo-green">With cargo green<a class="headerlink" href="#with-cargo-green" title="Permanent link">&para;</a></h2>
+<h2 id="with-cargo-green">With cargo <span class="cg">green</span><a class="headerlink" href="#with-cargo-green" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Once per project: start from a clean slate</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>cargo<span class="w"> </span>clean
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># Then build as usual, with one extra word</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>cargo<span class="w"> </span>green<span class="w"> </span>build
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>cargo<span class="w"> </span>green<span class="w"> </span>build<span class="w"> </span>--release
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>cargo<span class="w"> </span>green<span class="w"> </span>build<span class="w"> </span>--target<span class="w"> </span>aarch64-unknown-linux-gnu
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>cargo<span class="w"> </span><span class="cg">green</span><span class="w"> </span>build
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>cargo<span class="w"> </span><span class="cg">green</span><span class="w"> </span>build<span class="w"> </span>--release
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>cargo<span class="w"> </span><span class="cg">green</span><span class="w"> </span>build<span class="w"> </span>--target<span class="w"> </span>aarch64-unknown-linux-gnu
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
 <a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="c1"># Any toolchain rustup knows of</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>cargo<span class="w"> </span>green<span class="w"> </span>+1.99.1<span class="w"> </span>build<span class="w"> </span>--locked
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>cargo<span class="w"> </span><span class="cg">green</span><span class="w"> </span>+1.99.1<span class="w"> </span>build<span class="w"> </span>--locked
 </code></pre></div>
-<p>When the build is over, <code>cargo green</code> sums up what it compiled, what it reused and what it stored.</p>
+<p>When the build is over, <code>cargo <span class="cg">green</span></code> sums up what it compiled, what it reused and what it stored.</p>
 <p>Write down the whole build as one Containerfile, to read it, archive it or replay it elsewhere:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nv">CARGOGREEN_FINAL_PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/my-bin.Dockerfile"</span><span class="w"> </span>cargo<span class="w"> </span>green<span class="w"> </span>build<span class="w"> </span>--release<span class="w"> </span>--bin<span class="w"> </span>my-bin
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nv">CARGOGREEN_FINAL_PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/my-bin.Dockerfile"</span><span class="w"> </span>cargo<span class="w"> </span><span class="cg">green</span><span class="w"> </span>build<span class="w"> </span>--release<span class="w"> </span>--bin<span class="w"> </span>my-bin
 </code></pre></div>
 <p>A dependency's build script that needs the network (to download a library, say) has to be granted
 it, by name and version:</p>
@@ -1931,20 +1931,20 @@ it, by name and version:</p>
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Before it builds, <code>cargo green</code> checks that every dependency setting matches a package of your
+<p>Before it builds, <code>cargo <span class="cg">green</span></code> checks that every dependency setting matches a package of your
 <code>Cargo.lock</code>, and prepares the base each <code>--target</code> builds on. See
 <a href="../crate-version-expressions/">crate version expressions</a> and
 <a href="../working-offline/">working offline</a>.</p>
 </div>
 <p><strong>See also:</strong> <a href="../configuration/">configuration</a>, <a href="../caching/">caching</a>,
-<a href="../remote-execution/">remote execution</a>, <a href="../check/"><code>cargo green check</code></a>.</p>
+<a href="../remote-execution/">remote execution</a>, <a href="../check/"><code>cargo <span class="cg">green</span> check</code></a>.</p>
 <div class="admonition tip">
 <p class="admonition-title">Alias</p>
-<p><code>cargo green b</code> is short for <code>cargo green build</code>, as with <code>cargo</code>.</p>
+<p><code>cargo <span class="cg">green</span> b</code> is short for <code>cargo <span class="cg">green</span> build</code>, as with <code>cargo</code>.</p>
 </div>
 <h2 id="cargo-build-reference"><code>cargo build</code> reference<a class="headerlink" href="#cargo-build-reference" title="Permanent link">&para;</a></h2>
 <div class="upstream">
-<p>Everything below is <a href="https://doc.rust-lang.org/cargo/commands/cargo-build.html">Cargo's own documentation</a> for <code>cargo build</code>, from <a href="https://github.com/rust-lang/cargo/blob/0.101.0/doc/book/src/commands/cargo-build.md">cargo 0.101.0</a> (Rust 1.100.1). <code>cargo green build</code> takes the same options and passes them on to <code>cargo</code>. <a class="edit" href="https://github.com/rust-lang/cargo/edit/master/doc/man/cargo-build.md" title="Edit the cargo-build man page on GitHub" aria-label="Edit the cargo-build man page on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></a></p>
+<p>Everything below is <a href="https://doc.rust-lang.org/cargo/commands/cargo-build.html">Cargo's own documentation</a> for <code>cargo build</code>, from <a href="https://github.com/rust-lang/cargo/blob/0.101.0/doc/book/src/commands/cargo-build.md">cargo 0.101.0</a> (Rust 1.100.1). <code>cargo <span class="cg">green</span> build</code> takes the same options and passes them on to <code>cargo</code>. <a class="edit" href="https://github.com/rust-lang/cargo/edit/master/doc/man/cargo-build.md" title="Edit the cargo-build man page on GitHub" aria-label="Edit the cargo-build man page on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></a></p>
 </div>
 <h3 id="name">NAME<a class="headerlink" href="#name" title="Permanent link">&para;</a></h3>
 <p>cargo-build --- Compile the current package</p>
@@ -2431,7 +2431,7 @@ details on environment variables that Cargo reads.</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                cargo green bench
+                cargo <span class="cg">green</span> bench
               </div>
             </div>
           </a>
@@ -2444,7 +2444,7 @@ details on environment variables that Cargo reads.</p>
                 Next
               </span>
               <div class="md-ellipsis">
-                cargo green check
+                cargo <span class="cg">green</span> check
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -2461,7 +2461,7 @@ details on environment variables that Cargo reads.</p>
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      © 2026 cargo.green · CLI licensed AGPL-3.0 · Command references come from <a href="https://doc.rust-lang.org/cargo/">the Cargo Book</a> and <a href="https://doc.rust-lang.org/clippy/">the Clippy Book</a> (MIT OR Apache-2.0) · cargo green is not affiliated with the Rust Foundation or the Rust Project.
+      © 2026 cargo.green · CLI licensed AGPL-3.0 · Command references come from <a href="https://doc.rust-lang.org/cargo/">the Cargo Book</a> and <a href="https://doc.rust-lang.org/clippy/">the Clippy Book</a> (MIT OR Apache-2.0) · cargo <span class="cg">green</span> is not affiliated with the Rust Foundation or the Rust Project.
     </div>
   
   

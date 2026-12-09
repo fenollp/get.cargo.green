@@ -247,3 +247,6 @@
   .search-results .r-text p + p::before { content: " "; }
   .search-results code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .92em; color: rgb(var(--c-slate-200)); }
   .search-results mark { background: none; color: rgb(var(--c-moss-400)); }
+
+  /* "cargo green": the word green, in green, everywhere (green_words() in build.py, greenText() in app.js) */
+  .cg { color: rgb(var(--c-moss-400)); }

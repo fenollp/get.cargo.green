@@ -114,7 +114,7 @@
           <path d="M4.6 9.6 16 16m0 0 11.4-6.4M16 16v12.8" stroke="#34D399" stroke-width="1.6" stroke-opacity=".45" stroke-linejoin="round"/>
           <circle cx="16" cy="16" r="2.6" fill="#34D399"/>
         </svg>
-        <span class="gh-word">cargo<span> green</span></span>
+        <span class="gh-word">cargo<span> <span class="cg">green</span></span></span>
       </a>
     </div>
 
@@ -228,7 +228,7 @@
   <img src="../assets/docs/logo.svg" alt="logo">
 
     </a>
-    cargo green
+    cargo <span class="cg">green</span>
   </label>
   
     <div class="md-nav__source">
@@ -654,7 +654,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green bench
+    cargo <span class="cg">green</span> bench
   
 
     
@@ -682,7 +682,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green build
+    cargo <span class="cg">green</span> build
   
 
     
@@ -710,7 +710,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green check
+    cargo <span class="cg">green</span> check
   
 
     
@@ -738,7 +738,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green clippy
+    cargo <span class="cg">green</span> clippy
   
 
     
@@ -766,7 +766,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green doc
+    cargo <span class="cg">green</span> doc
   
 
     
@@ -794,7 +794,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green fetch
+    cargo <span class="cg">green</span> fetch
   
 
     
@@ -822,7 +822,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green install
+    cargo <span class="cg">green</span> install
   
 
     
@@ -850,7 +850,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green package
+    cargo <span class="cg">green</span> package
   
 
     
@@ -878,7 +878,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green publish
+    cargo <span class="cg">green</span> publish
   
 
     
@@ -906,7 +906,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green run
+    cargo <span class="cg">green</span> run
   
 
     
@@ -934,7 +934,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green rustc
+    cargo <span class="cg">green</span> rustc
   
 
     
@@ -962,7 +962,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green rustdoc
+    cargo <span class="cg">green</span> rustdoc
   
 
     
@@ -990,7 +990,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green test
+    cargo <span class="cg">green</span> test
   
 
     
@@ -1018,7 +1018,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green update
+    cargo <span class="cg">green</span> update
   
 
     
@@ -1046,7 +1046,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green supergreen
+    cargo <span class="cg">green</span> supergreen
   
 
     
@@ -1904,7 +1904,7 @@
 </code></pre></div>
 <p>Environment variables that are prefixed with <code>$CARGOGREEN_</code> override TOML settings.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">CARGOGREEN_REGISTRY_MIRRORS</span><span class="o">=</span>mirror.gcr.io
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>cargo<span class="w"> </span>green<span class="w"> </span>build
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>cargo<span class="w"> </span><span class="cg">green</span><span class="w"> </span>build
 </code></pre></div>
 <h3 id="cargogreen_log_path"><code>$CARGOGREEN_LOG_PATH</code><a class="headerlink" href="#cargogreen_log_path" title="Permanent link">&para;</a></h3>
 <p>Path to a text file to write logs.</p>
@@ -1976,13 +1976,13 @@ Except for those picking where builds run, which then make for an error rather t
 <h3 id="buildx_builder"><code>$BUILDX_BUILDER</code><a class="headerlink" href="#buildx_builder" title="Permanent link">&para;</a></h3>
 <p>Sets which BuildKit builder to use, through <code>$BUILDX_BUILDER</code>.</p>
 <p>See <a href="https://docs.docker.com/build/building/variables/#buildx_builder">https://docs.docker.com/build/building/variables/#buildx_builder</a></p>
-<p>A builder is what actually runs BuildKit, and so what runs each crate's compilation. <code>cargo green</code> either manages one for you, or uses the one you pick:</p>
+<p>A builder is what actually runs BuildKit, and so what runs each crate's compilation. <code>cargo <span class="cg">green</span></code> either manages one for you, or uses the one you pick:</p>
 <table>
 <thead>
 <tr>
 <th><code>$BUILDX_BUILDER</code></th>
 <th>Builder used</th>
-<th>Managed by <code>cargo green</code></th>
+<th>Managed by <code>cargo <span class="cg">green</span></code></th>
 </tr>
 </thead>
 <tbody>
@@ -2004,10 +2004,10 @@ Except for those picking where builds run, which then make for an error rather t
 </tbody>
 </table>
 <p><strong>The managed builder</strong></p>
-<p><code>cargo green</code> takes care of this builder so that you don't have to:</p>
+<p><code>cargo <span class="cg">green</span></code> takes care of this builder so that you don't have to:</p>
 <ul>
 <li>it is created when missing, with the <a href="https://docs.docker.com/build/builders/drivers/docker-container/"><code>docker-container</code> driver</a> running <code>$CARGOGREEN_BUILDER_IMAGE</code> (which defaults to the latest <code>moby/buildkit</code> image)</li>
-<li>it is re-created when it does not run <code>$CARGOGREEN_BUILDER_IMAGE</code>, when it runs a BuildKit older than the latest release <code>cargo green</code> knows of, or when it points at another endpoint than its daemon's (e.g. not at the connection pool, see below). Re-creating first tries to keep the builder's state (its build cache), with <code>docker buildx rm --keep-state</code>.</li>
+<li>it is re-created when it does not run <code>$CARGOGREEN_BUILDER_IMAGE</code>, when it runs a BuildKit older than the latest release <code>cargo <span class="cg">green</span></code> knows of, or when it points at another endpoint than its daemon's (e.g. not at the connection pool, see below). Re-creating first tries to keep the builder's state (its build cache), with <code>docker buildx rm --keep-state</code>.</li>
 </ul>
 <p>Where it runs depends on which daemon is configured, checked in this order:</p>
 <ol>
@@ -2018,31 +2018,31 @@ Except for those picking where builds run, which then make for an error rather t
 </ol>
 <p>Each daemon thus gets a builder of its own, and switching between daemons does not re-create builders back and forth.</p>
 <p><strong>Remote daemons and the connection pool</strong></p>
-<p>Builds talking to an <code>ssh://</code> or <code>tcp://</code> daemon open many connections: at least one per crate. With the <code>docker</code> runner, <code>cargo green</code> pools these so the whole build only pays for a few handshakes:</p>
+<p>Builds talking to an <code>ssh://</code> or <code>tcp://</code> daemon open many connections: at least one per crate. With the <code>docker</code> runner, <code>cargo <span class="cg">green</span></code> pools these so the whole build only pays for a few handshakes:</p>
 <ul>
 <li><code>ssh://</code> uses your <code>ssh</code> command and so your <code>~/.ssh/config</code> (aliases, <code>ProxyJump</code>, <code>IdentityFile</code>, ...). Use an <code>ssh-agent</code> (or a key without a passphrase): a few connections get opened, and each would prompt otherwise.</li>
 <li><code>$DOCKER_HOST=tcp://…</code> reads <a href="https://docs.docker.com/reference/cli/docker/#environment-variables"><code>$DOCKER_TLS_VERIFY</code></a> and <a href="https://docs.docker.com/reference/cli/docker/#environment-variables"><code>$DOCKER_CERT_PATH</code></a> the way <code>docker</code> does (<a href="https://docs.docker.com/reference/cli/docker/#environment-variables"><code>$DOCKER_TLS</code></a> alone, ie. without verification, is unsupported). See <a href="https://docs.docker.com/engine/security/protect-access/#use-tls-https-to-protect-the-docker-daemon-socket">protecting the daemon socket with TLS</a>. <code>$BUILDKIT_HOST=tcp://…</code> reads <a href="#cargogreen_buildkit_tlsdir"><code>$CARGOGREEN_BUILDKIT_TLSDIR</code></a>.</li>
-<li>The pool is a local socket that only exists while <code>cargo green</code> runs. The managed builder points at it, so outside of <code>cargo green</code>, <code>docker buildx ls</code> shows that builder as erroring: this is expected.</li>
+<li>The pool is a local socket that only exists while <code>cargo <span class="cg">green</span></code> runs. The managed builder points at it, so outside of <code>cargo <span class="cg">green</span></code>, <code>docker buildx ls</code> shows that builder as erroring: this is expected.</li>
 <li>Without a remote daemon (no <code>$DOCKER_HOST</code>, <code>$BUILDKIT_HOST</code> nor remote docker context), there is no pool: builds are local.</li>
 </ul>
 <p>Remote podman (<a href="https://docs.podman.io/en/latest/markdown/podman.1.html#environment-variables"><code>$CONTAINER_HOST</code></a>, <a href="https://docs.podman.io/en/latest/markdown/podman.1.html#environment-variables"><code>$CONTAINER_CONNECTION</code></a>) is not supported yet: with the <code>podman</code> runner, builds run locally.</p>
 <p><strong>Picking your own builder</strong></p>
-<p>Set <code>$BUILDX_BUILDER</code> to the name of a builder you created to have builds run there. <code>cargo green</code> then never creates, re-creates nor upgrades it:</p>
+<p>Set <code>$BUILDX_BUILDER</code> to the name of a builder you created to have builds run there. <code>cargo <span class="cg">green</span></code> then never creates, re-creates nor upgrades it:</p>
 <ul>
 <li>when it does not run <code>$CARGOGREEN_BUILDER_IMAGE</code>, that is an error</li>
 <li>when its BuildKit is outdated, a warning shows how to re-create it yourself</li>
 </ul>
-<p><code>BUILDX_BUILDER=mine cargo green supergreen builder create</code> creates a builder set up like the managed one, with a data dir (so a build cache) of its own. Without <code>$BUILDX_BUILDER</code>, this creates the managed builder.</p>
+<p><code>BUILDX_BUILDER=mine cargo <span class="cg">green</span> supergreen builder create</code> creates a builder set up like the managed one, with a data dir (so a build cache) of its own. Without <code>$BUILDX_BUILDER</code>, this creates the managed builder.</p>
 <p>For instance, to build on a remote docker daemon with a builder of your own:
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># once: create the builder on that daemon, and start it</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>docker<span class="w"> </span>buildx<span class="w"> </span>create<span class="w"> </span>--name<span class="w"> </span>mine<span class="w"> </span>--driver<span class="w"> </span>docker-container<span class="w"> </span>--bootstrap<span class="w"> </span>ssh://me@host
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
 <a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="c1"># then, each time:</span>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="nv">DOCKER_HOST</span><span class="o">=</span>ssh://me@host<span class="w"> </span><span class="nv">BUILDX_BUILDER</span><span class="o">=</span>mine<span class="w"> </span>cargo<span class="w"> </span>green<span class="w"> </span>build
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="nv">DOCKER_HOST</span><span class="o">=</span>ssh://me@host<span class="w"> </span><span class="nv">BUILDX_BUILDER</span><span class="o">=</span>mine<span class="w"> </span>cargo<span class="w"> </span><span class="cg">green</span><span class="w"> </span>build
 </code></pre></div></p>
 <ul>
 <li>Without <code>--driver</code>, <code>docker buildx create … ssh://host</code> makes a <a href="https://docs.docker.com/build/builders/drivers/remote/"><code>remote</code> driver</a> builder: it expects a bare BuildKit daemon on <code>host</code>, and builds then fail with <code>context deadline exceeded</code> when there is none.</li>
-<li>Without <code>--bootstrap</code>, a builder only gets its container (and its BuildKit version) once started: until then, <code>cargo green</code> cannot inspect it and its BuildKit shows as outdated. <code>docker buildx inspect --bootstrap mine</code> starts it.</li>
+<li>Without <code>--bootstrap</code>, a builder only gets its container (and its BuildKit version) once started: until then, <code>cargo <span class="cg">green</span></code> cannot inspect it and its BuildKit shows as outdated. <code>docker buildx inspect --bootstrap mine</code> starts it.</li>
 <li>Nothing gets (re-)created on the remote daemon for you, as noted above.</li>
 </ul>
 <p>Builds with your builder go through the connection pool (see above) when all of these hold:</p>
@@ -2051,8 +2051,8 @@ Except for those picking where builds run, which then make for an error rather t
 <li>your builder was created on that same daemon: the address it was created with (or the docker context it was created on) names the same user, host, port and socket path. These are compared by name, not resolved: <code>ssh://host</code> and <code>ssh://me@host</code> are told apart, and so are <code>tcp://localhost:2375</code> and <code>tcp://127.0.0.1:2375</code>, even when both reach the same daemon.</li>
 <li>it uses the <code>docker-container</code> (or <code>docker</code>) driver</li>
 </ul>
-<p>Otherwise your builder still works, but without pooling: each build opens its own connections. A warning says so when your builder is not on <code>$DOCKER_HOST</code>'s daemon, which includes a builder created with another name for that daemon. Better point <code>$DOCKER_HOST</code> at your builder's daemon anyway: <code>cargo green</code> also uses it to inspect your builder.</p>
-<p>How this works: buildx dials a builder at the address recorded when it was created, ignoring <code>$DOCKER_HOST</code>. So <code>cargo green</code> gives docker calls a private <code>$BUILDX_CONFIG</code>: a copy of buildx's state directory (<code>$BUILDX_CONFIG</code>, else <code>$DOCKER_CONFIG/buildx</code>) made of links to the real one, except for builders on the pooled daemon, whose copies point at the pool's socket. Your builders' definitions and their containers stay untouched (the pool reaches the same daemon), and that copy is removed when <code>cargo green</code> exits.</p>
+<p>Otherwise your builder still works, but without pooling: each build opens its own connections. A warning says so when your builder is not on <code>$DOCKER_HOST</code>'s daemon, which includes a builder created with another name for that daemon. Better point <code>$DOCKER_HOST</code> at your builder's daemon anyway: <code>cargo <span class="cg">green</span></code> also uses it to inspect your builder.</p>
+<p>How this works: buildx dials a builder at the address recorded when it was created, ignoring <code>$DOCKER_HOST</code>. So <code>cargo <span class="cg">green</span></code> gives docker calls a private <code>$BUILDX_CONFIG</code>: a copy of buildx's state directory (<code>$BUILDX_CONFIG</code>, else <code>$DOCKER_CONFIG/buildx</code>) made of links to the real one, except for builders on the pooled daemon, whose copies point at the pool's socket. Your builders' definitions and their containers stay untouched (the pool reaches the same daemon), and that copy is removed when <code>cargo <span class="cg">green</span></code> exits.</p>
 <p>With <code>$BUILDX_BUILDER=""</code>, the same applies to buildx's current builder, when <code>docker buildx install</code> made <code>docker build</code> use it.</p>
 <p><code>$BUILDKIT_HOST</code> only ever selects the managed builder: buildx does not read <code>$BUILDKIT_HOST</code>, so setting it along with a non-empty <code>$BUILDX_BUILDER</code> (even <code>"supergreen"</code>) is an error.</p>
 <p><strong>Other unsupported combinations</strong></p>
@@ -2235,7 +2235,7 @@ A grant covers both compiling the package and running its build script.</p>
 <a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">CARGOGREEN_ADD_APT</span><span class="o">=</span><span class="s2">"libpq-dev,pkg-config"</span>
 <a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a>
 <a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a><span class="c1"># Inspect the resulting base stage with:</span>
-<a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a>cargo<span class="w"> </span>green<span class="w"> </span>supergreen<span class="w"> </span>show-rust-base<span class="w"> </span><span class="m">2</span>&gt;/dev/null
+<a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a>cargo<span class="w"> </span><span class="cg">green</span><span class="w"> </span>supergreen<span class="w"> </span>show-rust-base<span class="w"> </span><span class="m">2</span>&gt;/dev/null
 </code></pre></div></p>
 <h3 id="cargogreen_add_apk"><code>$CARGOGREEN_ADD_APK</code><a class="headerlink" href="#cargogreen_add_apk" title="Permanent link">&para;</a></h3>
 <p>Adds OS packages to the base image with <code>apk add</code>.</p>
@@ -2251,7 +2251,7 @@ A grant covers both compiling the package and running its build script.</p>
 <a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">CARGOGREEN_ADD_APK</span><span class="o">=</span><span class="s2">"libpq-dev,pkg-conf"</span>
 <a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a>
 <a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a><span class="c1"># Inspect the resulting base stage with:</span>
-<a id="__codelineno-31-5" name="__codelineno-31-5" href="#__codelineno-31-5"></a>cargo<span class="w"> </span>green<span class="w"> </span>supergreen<span class="w"> </span>show-rust-base<span class="w"> </span><span class="m">2</span>&gt;/dev/null
+<a id="__codelineno-31-5" name="__codelineno-31-5" href="#__codelineno-31-5"></a>cargo<span class="w"> </span><span class="cg">green</span><span class="w"> </span>supergreen<span class="w"> </span>show-rust-base<span class="w"> </span><span class="m">2</span>&gt;/dev/null
 </code></pre></div></p>
 <h3 id="cargogreen_experiment"><code>$CARGOGREEN_EXPERIMENT</code><a class="headerlink" href="#cargogreen_experiment" title="Permanent link">&para;</a></h3>
 <p>A comma-separated list of names of features to activate.</p>
@@ -2408,7 +2408,7 @@ A grant covers both compiling the package and running its build script.</p>
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      © 2026 cargo.green · CLI licensed AGPL-3.0 · Command references come from <a href="https://doc.rust-lang.org/cargo/">the Cargo Book</a> and <a href="https://doc.rust-lang.org/clippy/">the Clippy Book</a> (MIT OR Apache-2.0) · cargo green is not affiliated with the Rust Foundation or the Rust Project.
+      © 2026 cargo.green · CLI licensed AGPL-3.0 · Command references come from <a href="https://doc.rust-lang.org/cargo/">the Cargo Book</a> and <a href="https://doc.rust-lang.org/clippy/">the Clippy Book</a> (MIT OR Apache-2.0) · cargo <span class="cg">green</span> is not affiliated with the Rust Foundation or the Rust Project.
     </div>
   
   

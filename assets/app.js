@@ -283,6 +283,20 @@
     return s;
   };
 
+  // "cargo green" shows its green in green, as everywhere on the page (build.py's green_words()).
+  const GREEN = /(^|[^\w-])(cargo\s+)(green)(?![\w-])/g;
+  const greenText = (el, text) => {
+    el.replaceChildren();
+    let last = 0;
+    for (const m of text.matchAll(GREEN)) {
+      const at = m.index + m[1].length + m[2].length;
+      el.append(text.slice(last, at), span('cg', 'green'));
+      last = at + 5;
+    }
+    el.append(text.slice(last));
+    return el;
+  };
+
   // Once the replay is over, the prompt comes back and the same command is typed
   // again, key by key, as if someone were about to run it a second time. The fresh
   // target dir only mattered for the recording, so it isn't retyped.
@@ -304,7 +318,7 @@
     if (!text) { d.textContent = '\u00A0'; return d; }
     if (kind === 'cmd') {
       d.appendChild(span('ansi-dim', '$ '));
-      d.appendChild(span('', text.replace(/^\$ /, '')));
+      d.appendChild(greenText(span('', ''), text.replace(/^\$ /, '')));
       return d;
     }
     const m = (kind === 'hit' || kind === 'ok' || kind === 'run') && STATUS.exec(text);
@@ -334,7 +348,7 @@
   function typeCommand() {
     let n = 0;
     const key = () => {
-      typed.textContent = command.slice(0, ++n);
+      greenText(typed, command.slice(0, ++n));
       if (n < command.length) setTimeout(key, 45 + Math.random() * 90);
     };
     setTimeout(key, 700);
@@ -344,7 +358,7 @@
     term.innerHTML = '';
     L.forEach(([, k, t]) => term.appendChild(lineNode(k, t, true)));
     setStats(CG.crates, CG.wall);
-    typed.textContent = command;
+    greenText(typed, command);
     finish();
   }
 

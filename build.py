@@ -273,6 +273,69 @@ def section_head(block: Block, target: str, extra_link: bool = True) -> str:
     return f'<div class="reveal max-w-2xl">{head}</div>'
 
 
+# ─────────────────────────────  "cargo green"  ─────────────────────────────
+
+GREEN_TOKENS = re.compile(r"(<!--.*?-->|<[^>]*>)", re.S)
+GREEN_TAG = re.compile(r"<(/?)([a-zA-Z][\w-]*)([^>]*)>", re.S)
+GREEN_WORDS = re.compile(r"(?<![\w-])cargo(\s+)green(?![\w-])")
+GREEN_ALREADY = re.compile(r"""class=["'][^"']*\b(?:cg|hl|text-moss-\d+)\b""")
+RAW_TAGS = {"script", "style", "title", "textarea"}
+VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+
+
+def green_words(page: str) -> str:
+    """Colour the word green of every "cargo green" in a page's text, code blocks included:
+    `<span class="cg">green</span>`. Never in attributes, <script>, <style>, <title> nor <textarea>
+    (none can hold markup), nor where green is already coloured. Not "cargo-green" either.
+    Highlighted code splits "cargo green" across tags; the words are found across them."""
+    parts = GREEN_TOKENS.split(page)            # text at even indices, tags and comments at odd ones
+    stack: list[tuple[str, bool]] = []          # open elements: (tag, colours its text green)
+    raw = None
+    stream, owner = [], []                      # the text, and which part each character comes from
+    colored = {}
+    for i, part in enumerate(parts):
+        if i % 2:
+            stream.append("\0")                 # matches may cross inline tags, never a raw element
+            owner.append(-1)
+            m = GREEN_TAG.match(part)
+            if not m:
+                continue
+            closing, tag, rest = m.group(1), m.group(2).lower(), m.group(3)
+            if raw:
+                raw = None if closing and tag == raw else raw
+            elif closing:
+                while stack:
+                    if stack.pop()[0] == tag:
+                        break
+            elif tag in RAW_TAGS:
+                raw = tag
+            elif tag not in VOID_TAGS and not rest.rstrip().endswith("/"):
+                stack.append((tag, bool(GREEN_ALREADY.search(rest))))
+        elif not raw:
+            colored[i] = any(green for _, green in stack)
+            stream.append(part)
+            owner.extend([i] * len(part))
+    text = "".join(s if s != "\0" else "" for s in stream)
+    # owner has one entry per character of the text, a -1 per tag: drop those to line them up.
+    owner = [o for o in owner if o != -1]
+    starts: dict[int, int] = {}
+    for i, o in enumerate(owner):
+        starts.setdefault(o, i)
+    wraps: dict[int, list[int]] = {}            # part -> offsets of "green" in it
+    for m in GREEN_WORDS.finditer(text):
+        at = m.end() - len("green")
+        part = owner[at]
+        if owner[m.end() - 1] != part or colored.get(part):
+            continue                            # green split across tags, or already coloured
+        wraps.setdefault(part, []).append(at - starts[part])
+    for part, offsets in wraps.items():
+        chunk = parts[part]
+        for off in reversed(offsets):
+            chunk = chunk[:off] + '<span class="cg">green</span>' + chunk[off + 5:]
+        parts[part] = chunk
+    return "".join(parts)
+
+
 # ─────────────────────────────  sections  ─────────────────────────────
 
 def lang_select(ui: Block, lang: str) -> str:
@@ -1007,6 +1070,7 @@ def build(out_path: Path) -> Path:
 </html>
 """
 
+    doc = green_words(doc)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     # Tailwind scans the page it styles, so write it once, compile, then fill the slot.
     out_path.write_text(doc, encoding="utf-8")

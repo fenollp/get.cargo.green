@@ -114,7 +114,7 @@
           <path d="M4.6 9.6 16 16m0 0 11.4-6.4M16 16v12.8" stroke="#34D399" stroke-width="1.6" stroke-opacity=".45" stroke-linejoin="round"/>
           <circle cx="16" cy="16" r="2.6" fill="#34D399"/>
         </svg>
-        <span class="gh-word">cargo<span> green</span></span>
+        <span class="gh-word">cargo<span> <span class="cg">green</span></span></span>
       </a>
     </div>
 
@@ -228,7 +228,7 @@
   <img src="../assets/docs/logo.svg" alt="logo">
 
     </a>
-    cargo green
+    cargo <span class="cg">green</span>
   </label>
   
     <div class="md-nav__source">
@@ -659,7 +659,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green bench
+    cargo <span class="cg">green</span> bench
   
 
     
@@ -687,7 +687,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green build
+    cargo <span class="cg">green</span> build
   
 
     
@@ -715,7 +715,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green check
+    cargo <span class="cg">green</span> check
   
 
     
@@ -743,7 +743,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green clippy
+    cargo <span class="cg">green</span> clippy
   
 
     
@@ -771,7 +771,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green doc
+    cargo <span class="cg">green</span> doc
   
 
     
@@ -799,7 +799,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green fetch
+    cargo <span class="cg">green</span> fetch
   
 
     
@@ -827,7 +827,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green install
+    cargo <span class="cg">green</span> install
   
 
     
@@ -855,7 +855,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green package
+    cargo <span class="cg">green</span> package
   
 
     
@@ -883,7 +883,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green publish
+    cargo <span class="cg">green</span> publish
   
 
     
@@ -911,7 +911,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green run
+    cargo <span class="cg">green</span> run
   
 
     
@@ -939,7 +939,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green rustc
+    cargo <span class="cg">green</span> rustc
   
 
     
@@ -967,7 +967,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green rustdoc
+    cargo <span class="cg">green</span> rustdoc
   
 
     
@@ -1004,7 +1004,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green test
+    cargo <span class="cg">green</span> test
   
 
     
@@ -1022,7 +1022,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green test
+    cargo <span class="cg">green</span> test
   
 
     
@@ -1053,7 +1053,7 @@
   <a href="#with-cargo-green" class="md-nav__link">
     <span class="md-ellipsis">
       
-        With cargo green
+        With cargo <span class="cg">green</span>
       
     </span>
   </a>
@@ -1332,7 +1332,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green update
+    cargo <span class="cg">green</span> update
   
 
     
@@ -1360,7 +1360,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green supergreen
+    cargo <span class="cg">green</span> supergreen
   
 
     
@@ -1696,7 +1696,7 @@
   <a href="#with-cargo-green" class="md-nav__link">
     <span class="md-ellipsis">
       
-        With cargo green
+        With cargo <span class="cg">green</span>
       
     </span>
   </a>
@@ -1980,22 +1980,22 @@
 <h1 id="cargo-green-test">cargo <span class="hl">green</span> test<a class="headerlink" href="#cargo-green-test" title="Permanent link">&para;</a></h1>
 <p class="lede">Build your tests out of the cache, then run them.</p>
 
-<p><code>cargo green test</code> builds your test binaries like <a href="../build/"><code>cargo green build</code></a>, every crate in a
+<p><code>cargo <span class="cg">green</span> test</code> builds your test binaries like <a href="../build/"><code>cargo <span class="cg">green</span> build</code></a>, every crate in a
 sandbox and cached, then runs them on your machine, as <code>cargo test</code> does. On a fresh CI runner,
 the build part is mostly downloads.</p>
-<h2 id="with-cargo-green">With cargo green<a class="headerlink" href="#with-cargo-green" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>cargo<span class="w"> </span>green<span class="w"> </span><span class="nb">test</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>cargo<span class="w"> </span>green<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--workspace<span class="w"> </span>--locked
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>cargo<span class="w"> </span>green<span class="w"> </span><span class="nb">test</span><span class="w"> </span>my_module::some_test<span class="w"> </span>--<span class="w"> </span>--nocapture
+<h2 id="with-cargo-green">With cargo <span class="cg">green</span><a class="headerlink" href="#with-cargo-green" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>cargo<span class="w"> </span><span class="cg">green</span><span class="w"> </span><span class="nb">test</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>cargo<span class="w"> </span><span class="cg">green</span><span class="w"> </span><span class="nb">test</span><span class="w"> </span>--workspace<span class="w"> </span>--locked
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>cargo<span class="w"> </span><span class="cg">green</span><span class="w"> </span><span class="nb">test</span><span class="w"> </span>my_module::some_test<span class="w"> </span>--<span class="w"> </span>--nocapture
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="c1"># Short form</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>cargo<span class="w"> </span>green<span class="w"> </span>t
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>cargo<span class="w"> </span><span class="cg">green</span><span class="w"> </span>t
 </code></pre></div>
 <p>Compile the tests on a bigger machine, run them locally:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nv">DOCKER_HOST</span><span class="o">=</span>ssh://build-box<span class="w"> </span>cargo<span class="w"> </span>green<span class="w"> </span><span class="nb">test</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nv">DOCKER_HOST</span><span class="o">=</span>ssh://build-box<span class="w"> </span>cargo<span class="w"> </span><span class="cg">green</span><span class="w"> </span><span class="nb">test</span>
 </code></pre></div>
 <p>Like the look of it? Make it invisible:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">alias</span><span class="w"> </span><span class="nv">cargo</span><span class="o">=</span><span class="s1">'cargo green'</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">alias</span><span class="w"> </span><span class="nv">cargo</span><span class="o">=</span><span class="s1">'cargo <span class="cg">green</span>'</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>cargo<span class="w"> </span><span class="nb">test</span>
 </code></pre></div>
 <div class="admonition warning">
@@ -2003,14 +2003,14 @@ the build part is mostly downloads.</p>
 <p>Tests, benchmarks and doctests run on your machine, malicious code included. See the
 <a href="../security/">security model</a>.</p>
 </div>
-<p><strong>See also:</strong> <a href="../bench/"><code>cargo green bench</code></a>, <a href="../remote-execution/">remote execution</a>.</p>
+<p><strong>See also:</strong> <a href="../bench/"><code>cargo <span class="cg">green</span> bench</code></a>, <a href="../remote-execution/">remote execution</a>.</p>
 <div class="admonition tip">
 <p class="admonition-title">Alias</p>
-<p><code>cargo green t</code> is short for <code>cargo green test</code>, as with <code>cargo</code>.</p>
+<p><code>cargo <span class="cg">green</span> t</code> is short for <code>cargo <span class="cg">green</span> test</code>, as with <code>cargo</code>.</p>
 </div>
 <h2 id="cargo-test-reference"><code>cargo test</code> reference<a class="headerlink" href="#cargo-test-reference" title="Permanent link">&para;</a></h2>
 <div class="upstream">
-<p>Everything below is <a href="https://doc.rust-lang.org/cargo/commands/cargo-test.html">Cargo's own documentation</a> for <code>cargo test</code>, from <a href="https://github.com/rust-lang/cargo/blob/0.101.0/doc/book/src/commands/cargo-test.md">cargo 0.101.0</a> (Rust 1.100.1). <code>cargo green test</code> takes the same options and passes them on to <code>cargo</code>. <a class="edit" href="https://github.com/rust-lang/cargo/edit/master/doc/man/cargo-test.md" title="Edit the cargo-test man page on GitHub" aria-label="Edit the cargo-test man page on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></a></p>
+<p>Everything below is <a href="https://doc.rust-lang.org/cargo/commands/cargo-test.html">Cargo's own documentation</a> for <code>cargo test</code>, from <a href="https://github.com/rust-lang/cargo/blob/0.101.0/doc/book/src/commands/cargo-test.md">cargo 0.101.0</a> (Rust 1.100.1). <code>cargo <span class="cg">green</span> test</code> takes the same options and passes them on to <code>cargo</code>. <a class="edit" href="https://github.com/rust-lang/cargo/edit/master/doc/man/cargo-test.md" title="Edit the cargo-test man page on GitHub" aria-label="Edit the cargo-test man page on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></a></p>
 </div>
 <h3 id="name">NAME<a class="headerlink" href="#name" title="Permanent link">&para;</a></h3>
 <p>cargo-test --- Execute unit and integration tests of a package</p>
@@ -2602,7 +2602,7 @@ details on environment variables that Cargo reads.</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                cargo green rustdoc
+                cargo <span class="cg">green</span> rustdoc
               </div>
             </div>
           </a>
@@ -2615,7 +2615,7 @@ details on environment variables that Cargo reads.</p>
                 Next
               </span>
               <div class="md-ellipsis">
-                cargo green update
+                cargo <span class="cg">green</span> update
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -2632,7 +2632,7 @@ details on environment variables that Cargo reads.</p>
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      © 2026 cargo.green · CLI licensed AGPL-3.0 · Command references come from <a href="https://doc.rust-lang.org/cargo/">the Cargo Book</a> and <a href="https://doc.rust-lang.org/clippy/">the Clippy Book</a> (MIT OR Apache-2.0) · cargo green is not affiliated with the Rust Foundation or the Rust Project.
+      © 2026 cargo.green · CLI licensed AGPL-3.0 · Command references come from <a href="https://doc.rust-lang.org/cargo/">the Cargo Book</a> and <a href="https://doc.rust-lang.org/clippy/">the Clippy Book</a> (MIT OR Apache-2.0) · cargo <span class="cg">green</span> is not affiliated with the Rust Foundation or the Rust Project.
     </div>
   
   
