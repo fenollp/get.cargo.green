@@ -51,6 +51,12 @@ CLIPPY = "https://github.com/rust-lang/rust-clippy"
 CARGO_BOOK = "https://doc.rust-lang.org/cargo"
 RAW = "https://raw.githubusercontent.com"
 
+# Where to edit what the pages show from upstream: the sources on their default branch (GitHub's
+# editor ignores #anchors). Cargo's command pages are generated from its man pages.
+EDIT_README = f"{SUPERGREEN}/edit/main/README.md"
+EDIT_CARGO = f"{CARGO}/edit/master/doc/man/cargo-{{command}}.md"
+EDIT_CLIPPY = f"{CLIPPY}/edit/master/book/src/usage.md"
+
 # Cargo's one-letter aliases, as handled in main.rs: each gets a redirect to its command's page.
 ALIASES = {"b": "build", "c": "check", "d": "doc", "r": "run", "t": "test"}
 
@@ -243,7 +249,8 @@ LIST_ITEM = re.compile(r"^( *)(?:[*+-]|\d{1,9}[.)])[ \t]")
 
 
 def gfm_lists(text: str) -> str:
-    """Lists as GitHub reads them, written so Python-Markdown reads them the same:
+    """Lists as GitHub reads them (the README's, and ours under docs/pages/), written so
+    Python-Markdown reads them the same:
     - GitHub starts a list right under a paragraph; Python-Markdown needs a blank line first, or
       the `* item` lines run on as text;
     - GitHub nests an item indented by 2 or 3 spaces; Python-Markdown wants 4 per level, or the
@@ -343,8 +350,20 @@ def absolute_page_links(text: str, commands: set[str]) -> str:
                   text)
 
 
+PENCIL = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+          'stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83'
+          'l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>')
+
+
+def edit_link(url: str, what: str) -> str:
+    """A pencil after an upstream note, to edit that source on GitHub."""
+    label = html.escape(f"Edit {what} on GitHub", quote=True)
+    return f' <a class="edit" href="{url}" title="{label}" aria-label="{label}">{PENCIL}</a>'
+
+
 def command_page(command: str, lock: dict, commands: set[str]) -> str:
     fields, body = front_matter((COMMANDS / f"{command}.md").read_text(encoding="utf-8"))
+    body = gfm_lists(body)
     tag, rust = lock["cargo"]["tag"], lock["cargo"]["rust"]
     book = CARGO_BOOK
     aliases = [a for a, c in ALIASES.items() if c == command and a in lock["handled"]]
@@ -378,7 +397,8 @@ def command_page(command: str, lock: dict, commands: set[str]) -> str:
         "",
         f'<div class="upstream" markdown>Everything below is <a href="{book}/commands/cargo-{command}.html">'
         f"Cargo's own documentation</a> for `cargo {command}`, from [cargo {tag}]({source}) (Rust {rust}). "
-        f"`cargo green {command}` takes the same options and passes them on to `cargo`.</div>",
+        f"`cargo green {command}` takes the same options and passes them on to `cargo`."
+        f"{edit_link(EDIT_CARGO.format(command=command), f'the cargo-{command} man page')}</div>",
         "",
         upstream.strip(),
         "",
@@ -396,7 +416,8 @@ def command_page(command: str, lock: dict, commands: set[str]) -> str:
             "## Clippy usage",
             "",
             f'<div class="upstream" markdown>From the Clippy Book\'s '
-            f'[Usage]({CLIPPY}/blob/{clippy_tag}/book/src/usage.md) chapter, at `{clippy_tag}`.</div>',
+            f'[Usage]({CLIPPY}/blob/{clippy_tag}/book/src/usage.md) chapter, at `{clippy_tag}`.'
+            f'{edit_link(EDIT_CLIPPY, "the Usage chapter")}</div>',
             "",
             shift_headings(clippy, 1).strip(),
             "",
@@ -415,7 +436,8 @@ def readme_page(page: str, sections: list[tuple[str, str]], title: str, lock: di
             parts += [f"## {heading}", ""]
         parts += [rewrite_readme_links(body, page, anchors, commit).rstrip(), ""]
     parts += ["", f'<div class="upstream" markdown>This page is the *{sections[0][0]}* section of '
-                  f"[supergreen's README]({SUPERGREEN}/blob/{commit}/README.md#{github_slug(sections[0][0])}).</div>", ""]
+                  f"[supergreen's README]({SUPERGREEN}/blob/{commit}/README.md#{github_slug(sections[0][0])})."
+                  f"{edit_link(EDIT_README, 'the README')}</div>", ""]
     return "\n".join(parts)
 
 
@@ -425,6 +447,8 @@ def compose(lock: dict) -> tuple[Path, list[str]]:
         shutil.rmtree(WORK)
     src = WORK / "src"
     shutil.copytree(PAGES, src, ignore=shutil.ignore_patterns("commands"))
+    for page in src.rglob("*.md"):             # hand-written, so written as on GitHub too
+        page.write_text(gfm_lists(page.read_text(encoding="utf-8")), encoding="utf-8")
     shutil.copytree(DOCS / "overrides", WORK / "overrides")
 
     names = lock["handled"]
@@ -458,6 +482,7 @@ def compose(lock: dict) -> tuple[Path, list[str]]:
 
     # `cargo green supergreen`: our words, then the README's usage.
     fields, body = front_matter((COMMANDS / "supergreen.md").read_text(encoding="utf-8"))
+    body = gfm_lists(body)
     usage = rewrite_readme_links(pages["supergreen"][0][1], "supergreen", anchors, lock["supergreen"]["commit"])
     (src / "supergreen.md").write_text("\n".join([
         "---", f"title: {yaml_str('cargo green supergreen')}",

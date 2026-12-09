@@ -507,3 +507,10 @@ html { font-size: 125%; }
 }
 .md-typeset :is(.admonition, details):not(.warning, .caution, .attention, .danger, .error, .failure, .bug)
   > :is(.admonition-title, summary)::before { background-color: rgb(var(--g-moss-400)); }
+/* The pencil after an upstream note: edit that source on GitHub */
+.md-typeset .upstream a.edit {
+  display: inline-flex; vertical-align: -.2em; margin-left: .3em; padding: .15em; border-radius: .3em;
+  color: rgb(var(--g-slate-500)); text-decoration: none;
+}
+.md-typeset .upstream a.edit:hover, .md-typeset .upstream a.edit:focus-visible { color: rgb(var(--g-moss-400)); }
+.md-typeset .upstream a.edit svg { width: 1.1em; height: 1.1em; }
