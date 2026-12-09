@@ -124,13 +124,10 @@
       if (e.key === 'f' || e.key === 's' || e.key === '/') { e.preventDefault(); open(); }
     });
 
-    // Shared search links (the docs' search.share): ?q=words opens the search on them.
-    const params = new URLSearchParams(location.search);
-    if (params.has('q')) {
-      open(params.get('q'));
-      params.delete('q');
-      history.replaceState(history.state, '', location.pathname + (params.size ? '?' + params : '') + location.hash);
-    }
+    // Shared search links (the docs' search.share): ?q=words opens the search on them. The URL
+    // keeps its ?q=, so it can be copied, shared or reloaded as is.
+    const q = new URLSearchParams(location.search).get('q');
+    if (q !== null) open(q);
   }
 
   /* ---------- Language picker (the inline scripts pick the stored or OS language on load) ---------- */

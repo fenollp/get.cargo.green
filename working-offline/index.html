@@ -1405,6 +1405,10 @@
                   
 
 
+  <a href="https://github.com/fenollp/supergreen/edit/main/README.md" title="Edit the Working offline section of supergreen's README" aria-label="Edit the Working offline section of supergreen's README" class="md-content__button md-icon gh-edit" rel="edit">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
+  </a>
+
 
 <h1 id="working-offline">Working offline<a class="headerlink" href="#working-offline" title="Permanent link">&para;</a></h1>
 <p>Fetch while online, then build with <code>--offline</code> (or <code>--frozen</code>):</p>
@@ -1415,9 +1419,6 @@
 <p>Besides your dependencies (from eg. <code>crates.io</code> or <code>git</code>), <code>fetch</code> pulls the base stage builds start from.</p>
 <p><strong>Note:</strong> when cross compiling, each target has a base stage of its own, with that target's <code>std</code>. <code>fetch</code> only pulls those of the targets given as <code>--target</code>, <code>--config build.target=…</code> or <code>$CARGO_BUILD_TARGET</code>, not of those set in config files' <code>build.target</code> nor through aliases. The first build for such a target makes its base, which needs the network. <code>cargo <span class="cg">green</span> supergreen show-rust-base</code> only knows of the host's base.</p>
 <p>Crate compilations and build scripts run without network access whether or not you're offline. To change that see <a href="../configuration/#cargogreen_deps_network"><code>$CARGOGREEN_DEPS_NETWORK</code></a>.</p>
-<div class="upstream">
-<p>This page is the <em>Working offline</em> section of <a href="https://github.com/fenollp/supergreen/blob/0ef5ae35132c0b116ad0cff0c5975a81cbea2d1e/README.md#working-offline">supergreen's README</a>. <a class="edit" href="https://github.com/fenollp/supergreen/edit/main/README.md" title="Edit the README on GitHub" aria-label="Edit the README on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></a></p>
-</div>
 
 
 

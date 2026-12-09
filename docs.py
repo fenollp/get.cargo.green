@@ -441,16 +441,16 @@ def command_page(command: str, lock: dict, commands: set[str]) -> str:
 def readme_page(page: str, sections: list[tuple[str, str]], title: str, lock: dict,
                 anchors: dict[str, tuple[str, str]], intro: str = "") -> str:
     commit = lock["supergreen"]["commit"]
-    parts = ["---", f"title: {yaml_str(title)}", "---", "", f"# {title}", ""]
+    # The page's source is a section of supergreen's README: Material's edit button opens that.
+    parts = ["---", f"title: {yaml_str(title)}", f"edit: {EDIT_README}",
+             f"edit_title: {yaml_str(f'Edit the {sections[0][0]} section of supergreen' + chr(39) + 's README')}",
+             "---", "", f"# {title}", ""]
     if intro:
         parts += [intro.rstrip(), ""]
     for i, (heading, body) in enumerate(sections):
         if i:
             parts += [f"## {heading}", ""]
         parts += [rewrite_readme_links(body, page, anchors, commit).rstrip(), ""]
-    parts += ["", f'<div class="upstream" markdown>This page is the *{sections[0][0]}* section of '
-                  f"[supergreen's README]({SUPERGREEN}/blob/{commit}/README.md#{github_slug(sections[0][0])})."
-                  f"{edit_link(EDIT_README, 'the README')}</div>", ""]
     return "\n".join(parts)
 
 

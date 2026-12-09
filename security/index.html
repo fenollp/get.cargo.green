@@ -1405,6 +1405,10 @@
                   
 
 
+  <a href="https://github.com/fenollp/supergreen/edit/main/README.md" title="Edit the Security section of supergreen's README" aria-label="Edit the Security section of supergreen's README" class="md-content__button md-icon gh-edit" rel="edit">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
+  </a>
+
 
 <h1 id="security">Security<a class="headerlink" href="#security" title="Permanent link">&para;</a></h1>
 <p>Building a crate runs code: build scripts and procedural macros, yours and your dependencies'. <code>cargo</code> runs it as you, with your files, your secrets and your network. <code>cargo <span class="cg">green</span></code> wraps <code>rustc</code> calls and build scripts in a runner (eg. BuildKit containers) instead:</p>
@@ -1426,9 +1430,6 @@
 <li>These are containers, not virtual machines: the kernel is shared.</li>
 <li><code>$CARGOGREEN_RUNNER=none</code> is <strong>not</strong> a way to avoid running foreign code. It only reuses what earlier containerized builds stored: everything else is compiled and run on your machine, without any sandbox.</li>
 </ul>
-<div class="upstream">
-<p>This page is the <em>Security</em> section of <a href="https://github.com/fenollp/supergreen/blob/0ef5ae35132c0b116ad0cff0c5975a81cbea2d1e/README.md#security">supergreen's README</a>. <a class="edit" href="https://github.com/fenollp/supergreen/edit/main/README.md" title="Edit the README on GitHub" aria-label="Edit the README on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></a></p>
-</div>
 
 
 
