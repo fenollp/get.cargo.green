@@ -56,6 +56,8 @@ RAW = "https://raw.githubusercontent.com"
 EDIT_README = f"{SUPERGREEN}/edit/main/README.md"
 EDIT_CARGO = f"{CARGO}/edit/master/doc/man/cargo-{{command}}.md"
 EDIT_CLIPPY = f"{CLIPPY}/edit/master/book/src/usage.md"
+# And our own pages, docs/pages/ of this site's repository: Material's edit button (overrides/partials/actions.html).
+EDIT_OURS = "https://github.com/fenollp/get.cargo.green/edit/main/docs/pages/"
 
 # Cargo's one-letter aliases, as handled in main.rs: each gets a redirect to its command's page.
 ALIASES = {"b": "build", "c": "check", "d": "doc", "r": "run", "t": "test"}
@@ -355,6 +357,13 @@ PENCIL = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
           'l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>')
 
 
+def with_edit(text: str, url: str) -> str:
+    """A page's source, with `edit: url` in its front matter."""
+    if text.startswith("---\n"):
+        return f"---\nedit: {url}\n" + text[4:]
+    return f"---\nedit: {url}\n---\n\n" + text
+
+
 def edit_link(url: str, what: str) -> str:
     """A pencil after an upstream note, to edit that source on GitHub."""
     label = html.escape(f"Edit {what} on GitHub", quote=True)
@@ -379,6 +388,7 @@ def command_page(command: str, lock: dict, commands: set[str]) -> str:
         "---",
         f"title: {yaml_str('cargo green ' + command)}",
         f"description: {yaml_str(fields.get('description', ''))}",
+        f"edit: {EDIT_OURS}commands/{command}.md",
         "---",
         "",
         f'# cargo <span class="hl">green</span> {command}',
@@ -448,7 +458,8 @@ def compose(lock: dict) -> tuple[Path, list[str]]:
     src = WORK / "src"
     shutil.copytree(PAGES, src, ignore=shutil.ignore_patterns("commands"))
     for page in src.rglob("*.md"):             # hand-written, so written as on GitHub too
-        page.write_text(gfm_lists(page.read_text(encoding="utf-8")), encoding="utf-8")
+        text = gfm_lists(page.read_text(encoding="utf-8"))
+        page.write_text(with_edit(text, EDIT_OURS + page.relative_to(src).as_posix()), encoding="utf-8")
     shutil.copytree(DOCS / "overrides", WORK / "overrides")
 
     names = lock["handled"]
@@ -486,7 +497,8 @@ def compose(lock: dict) -> tuple[Path, list[str]]:
     usage = rewrite_readme_links(pages["supergreen"][0][1], "supergreen", anchors, lock["supergreen"]["commit"])
     (src / "supergreen.md").write_text("\n".join([
         "---", f"title: {yaml_str('cargo green supergreen')}",
-        f"description: {yaml_str(fields.get('description', ''))}", "---", "",
+        f"description: {yaml_str(fields.get('description', ''))}",
+        f"edit: {EDIT_OURS}commands/supergreen.md", "---", "",
         "# cargo green supergreen", "",
         f'<p class="lede">{fields.get("lede", "")}</p>' if fields.get("lede") else "", "",
         body.replace("{{ usage }}", usage.strip()).rstrip(), ""]), encoding="utf-8")
