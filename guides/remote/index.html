@@ -114,7 +114,7 @@
           <path d="M4.6 9.6 16 16m0 0 11.4-6.4M16 16v12.8" stroke="#34D399" stroke-width="1.6" stroke-opacity=".45" stroke-linejoin="round"/>
           <circle cx="16" cy="16" r="2.6" fill="#34D399"/>
         </svg>
-        <span class="gh-word">cargo<span> green</span></span>
+        <span class="gh-word">cargo<span> <span class="cg">green</span></span></span>
       </a>
     </div>
 
@@ -228,7 +228,7 @@
   <img src="../../assets/docs/logo.svg" alt="logo">
 
     </a>
-    cargo green
+    cargo <span class="cg">green</span>
   </label>
   
     <div class="md-nav__source">
@@ -768,7 +768,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green bench
+    cargo <span class="cg">green</span> bench
   
 
     
@@ -796,7 +796,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green build
+    cargo <span class="cg">green</span> build
   
 
     
@@ -824,7 +824,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green check
+    cargo <span class="cg">green</span> check
   
 
     
@@ -852,7 +852,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green clippy
+    cargo <span class="cg">green</span> clippy
   
 
     
@@ -880,7 +880,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green doc
+    cargo <span class="cg">green</span> doc
   
 
     
@@ -908,7 +908,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green fetch
+    cargo <span class="cg">green</span> fetch
   
 
     
@@ -936,7 +936,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green install
+    cargo <span class="cg">green</span> install
   
 
     
@@ -964,7 +964,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green package
+    cargo <span class="cg">green</span> package
   
 
     
@@ -992,7 +992,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green publish
+    cargo <span class="cg">green</span> publish
   
 
     
@@ -1020,7 +1020,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green run
+    cargo <span class="cg">green</span> run
   
 
     
@@ -1048,7 +1048,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green rustc
+    cargo <span class="cg">green</span> rustc
   
 
     
@@ -1076,7 +1076,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green rustdoc
+    cargo <span class="cg">green</span> rustdoc
   
 
     
@@ -1104,7 +1104,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green test
+    cargo <span class="cg">green</span> test
   
 
     
@@ -1132,7 +1132,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green update
+    cargo <span class="cg">green</span> update
   
 
     
@@ -1160,7 +1160,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green supergreen
+    cargo <span class="cg">green</span> supergreen
   
 
     
@@ -1575,50 +1575,50 @@
 <h1 id="compile-on-a-bigger-machine">Compile on a bigger machine<a class="headerlink" href="#compile-on-a-bigger-machine" title="Permanent link">&para;</a></h1>
 <p>Your laptop is fine for writing code and less so for compiling it. You have SSH access to a beefier
 box (a workstation under the desk, a cloud VM, a shared build server) that runs <code>docker</code>. With
-<code>cargo green</code>, the box compiles and your laptop gets the results: binaries, test executables, all
+<code>cargo <span class="cg">green</span></code>, the box compiles and your laptop gets the results: binaries, test executables, all
 of <code>target/</code>. Nothing else to install there.</p>
 <h2 id="over-ssh">Over SSH<a class="headerlink" href="#over-ssh" title="Permanent link">&para;</a></h2>
 <p>Say <code>~/.ssh/config</code> knows the box as <code>extra-oomph</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nv">DOCKER_HOST</span><span class="o">=</span>ssh://extra-oomph<span class="w"> </span>cargo<span class="w"> </span>green<span class="w"> </span><span class="nb">test</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nv">DOCKER_HOST</span><span class="o">=</span>ssh://extra-oomph<span class="w"> </span>cargo<span class="w"> </span><span class="cg">green</span><span class="w"> </span><span class="nb">test</span>
 </code></pre></div>
 <p>The tests compile over there, then run here. Same for anything else:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nv">DOCKER_HOST</span><span class="o">=</span>ssh://extra-oomph<span class="w"> </span>cargo<span class="w"> </span>green<span class="w"> </span>build<span class="w"> </span>--release
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nv">DOCKER_HOST</span><span class="o">=</span>ssh://extra-oomph<span class="w"> </span>cargo<span class="w"> </span>green<span class="w"> </span>run<span class="w"> </span>--bin<span class="w"> </span>server
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nv">DOCKER_HOST</span><span class="o">=</span>ssh://extra-oomph<span class="w"> </span>cargo<span class="w"> </span><span class="cg">green</span><span class="w"> </span>build<span class="w"> </span>--release
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nv">DOCKER_HOST</span><span class="o">=</span>ssh://extra-oomph<span class="w"> </span>cargo<span class="w"> </span><span class="cg">green</span><span class="w"> </span>run<span class="w"> </span>--bin<span class="w"> </span>server
 </code></pre></div>
 <ul>
-<li><code>cargo green</code> uses your <code>ssh</code> command, so your <code>~/.ssh/config</code> applies: aliases, <code>ProxyJump</code>,
+<li><code>cargo <span class="cg">green</span></code> uses your <code>ssh</code> command, so your <code>~/.ssh/config</code> applies: aliases, <code>ProxyJump</code>,
   <code>IdentityFile</code>, …</li>
 <li>Use an <code>ssh-agent</code>, or a key without a passphrase: a few connections get opened, each would prompt.</li>
-<li>A build opens many connections, at least one per crate. <code>cargo green</code> pools them, so the whole
+<li>A build opens many connections, at least one per crate. <code>cargo <span class="cg">green</span></code> pools them, so the whole
   build only pays for a few SSH handshakes.</li>
 </ul>
 <h2 id="make-it-stick">Make it stick<a class="headerlink" href="#make-it-stick" title="Permanent link">&para;</a></h2>
 <p>With a <a href="https://docs.docker.com/engine/manage-resources/contexts/">docker context</a>, every
-<code>cargo green</code> command builds over there, no variable needed:</p>
+<code>cargo <span class="cg">green</span></code> command builds over there, no variable needed:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>docker<span class="w"> </span>context<span class="w"> </span>create<span class="w"> </span>extra-oomph<span class="w"> </span>--docker<span class="w"> </span><span class="nv">host</span><span class="o">=</span>ssh://extra-oomph
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>docker<span class="w"> </span>context<span class="w"> </span>use<span class="w"> </span>extra-oomph
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>cargo<span class="w"> </span>green<span class="w"> </span>build
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>cargo<span class="w"> </span><span class="cg">green</span><span class="w"> </span>build
 </code></pre></div>
 <p>Or scope it to one project with <a href="https://direnv.net/">direnv</a>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># .envrc</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">DOCKER_HOST</span><span class="o">=</span>ssh://extra-oomph
 </code></pre></div>
 <h2 id="each-daemon-its-builder">Each daemon its builder<a class="headerlink" href="#each-daemon-its-builder" title="Permanent link">&para;</a></h2>
-<p><code>cargo green</code> manages a BuildKit builder for each daemon it builds with, named after it, and keeps
+<p><code>cargo <span class="cg">green</span></code> manages a BuildKit builder for each daemon it builds with, named after it, and keeps
 it up to date. Switching between your laptop and the box doesn't re-create builders back and forth,
 and each keeps its own build cache.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nv">DOCKER_HOST</span><span class="o">=</span>ssh://extra-oomph<span class="w"> </span>cargo<span class="w"> </span>green<span class="w"> </span>supergreen<span class="w"> </span>builder<span class="w">   </span><span class="c1"># inspect the box's builder</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>cargo<span class="w"> </span>green<span class="w"> </span>supergreen<span class="w"> </span>builder<span class="w">                                   </span><span class="c1"># and the local one</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nv">DOCKER_HOST</span><span class="o">=</span>ssh://extra-oomph<span class="w"> </span>cargo<span class="w"> </span><span class="cg">green</span><span class="w"> </span>supergreen<span class="w"> </span>builder<span class="w">   </span><span class="c1"># inspect the box's builder</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>cargo<span class="w"> </span><span class="cg">green</span><span class="w"> </span>supergreen<span class="w"> </span>builder<span class="w">                                   </span><span class="c1"># and the local one</span>
 </code></pre></div>
 <p>To use a builder of your own instead, see <a href="../../configuration/#buildx_builder"><code>$BUILDX_BUILDER</code></a>.</p>
 <h2 id="a-bare-buildkit-daemon">A bare BuildKit daemon<a class="headerlink" href="#a-bare-buildkit-daemon" title="Permanent link">&para;</a></h2>
 <p>No <code>docker</code> over there, only <code>buildkitd</code>? Point <code>$BUILDKIT_HOST</code> at it, over SSH or TCP with TLS:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nv">BUILDKIT_HOST</span><span class="o">=</span>ssh://extra-oomph<span class="w"> </span>cargo<span class="w"> </span>green<span class="w"> </span>build
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nv">BUILDKIT_HOST</span><span class="o">=</span>ssh://extra-oomph<span class="w"> </span>cargo<span class="w"> </span><span class="cg">green</span><span class="w"> </span>build
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="nb">export</span><span class="w"> </span><span class="nv">BUILDKIT_HOST</span><span class="o">=</span>tcp://buildkit.example.com:1234
 <a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="nb">export</span><span class="w"> </span><span class="nv">CARGOGREEN_BUILDKIT_TLSDIR</span><span class="o">=</span>~/.config/buildkit/certs<span class="w">   </span><span class="c1"># ca.pem, cert.pem, key.pem</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>cargo<span class="w"> </span>green<span class="w"> </span>build
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>cargo<span class="w"> </span><span class="cg">green</span><span class="w"> </span>build
 </code></pre></div>
 <h2 id="share-the-box-with-your-ci">Share the box with your CI<a class="headerlink" href="#share-the-box-with-your-ci" title="Permanent link">&para;</a></h2>
 <p>The box's builder keeps its cache, so a second build of the same crate, by anyone using the box,
@@ -1626,7 +1626,7 @@ is a cache hit. Add a registry cache to share it further: see <a href="../../cac
 <a href="../company/">at work, with a private GitLab</a>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Only compiling is remote: tests, benchmarks and <code>cargo green run</code> execute on your machine.
+<p>Only compiling is remote: tests, benchmarks and <code>cargo <span class="cg">green</span> run</code> execute on your machine.
 Images the box needs (such as a custom <a href="../../configuration/#cargogreen_base_image"><code>base-image</code></a>)
 must be reachable from it.</p>
 </div>
@@ -1712,7 +1712,7 @@ must be reachable from it.</p>
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      © 2026 cargo.green · CLI licensed AGPL-3.0 · Command references come from <a href="https://doc.rust-lang.org/cargo/">the Cargo Book</a> and <a href="https://doc.rust-lang.org/clippy/">the Clippy Book</a> (MIT OR Apache-2.0) · cargo green is not affiliated with the Rust Foundation or the Rust Project.
+      © 2026 cargo.green · CLI licensed AGPL-3.0 · Command references come from <a href="https://doc.rust-lang.org/cargo/">the Cargo Book</a> and <a href="https://doc.rust-lang.org/clippy/">the Clippy Book</a> (MIT OR Apache-2.0) · cargo <span class="cg">green</span> is not affiliated with the Rust Foundation or the Rust Project.
     </div>
   
   

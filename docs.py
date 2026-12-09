@@ -30,6 +30,9 @@ import tomllib
 import urllib.request
 from datetime import date
 from html.parser import HTMLParser
+
+sys.dont_write_bytecode = True                 # no __pycache__/ in the site's root
+from build import green_words                  # noqa: E402  "cargo green", in green, as on the landing page
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -693,6 +696,8 @@ def build() -> None:
     lock = json.loads(LOCK.read_text(encoding="utf-8"))
     config, commands = compose(lock)
     site = render(config)
+    for page in site.rglob("*.html"):
+        page.write_text(green_words(page.read_text(encoding="utf-8")), encoding="utf-8")
     landing = add_landing(site)
     files = publish(site, lock)
     pages = sum(1 for f in files if f.endswith("index.html"))

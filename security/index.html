@@ -114,7 +114,7 @@
           <path d="M4.6 9.6 16 16m0 0 11.4-6.4M16 16v12.8" stroke="#34D399" stroke-width="1.6" stroke-opacity=".45" stroke-linejoin="round"/>
           <circle cx="16" cy="16" r="2.6" fill="#34D399"/>
         </svg>
-        <span class="gh-word">cargo<span> green</span></span>
+        <span class="gh-word">cargo<span> <span class="cg">green</span></span></span>
       </a>
     </div>
 
@@ -228,7 +228,7 @@
   <img src="../assets/docs/logo.svg" alt="logo">
 
     </a>
-    cargo green
+    cargo <span class="cg">green</span>
   </label>
   
     <div class="md-nav__source">
@@ -654,7 +654,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green bench
+    cargo <span class="cg">green</span> bench
   
 
     
@@ -682,7 +682,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green build
+    cargo <span class="cg">green</span> build
   
 
     
@@ -710,7 +710,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green check
+    cargo <span class="cg">green</span> check
   
 
     
@@ -738,7 +738,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green clippy
+    cargo <span class="cg">green</span> clippy
   
 
     
@@ -766,7 +766,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green doc
+    cargo <span class="cg">green</span> doc
   
 
     
@@ -794,7 +794,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green fetch
+    cargo <span class="cg">green</span> fetch
   
 
     
@@ -822,7 +822,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green install
+    cargo <span class="cg">green</span> install
   
 
     
@@ -850,7 +850,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green package
+    cargo <span class="cg">green</span> package
   
 
     
@@ -878,7 +878,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green publish
+    cargo <span class="cg">green</span> publish
   
 
     
@@ -906,7 +906,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green run
+    cargo <span class="cg">green</span> run
   
 
     
@@ -934,7 +934,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green rustc
+    cargo <span class="cg">green</span> rustc
   
 
     
@@ -962,7 +962,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green rustdoc
+    cargo <span class="cg">green</span> rustdoc
   
 
     
@@ -990,7 +990,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green test
+    cargo <span class="cg">green</span> test
   
 
     
@@ -1018,7 +1018,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green update
+    cargo <span class="cg">green</span> update
   
 
     
@@ -1046,7 +1046,7 @@
   <span class="md-ellipsis">
     
   
-    cargo green supergreen
+    cargo <span class="cg">green</span> supergreen
   
 
     
@@ -1407,17 +1407,17 @@
 
 
 <h1 id="security">Security<a class="headerlink" href="#security" title="Permanent link">&para;</a></h1>
-<p>Building a crate runs code: build scripts and procedural macros, yours and your dependencies'. <code>cargo</code> runs it as you, with your files, your secrets and your network. <code>cargo green</code> wraps <code>rustc</code> calls and build scripts in a runner (eg. BuildKit containers) instead:</p>
+<p>Building a crate runs code: build scripts and procedural macros, yours and your dependencies'. <code>cargo</code> runs it as you, with your files, your secrets and your network. <code>cargo <span class="cg">green</span></code> wraps <code>rustc</code> calls and build scripts in a runner (eg. BuildKit containers) instead:</p>
 <ul>
 <li><strong>No network</strong> (<code>RUN --network=none</code>), so eg. build scripts can never reach the Internet. See: <a href="../configuration/#cargogreen_deps_network"><code>$CARGOGREEN_DEPS_NETWORK</code></a>.</li>
 <li><strong>A constrained filesystem:</strong> a sandbox holds the toolchain and what its step mounts, not your home directory or your SSH keys. Of your environment variables it only reads Cargo's and <code>rustc</code>'s (not those of registries, such as tokens), proxy settings and <a href="../configuration/#cargogreen_set_envs"><code>set-envs</code></a>.</li>
-<li><strong>Read-only sources:</strong> what a build writes in its sandbox doesn't reach your sources, your <code>$CARGO_HOME</code> nor your toolchain. Only its outputs come back, to the target directory. Moreover, with <code>cargo green</code>'s runner no build script can modify another crate's sources.</li>
+<li><strong>Read-only sources:</strong> what a build writes in its sandbox doesn't reach your sources, your <code>$CARGO_HOME</code> nor your toolchain. Only its outputs come back, to the target directory. Moreover, with <code>cargo <span class="cg">green</span></code>'s runner no build script can modify another crate's sources.</li>
 <li><strong>Hermetic and reproducible builds:</strong> the base and BuildKit frontend images are locked to digests, <code>rustup-init</code> and crate archives are checked against their SHA256, git dependencies are added at their locked commit and timestamps are fixed. Builds are written down as a Containerfile you can read and replay, see <a href="../configuration/#cargogreen_final_path"><code>$CARGOGREEN_FINAL_PATH</code></a>.</li>
 </ul>
 <p>This takes the sting out of <strong>common software supply chain attacks</strong>, where a compromised or typosquatted package acts as soon as it gets built: <strong>reading credentials</strong>, sending them out, downloading a payload, persisting on your machine or <strong>tampering</strong> with other packages.</p>
 <p><em>It does not protect against everything:</em></p>
 <ul>
-<li>What you run isn't sandboxed: <code>cargo green run</code>, <code>test</code> and <code>bench</code> execute what was built, malicious code included.</li>
+<li>What you run isn't sandboxed: <code>cargo <span class="cg">green</span> run</code>, <code>test</code> and <code>bench</code> execute what was built, malicious code included.</li>
 <li><code>rustdoc</code> (<code>cargo doc</code>, doctests) and <code>clippy-driver</code> (<code>cargo clippy</code>) run on your machine, along with the procedural macros they expand.</li>
 <li>A local crate's sandbox sees all of its directory but what <code>.dockerignore</code> excludes, files you don't commit included.</li>
 <li>A project's own <code>[package.metadata.green]</code> is trusted: it can pick the base image, add OS packages and grant network access. Read it before building a project you didn't write.</li>
@@ -1510,7 +1510,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      © 2026 cargo.green · CLI licensed AGPL-3.0 · Command references come from <a href="https://doc.rust-lang.org/cargo/">the Cargo Book</a> and <a href="https://doc.rust-lang.org/clippy/">the Clippy Book</a> (MIT OR Apache-2.0) · cargo green is not affiliated with the Rust Foundation or the Rust Project.
+      © 2026 cargo.green · CLI licensed AGPL-3.0 · Command references come from <a href="https://doc.rust-lang.org/cargo/">the Cargo Book</a> and <a href="https://doc.rust-lang.org/clippy/">the Clippy Book</a> (MIT OR Apache-2.0) · cargo <span class="cg">green</span> is not affiliated with the Rust Foundation or the Rust Project.
     </div>
   
   

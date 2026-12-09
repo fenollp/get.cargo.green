@@ -291,6 +291,9 @@
   .search-results .r-text p + p::before { content: " "; }
   .search-results code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .92em; color: rgb(var(--c-slate-200)); }
   .search-results mark { background: none; color: rgb(var(--c-moss-400)); }
+
+  /* "cargo green": the word green, in green, everywhere (green_words() in build.py, greenText() in app.js) */
+  .cg { color: rgb(var(--c-moss-400)); }
 </style>
 </head>
 
@@ -358,7 +361,7 @@
           Open source · Finest granularity · Storing options <svg data-lucide="arrow-right" class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg>
         </a>
         <h1 class="mt-6 font-display text-[2.6rem] font-semibold leading-[1.05] tracking-[-0.03em] text-white sm:text-6xl">Rust builds that never start <span class="hl">cold</span></h1>
-        <p class="mt-7 max-w-xl text-[17px] leading-relaxed text-slate-400">Compile each crate once. Every laptop and CI job after that downloads it instead of rebuilding. Same <code class="code">cargo</code> commands, one extra word: <code class="code">cargo green build</code>. Start on the free planet-wide cache, or keep everything in your own registry.</p>
+        <p class="mt-7 max-w-xl text-[17px] leading-relaxed text-slate-400">Compile each crate once. Every laptop and CI job after that downloads it instead of rebuilding. Same <code class="code">cargo</code> commands, one extra word: <code class="code">cargo <span class="cg">green</span> build</code>. Start on the free planet-wide cache, or keep everything in your own registry.</p>
         <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
           <a href="#use-install" class="inline-flex items-center justify-center gap-2 rounded-xl bg-moss-500 px-5 py-3 text-[14.5px] font-semibold text-ink-950 shadow-[0_10px_40px_-12px_rgba(16,185,129,.7)] transition hover:bg-moss-400">Install the CLI <svg data-lucide="arrow-right" class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a>
           <a href="#enterprise" class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/[0.12] bg-white/[.03] px-5 py-3 text-[14.5px] font-semibold text-white backdrop-blur transition hover:border-moss-400/40 hover:bg-white/[.06]">Talk to sales <svg data-lucide="arrow-right" class="h-4 w-4 text-moss-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a>
@@ -374,7 +377,7 @@
                 <span class="h-2.5 w-2.5 rounded-full bg-white/12"></span>
                 <span class="h-2.5 w-2.5 rounded-full bg-white/12"></span>
                 <span class="h-2.5 w-2.5 rounded-full bg-white/12"></span>
-                <span class="ml-3 font-mono text-[11px] text-slate-500">cargo green install --frozen cargo-nextest</span>
+                <span class="ml-3 font-mono text-[11px] text-slate-500">cargo <span class="cg">green</span> install --frozen cargo-nextest</span>
               </div>
               <span class="flex items-center gap-1.5 font-mono text-[11px] text-moss-400">
                 <svg data-lucide="database-zap" class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3" /> <path d="M3 5V19A9 3 0 0 0 15 21.84" /> <path d="M21 5V8" /> <path d="M21 12L18 17H22L19 22" /> <path d="M3 12A9 3 0 0 0 14.59 14.87" /></svg> cargo-green v0.27.0
@@ -437,7 +440,7 @@
       <div class="grid gap-10 p-8 sm:p-10 lg:grid-cols-[1.15fr_1fr] lg:items-center">
         <div>
           <h3 class="font-display text-2xl font-semibold tracking-[-0.02em] text-white sm:text-[1.75rem]"><a href="#fix" class="heading-link">Cache each crate, the same way on every machine.</a></h3>
-          <p class="mt-4 text-[15.5px] leading-relaxed text-slate-400"><code class="code">cargo green</code> builds each crate in an isolated, pinned environment using BuildKit or Nix. The same crate gets the same cache key on every machine, so a teammate's build or a CI job can reuse yours. Results are stored in a registry you control.</p>
+          <p class="mt-4 text-[15.5px] leading-relaxed text-slate-400"><code class="code">cargo <span class="cg">green</span></code> builds each crate in an isolated, pinned environment using BuildKit or Nix. The same crate gets the same cache key on every machine, so a teammate's build or a CI job can reuse yours. Results are stored in a registry you control.</p>
           <p class="mt-5 font-display text-lg font-medium text-white">Build once. Reuse everywhere.</p>
         </div>
         <ul class="space-y-3.5 text-[14.5px] text-slate-300"><li class="flex gap-3"><svg data-lucide="check" class="mt-0.5 h-[18px] w-[18px] shrink-0 text-moss-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Change one crate, rebuild one crate (and what depends on it)</span></li><li class="flex gap-3"><svg data-lucide="check" class="mt-0.5 h-[18px] w-[18px] shrink-0 text-moss-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Cache hits across laptops, CI runners and build servers</span></li><li class="flex gap-3"><svg data-lucide="check" class="mt-0.5 h-[18px] w-[18px] shrink-0 text-moss-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Covers proc-macros, build scripts and linking</span></li><li class="flex gap-3"><svg data-lucide="check" class="mt-0.5 h-[18px] w-[18px] shrink-0 text-moss-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Compile on a remote machine over SSH</span></li><li class="flex gap-3"><svg data-lucide="check" class="mt-0.5 h-[18px] w-[18px] shrink-0 text-moss-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Still <code class="code">cargo</code>: no new build system to learn</span></li></ul>
@@ -472,7 +475,7 @@
   <span id="use-install" class="absolute top-0 scroll-mt-8" aria-hidden="true"></span><span id="use-build" class="absolute top-0 scroll-mt-8" aria-hidden="true"></span><span id="use-remote" class="absolute top-0 scroll-mt-8" aria-hidden="true"></span><span id="use-share-cache" class="absolute top-0 scroll-mt-8" aria-hidden="true"></span><span id="use-ci" class="absolute top-0 scroll-mt-8" aria-hidden="true"></span>
   <div class="mx-auto max-w-screen px-6">
     <div class="reveal flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between"><div class="max-w-2xl"><h2 class="font-display text-4xl font-semibold leading-[1.1] tracking-[-0.025em] text-white sm:text-[2.75rem]"><a href="#use" class="heading-link">One install. One extra word.</a></h2>
-<p class="mt-5 text-[16.5px] leading-relaxed text-slate-400"><code class="code">cargo green</code> is a cargo plugin. Your commands, <code class="code">Cargo.toml</code> and CI stay the same.</p></div><a href="/installation/" class="inline-flex shrink-0 items-center gap-2 text-[14px] font-medium text-moss-400 transition hover:text-moss-300">Full installation docs <svg data-lucide="external-link" class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg></a></div>
+<p class="mt-5 text-[16.5px] leading-relaxed text-slate-400"><code class="code">cargo <span class="cg">green</span></code> is a cargo plugin. Your commands, <code class="code">Cargo.toml</code> and CI stay the same.</p></div><a href="/installation/" class="inline-flex shrink-0 items-center gap-2 text-[14px] font-medium text-moss-400 transition hover:text-moss-300">Full installation docs <svg data-lucide="external-link" class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg></a></div>
     <div class="mt-12 grid gap-5 lg:grid-cols-[1.05fr_1fr]">
       <div class="reveal glass rounded-2xl p-1.5">
         <div class="theme-dark h-full rounded-[13px] bg-[#070A0E]/90">
@@ -496,22 +499,22 @@
 <span class="c-cmd">cargo</span> clean
 
 <span class="c-dim"># Then use cargo, with one extra word</span>
-<span class="c-cmd">cargo</span> green build
-<span class="c-cmd">cargo</span> green test
-<span class="c-cmd">cargo</span> green clippy
+<span class="c-cmd">cargo</span> <span class="cg">green</span> build
+<span class="c-cmd">cargo</span> <span class="cg">green</span> test
+<span class="c-cmd">cargo</span> <span class="cg">green</span> clippy
 
 <span class="c-dim"># Like it? Make it invisible</span>
-<span class="c-cmd">alias</span> cargo=<span class="c-str">'cargo green'</span>
+<span class="c-cmd">alias</span> cargo=<span class="c-str">'cargo <span class="cg">green</span>'</span>
 
 <span class="c-dim"># Pick your engine: docker (default), podman, or nix</span>
 <span class="c-cmd">export</span> <span class="c-var">CARGOGREEN_RUNNER</span>=nix
 
 <span class="c-dim"># Plain `cargo build` keeps working afterwards.</span></code></pre><pre id="panel-use-remote" class="panel hidden overflow-x-auto px-6 pb-6 pt-12 sm:pt-6 font-mono text-[13px] leading-[1.85] text-slate-300" role="tabpanel" aria-labelledby="tab-use-remote"><code><span class="c-dim"># Compile on the 96-core box, run the binary locally</span>
-<span class="c-var">DOCKER_HOST</span>=ssh://build-farm-01 cargo green test
+<span class="c-var">DOCKER_HOST</span>=ssh://build-farm-01 cargo <span class="cg">green</span> test
 
 <span class="c-dim"># Same idea with the Nix engine</span>
 <span class="c-var">CARGOGREEN_RUNNER</span>=nix <span class="c-var">NIX_SSHOPTS</span>=<span class="c-str">"-A"</span> \
-  <span class="c-cmd">cargo</span> green build --release
+  <span class="c-cmd">cargo</span> <span class="cg">green</span> build --release
 
 <span class="c-dim"># Laptops stay quiet. Fans stay off.</span></code></pre><pre id="panel-use-share-cache" class="panel hidden overflow-x-auto px-6 pb-6 pt-12 sm:pt-6 font-mono text-[13px] leading-[1.85] text-slate-300" role="tabpanel" aria-labelledby="tab-use-share-cache"><code><span class="c-dim"># Cargo.toml</span>
 <span class="c-cmd">[package.metadata.green]</span>
@@ -523,21 +526,21 @@
 ]
 
 <span class="c-dim"># Push the cache for everyone else</span>
-cargo green supergreen push</code></pre><pre id="panel-use-ci" class="panel hidden overflow-x-auto px-6 pb-6 pt-12 sm:pt-6 font-mono text-[13px] leading-[1.85] text-slate-300" role="tabpanel" aria-labelledby="tab-use-ci"><code><span class="c-dim"># .github/workflows/ci.yml</span>
+cargo <span class="cg">green</span> supergreen push</code></pre><pre id="panel-use-ci" class="panel hidden overflow-x-auto px-6 pb-6 pt-12 sm:pt-6 font-mono text-[13px] leading-[1.85] text-slate-300" role="tabpanel" aria-labelledby="tab-use-ci"><code><span class="c-dim"># .github/workflows/ci.yml</span>
 - <span class="c-var">run</span>: cargo install cargo-green
-- <span class="c-var">run</span>: cargo green test
+- <span class="c-var">run</span>: cargo <span class="cg">green</span> test
   <span class="c-var">env</span>:
     <span class="c-var">CARGOGREEN_CACHE_IMAGES</span>: docker-image://ghcr.io/acme/api
 
 <span class="c-dim"># Fetch while online, build offline</span>
-- <span class="c-var">run</span>: cargo green fetch
-- <span class="c-var">run</span>: cargo green build --frozen</code></pre>
+- <span class="c-var">run</span>: cargo <span class="cg">green</span> fetch
+- <span class="c-var">run</span>: cargo <span class="cg">green</span> build --frozen</code></pre>
           </div>
         </div>
       </div>
       <div class="reveal glass rounded-2xl p-8">
         <h3 class="font-display text-lg font-semibold text-white">Extra commands</h3>
-        <p class="mt-2 text-[14.5px] leading-relaxed text-slate-400">All under <code class="code">cargo green supergreen</code>.</p>
+        <p class="mt-2 text-[14.5px] leading-relaxed text-slate-400">All under <code class="code">cargo <span class="cg">green</span> supergreen</code>.</p>
         <dl class="mt-7 space-y-3.5"><div class="flex flex-col gap-1 border-b border-white/[0.08] pb-3.5">
             <dt class="font-mono text-[12.5px] text-moss-400"><span class="text-slate-600">$ </span>cargo green supergreen setup</dt>
             <dd class="text-[13.5px] text-slate-400"></dd>
@@ -562,14 +565,14 @@ cargo green supergreen push</code></pre><pre id="panel-use-ci" class="panel hidd
 <section id="how" class="border-y border-white/[0.08] bg-white/[.012] scroll-mt-8 pt-16 pb-24 sm:pt-20 sm:pb-32">
   <div class="mx-auto max-w-screen px-6">
     <div class="reveal max-w-2xl"><h2 class="font-display text-4xl font-semibold leading-[1.1] tracking-[-0.025em] text-white sm:text-[2.75rem]"><a href="#how" class="heading-link">Wrap, translate, build, share.</a></h2>
-<p class="mt-5 text-[16.5px] leading-relaxed text-slate-400"><code class="code">cargo green</code> plugs into <code class="code">$RUSTC_WRAPPER</code>, a hook <code class="code">cargo</code> already supports. Four steps run between <code class="code">cargo green build</code> and your binary.</p></div>
+<p class="mt-5 text-[16.5px] leading-relaxed text-slate-400"><code class="code">cargo <span class="cg">green</span></code> plugs into <code class="code">$RUSTC_WRAPPER</code>, a hook <code class="code">cargo</code> already supports. Four steps run between <code class="code">cargo <span class="cg">green</span> build</code> and your binary.</p></div>
     <ol class="mt-14 grid gap-5 md:grid-cols-2 xl:grid-cols-4"><li class="reveal glass glass-hover rounded-2xl p-7">
         <div class="flex items-center justify-between">
           <span class="font-mono text-[12px] text-moss-400">01</span>
           <svg data-lucide="git-fork" class="h-5 w-5 text-slate-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="18" r="3" /> <circle cx="6" cy="6" r="3" /> <circle cx="18" cy="6" r="3" /> <path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9" /> <path d="M12 12v3" /></svg>
         </div>
         <h3 class="mt-5 font-display text-lg font-semibold text-white">Wrap</h3>
-        <p class="mt-2.5 text-[14.5px] leading-relaxed text-slate-400"><code class="code">cargo green</code> sets <code class="code">$RUSTC_WRAPPER</code> and runs <code class="code">cargo</code>. <code class="code">cargo</code> still resolves and schedules your build.</p>
+        <p class="mt-2.5 text-[14.5px] leading-relaxed text-slate-400"><code class="code">cargo <span class="cg">green</span></code> sets <code class="code">$RUSTC_WRAPPER</code> and runs <code class="code">cargo</code>. <code class="code">cargo</code> still resolves and schedules your build.</p>
       </li><li class="reveal glass glass-hover rounded-2xl p-7">
         <div class="flex items-center justify-between">
           <span class="font-mono text-[12px] text-moss-400">02</span>
@@ -597,7 +600,7 @@ cargo green supergreen push</code></pre><pre id="panel-use-ci" class="panel hidd
         <div class="flex items-center gap-3"><svg data-lucide="lock" class="h-5 w-5 text-moss-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
           <h3 class="font-display text-lg font-semibold text-white">Why the cache hits on other machines</h3>
         </div>
-        <p class="mt-3 text-[14.5px] leading-relaxed text-slate-400">Two machines building the same crate usually produce different keys. <code class="code">cargo green</code> removes the differences:</p>
+        <p class="mt-3 text-[14.5px] leading-relaxed text-slate-400">Two machines building the same crate usually produce different keys. <code class="code">cargo <span class="cg">green</span></code> removes the differences:</p>
         <ul class="mt-6 space-y-3"><li class="flex gap-3 text-[14px] text-slate-400"><svg data-lucide="dot" class="h-[18px] w-[18px] shrink-0 text-moss-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" /></svg><span>The build environment is pinned, not taken from the host</span></li><li class="flex gap-3 text-[14px] text-slate-400"><svg data-lucide="dot" class="h-[18px] w-[18px] shrink-0 text-moss-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" /></svg><span>Paths are normalized, so your <code class="code">$HOME</code> never enters a cache key</span></li><li class="flex gap-3 text-[14px] text-slate-400"><svg data-lucide="dot" class="h-[18px] w-[18px] shrink-0 text-moss-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" /></svg><span>Git dependencies are pinned to an exact revision</span></li><li class="flex gap-3 text-[14px] text-slate-400"><svg data-lucide="dot" class="h-[18px] w-[18px] shrink-0 text-moss-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" /></svg><span>Outputs are reproducible, down to file timestamps</span></li></ul>
         <p class="mt-6 text-[13.5px] leading-relaxed text-slate-500">Bonus: <em>builds are auditable</em>. You can show what produced a binary and rebuild it later to prove it.</p>
       </div>
@@ -621,7 +624,7 @@ cargo green supergreen push</code></pre><pre id="panel-use-ci" class="panel hidd
             <p class="mt-2.5 text-[13.5px] leading-relaxed text-slate-400">For teams on <code class="code">nix</code>. Cache lives in a Nix binary cache, still per crate.</p>
             <p class="mt-3 font-mono text-[11.5px] text-slate-500">runner = "nix"</p>
           </div></div>
-        <p class="mt-6 text-[13.5px] leading-relaxed text-slate-500">Laptops don't need to run a daemon. Point <code class="code">cargo green</code> at a shared machine and it does the compiling.</p>
+        <p class="mt-6 text-[13.5px] leading-relaxed text-slate-500">Laptops don't need to run a daemon. Point <code class="code">cargo <span class="cg">green</span></code> at a shared machine and it does the compiling.</p>
       </div>
     </div>
   </div>
@@ -631,7 +634,7 @@ cargo green supergreen push</code></pre><pre id="panel-use-ci" class="panel hidd
   <span id="offline" class="absolute top-0 scroll-mt-8" aria-hidden="true"></span>
   <div class="mx-auto max-w-screen px-6">
     <div class="reveal flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between"><div class="max-w-2xl"><h2 class="font-display text-4xl font-semibold leading-[1.1] tracking-[-0.025em] text-white sm:text-[2.75rem]"><a href="#security" class="heading-link">Building a crate shouldn't hand it your <span class="hl">laptop</span>.</a></h2>
-<p class="mt-5 text-[16.5px] leading-relaxed text-slate-400">Build scripts and procedural macros run code, yours and your dependencies'. Plain <code class="code">cargo</code> runs it as you, with your files, your secrets and your network. <code class="code">cargo green</code> runs each <code class="code">rustc</code> call and build script in a sandboxed build step instead, so a compromised or typosquatted crate can't read your credentials, phone home or tamper with other packages while it builds.</p></div><a href="/security/" class="inline-flex shrink-0 items-center gap-2 text-[14px] font-medium text-moss-400 transition hover:text-moss-300">Read the security model <svg data-lucide="external-link" class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg></a></div>
+<p class="mt-5 text-[16.5px] leading-relaxed text-slate-400">Build scripts and procedural macros run code, yours and your dependencies'. Plain <code class="code">cargo</code> runs it as you, with your files, your secrets and your network. <code class="code">cargo <span class="cg">green</span></code> runs each <code class="code">rustc</code> call and build script in a sandboxed build step instead, so a compromised or typosquatted crate can't read your credentials, phone home or tamper with other packages while it builds.</p></div><a href="/security/" class="inline-flex shrink-0 items-center gap-2 text-[14px] font-medium text-moss-400 transition hover:text-moss-300">Read the security model <svg data-lucide="external-link" class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg></a></div>
     <div class="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4"><div class="reveal glass glass-hover rounded-2xl p-7">
         <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-moss-400/20 bg-moss-500/10"><svg data-lucide="wifi-off" class="h-5 w-5 text-moss-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h.01" /> <path d="M8.5 16.429a5 5 0 0 1 7 0" /> <path d="M5 12.859a10 10 0 0 1 5.17-2.69" /> <path d="M19 12.859a10 10 0 0 0-2.007-1.523" /> <path d="M2 8.82a15 15 0 0 1 4.177-2.643" /> <path d="M22 8.82a15 15 0 0 0-11.288-3.764" /> <path d="m2 2 20 20" /></svg></div>
         <h3 class="mt-5 font-display text-lg font-semibold text-white">No network</h3>
@@ -655,7 +658,7 @@ cargo green supergreen push</code></pre><pre id="panel-use-ci" class="panel hidd
           <h3 class="font-display text-lg font-semibold text-white">What the sandbox doesn't cover</h3>
         </div>
         <p class="mt-3 text-[14.5px] leading-relaxed text-slate-400">It takes the sting out of common supply chain attacks, not out of everything:</p>
-        <ul class="mt-6 space-y-3"><li class="flex gap-3 text-[14px] text-slate-400"><svg data-lucide="dot" class="h-[18px] w-[18px] shrink-0 text-slate-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" /></svg><span>What you run isn't sandboxed: <code class="code">cargo green run</code>, <code class="code">test</code> and <code class="code">bench</code> execute what was built.</span></li><li class="flex gap-3 text-[14px] text-slate-400"><svg data-lucide="dot" class="h-[18px] w-[18px] shrink-0 text-slate-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" /></svg><span><code class="code">rustdoc</code> and <code class="code">clippy-driver</code> run on your machine, with the proc-macros they expand.</span></li><li class="flex gap-3 text-[14px] text-slate-400"><svg data-lucide="dot" class="h-[18px] w-[18px] shrink-0 text-slate-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" /></svg><span>A project's own <code class="code">[package.metadata.green]</code> is trusted: read it before building code you didn't write.</span></li><li class="flex gap-3 text-[14px] text-slate-400"><svg data-lucide="dot" class="h-[18px] w-[18px] shrink-0 text-slate-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" /></svg><span>Cached results are trusted: only use caches that people you trust can write.</span></li><li class="flex gap-3 text-[14px] text-slate-400"><svg data-lucide="dot" class="h-[18px] w-[18px] shrink-0 text-slate-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" /></svg><span>These are containers, not virtual machines: the kernel is shared.</span></li></ul>
+        <ul class="mt-6 space-y-3"><li class="flex gap-3 text-[14px] text-slate-400"><svg data-lucide="dot" class="h-[18px] w-[18px] shrink-0 text-slate-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" /></svg><span>What you run isn't sandboxed: <code class="code">cargo <span class="cg">green</span> run</code>, <code class="code">test</code> and <code class="code">bench</code> execute what was built.</span></li><li class="flex gap-3 text-[14px] text-slate-400"><svg data-lucide="dot" class="h-[18px] w-[18px] shrink-0 text-slate-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" /></svg><span><code class="code">rustdoc</code> and <code class="code">clippy-driver</code> run on your machine, with the proc-macros they expand.</span></li><li class="flex gap-3 text-[14px] text-slate-400"><svg data-lucide="dot" class="h-[18px] w-[18px] shrink-0 text-slate-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" /></svg><span>A project's own <code class="code">[package.metadata.green]</code> is trusted: read it before building code you didn't write.</span></li><li class="flex gap-3 text-[14px] text-slate-400"><svg data-lucide="dot" class="h-[18px] w-[18px] shrink-0 text-slate-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" /></svg><span>Cached results are trusted: only use caches that people you trust can write.</span></li><li class="flex gap-3 text-[14px] text-slate-400"><svg data-lucide="dot" class="h-[18px] w-[18px] shrink-0 text-slate-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" /></svg><span>These are containers, not virtual machines: the kernel is shared.</span></li></ul>
       </div>
       <div class="reveal glass rounded-2xl p-8">
         <div class="flex items-center gap-3"><svg data-lucide="plane" class="h-5 w-5 text-moss-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2" /></svg>
@@ -663,9 +666,9 @@ cargo green supergreen push</code></pre><pre id="panel-use-ci" class="panel hidd
         </div>
         <p class="mt-3 text-[14.5px] leading-relaxed text-slate-400">Fetch while online, then build on a plane, in a train or behind an air gap.</p>
         <div class="theme-dark mt-6 rounded-xl border border-white/[0.08] bg-[#070A0E]/90">
-          <pre class="overflow-x-auto px-4 py-4 font-mono text-[12px] leading-[1.85] text-slate-300 sm:text-[12.5px]"><code><span class="c-cmd">cargo</span> green fetch
-<span class="c-cmd">cargo</span> green fetch --target aarch64-unknown-linux-gnu
-<span class="c-cmd">cargo</span> green build --target aarch64-unknown-linux-gnu --offline</code></pre>
+          <pre class="overflow-x-auto px-4 py-4 font-mono text-[12px] leading-[1.85] text-slate-300 sm:text-[12.5px]"><code><span class="c-cmd">cargo</span> <span class="cg">green</span> fetch
+<span class="c-cmd">cargo</span> <span class="cg">green</span> fetch --target aarch64-unknown-linux-gnu
+<span class="c-cmd">cargo</span> <span class="cg">green</span> build --target aarch64-unknown-linux-gnu --offline</code></pre>
         </div>
         <ul class="mt-6 space-y-3"><li class="flex gap-3 text-[14px] text-slate-400"><svg data-lucide="check" class="mt-0.5 h-[18px] w-[18px] shrink-0 text-moss-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span><code class="code">fetch</code> pulls your crates, your git dependencies and the base each build starts from</span></li><li class="flex gap-3 text-[14px] text-slate-400"><svg data-lucide="check" class="mt-0.5 h-[18px] w-[18px] shrink-0 text-moss-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Cross compiling? Fetch once per <code class="code">--target</code>: each has a base with its own <code class="code">std</code></span></li><li class="flex gap-3 text-[14px] text-slate-400"><svg data-lucide="check" class="mt-0.5 h-[18px] w-[18px] shrink-0 text-moss-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Offline or not, build steps never touch the network unless you allow it</span></li></ul>
       </div>
@@ -707,7 +710,7 @@ cargo green supergreen push</code></pre><pre id="panel-use-ci" class="panel hidd
           <svg data-lucide="arrow-up-right" class="h-4 w-4 text-slate-600 transition group-hover:text-moss-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg>
         </div>
         <h3 class="mt-5 font-display text-lg font-semibold text-white">Diagnostics</h3>
-        <p class="mt-2 text-[14px] leading-relaxed text-slate-400">Logs, and the exact settings <code class="code">cargo green</code> used, for when a build surprises you.</p>
+        <p class="mt-2 text-[14px] leading-relaxed text-slate-400">Logs, and the exact settings <code class="code">cargo <span class="cg">green</span></code> used, for when a build surprises you.</p>
         <div class="mt-5 flex flex-wrap gap-1.5 font-mono text-[11.5px] text-slate-500"><span class="rounded-md border border-white/[0.08] bg-white/[.03] px-2 py-1">$CARGOGREEN_LOG</span><span class="rounded-md border border-white/[0.08] bg-white/[.03] px-2 py-1">$CARGOGREEN_LOG_PATH</span><span class="rounded-md border border-white/[0.08] bg-white/[.03] px-2 py-1">supergreen env</span></div>
       </a><a href="/configuration/#cargogreen_final_path" class="reveal glass glass-hover group block rounded-2xl p-7">
         <div class="flex items-start justify-between">
@@ -860,7 +863,7 @@ cargo green supergreen push</code></pre><pre id="panel-use-ci" class="panel hidd
           <span class="font-display text-[16px] font-medium text-white">Do I have to change my workflow?</span>
           <svg data-lucide="chevron-down" class="chev h-[18px] w-[18px] shrink-0 text-slate-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
         </summary>
-        <p class="mt-4 text-[14.5px] leading-relaxed text-slate-400">No. Run <code class="code">cargo clean</code> once, then use <code class="code">cargo green build</code> like <code class="code">cargo build</code>. It produces the same files. Plain <code class="code">cargo build</code> still works, so you can stop any time.</p>
+        <p class="mt-4 text-[14.5px] leading-relaxed text-slate-400">No. Run <code class="code">cargo clean</code> once, then use <code class="code">cargo <span class="cg">green</span> build</code> like <code class="code">cargo build</code>. It produces the same files. Plain <code class="code">cargo build</code> still works, so you can stop any time.</p>
       </details><details class="reveal glass rounded-xl px-6 py-5">
         <summary class="flex items-center justify-between gap-4">
           <span class="font-display text-[16px] font-medium text-white">Does this lock us in?</span>
@@ -896,7 +899,7 @@ cargo green supergreen push</code></pre><pre id="panel-use-ci" class="panel hidd
           <span class="font-display text-[16px] font-medium text-white">Can it build without network access?</span>
           <svg data-lucide="chevron-down" class="chev h-[18px] w-[18px] shrink-0 text-slate-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
         </summary>
-        <p class="mt-4 text-[14.5px] leading-relaxed text-slate-400">Yes. <code class="code">cargo green fetch</code> downloads your crates, git dependencies and base images up front; then <code class="code">cargo green build --offline</code> needs no network. Build steps never get network access anyway, unless you grant it to a dependency. Air-gapped setups are supported on Enterprise.</p>
+        <p class="mt-4 text-[14.5px] leading-relaxed text-slate-400">Yes. <code class="code">cargo <span class="cg">green</span> fetch</code> downloads your crates, git dependencies and base images up front; then <code class="code">cargo <span class="cg">green</span> build --offline</code> needs no network. Build steps never get network access anyway, unless you grant it to a dependency. Air-gapped setups are supported on Enterprise.</p>
       </details><details class="reveal glass rounded-xl px-6 py-5">
         <summary class="flex items-center justify-between gap-4">
           <span class="font-display text-[16px] font-medium text-white">What is free?</span>
@@ -970,7 +973,7 @@ cargo green supergreen push</code></pre><pre id="panel-use-ci" class="panel hidd
         <span class="flex items-center gap-1.5"><span class="h-1.5 w-1.5 rounded-full bg-moss-400"></span>All systems operational</span>
       </div>
     </div>
-    <p class="mt-6 max-w-3xl text-[12px] leading-relaxed text-slate-600">cargo green is an independent project. It is not affiliated with, endorsed by, or sponsored by the Rust Foundation or the Rust Project. Rust and Cargo are trademarks of the Rust Foundation, used here only to describe compatibility.</p>
+    <p class="mt-6 max-w-3xl text-[12px] leading-relaxed text-slate-600">cargo <span class="cg">green</span> is an independent project. It is not affiliated with, endorsed by, or sponsored by the Rust Foundation or the Rust Project. Rust and Cargo are trademarks of the Rust Foundation, used here only to describe compatibility.</p>
   </div>
 </footer>
 
@@ -1036,7 +1039,7 @@ cargo green supergreen push</code></pre><pre id="panel-use-ci" class="panel hidd
           Open source · Granularité maximale · Stockage au choix <svg data-lucide="arrow-right" class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg>
         </a>
         <h1 class="mt-6 font-display text-[2.6rem] font-semibold leading-[1.05] tracking-[-0.03em] text-white sm:text-6xl">Des builds Rust qui ne partent jamais <span class="hl">à froid</span></h1>
-        <p class="mt-7 max-w-xl text-[17px] leading-relaxed text-slate-400">Compilez chaque crate une seule fois. Ensuite, chaque poste et chaque job de CI le télécharge au lieu de le recompiler. Mêmes commandes <code class="code">cargo</code>, un mot de plus : <code class="code">cargo green build</code>. Démarrez avec le cache mondial gratuit, ou gardez tout dans votre propre registre.</p>
+        <p class="mt-7 max-w-xl text-[17px] leading-relaxed text-slate-400">Compilez chaque crate une seule fois. Ensuite, chaque poste et chaque job de CI le télécharge au lieu de le recompiler. Mêmes commandes <code class="code">cargo</code>, un mot de plus : <code class="code">cargo <span class="cg">green</span> build</code>. Démarrez avec le cache mondial gratuit, ou gardez tout dans votre propre registre.</p>
         <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
           <a href="#use-install" class="inline-flex items-center justify-center gap-2 rounded-xl bg-moss-500 px-5 py-3 text-[14.5px] font-semibold text-ink-950 shadow-[0_10px_40px_-12px_rgba(16,185,129,.7)] transition hover:bg-moss-400">Installer la CLI <svg data-lucide="arrow-right" class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a>
           <a href="#enterprise" class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/[0.12] bg-white/[.03] px-5 py-3 text-[14.5px] font-semibold text-white backdrop-blur transition hover:border-moss-400/40 hover:bg-white/[.06]">Contacter les ventes <svg data-lucide="arrow-right" class="h-4 w-4 text-moss-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a>
@@ -1052,7 +1055,7 @@ cargo green supergreen push</code></pre><pre id="panel-use-ci" class="panel hidd
                 <span class="h-2.5 w-2.5 rounded-full bg-white/12"></span>
                 <span class="h-2.5 w-2.5 rounded-full bg-white/12"></span>
                 <span class="h-2.5 w-2.5 rounded-full bg-white/12"></span>
-                <span class="ml-3 font-mono text-[11px] text-slate-500">cargo green install --frozen cargo-nextest</span>
+                <span class="ml-3 font-mono text-[11px] text-slate-500">cargo <span class="cg">green</span> install --frozen cargo-nextest</span>
               </div>
               <span class="flex items-center gap-1.5 font-mono text-[11px] text-moss-400">
                 <svg data-lucide="database-zap" class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3" /> <path d="M3 5V19A9 3 0 0 0 15 21.84" /> <path d="M21 5V8" /> <path d="M21 12L18 17H22L19 22" /> <path d="M3 12A9 3 0 0 0 14.59 14.87" /></svg> cargo-green v0.27.0
@@ -1115,7 +1118,7 @@ cargo green supergreen push</code></pre><pre id="panel-use-ci" class="panel hidd
       <div class="grid gap-10 p-8 sm:p-10 lg:grid-cols-[1.15fr_1fr] lg:items-center">
         <div>
           <h3 class="font-display text-2xl font-semibold tracking-[-0.02em] text-white sm:text-[1.75rem]"><a href="#fix" class="heading-link">Un cache par crate, identique sur chaque machine.</a></h3>
-          <p class="mt-4 text-[15.5px] leading-relaxed text-slate-400"><code class="code">cargo green</code> compile chaque crate dans un environnement isolé et figé, avec BuildKit ou Nix. Le même crate obtient la même clé de cache sur chaque machine, si bien que le build d'un collègue ou un job de CI peut réutiliser le vôtre. Les résultats sont stockés dans un registre que vous contrôlez.</p>
+          <p class="mt-4 text-[15.5px] leading-relaxed text-slate-400"><code class="code">cargo <span class="cg">green</span></code> compile chaque crate dans un environnement isolé et figé, avec BuildKit ou Nix. Le même crate obtient la même clé de cache sur chaque machine, si bien que le build d'un collègue ou un job de CI peut réutiliser le vôtre. Les résultats sont stockés dans un registre que vous contrôlez.</p>
           <p class="mt-5 font-display text-lg font-medium text-white">Compilez une fois. Réutilisez partout.</p>
         </div>
         <ul class="space-y-3.5 text-[14.5px] text-slate-300"><li class="flex gap-3"><svg data-lucide="check" class="mt-0.5 h-[18px] w-[18px] shrink-0 text-moss-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Modifiez un crate, recompilez un crate (et ce qui en dépend)</span></li><li class="flex gap-3"><svg data-lucide="check" class="mt-0.5 h-[18px] w-[18px] shrink-0 text-moss-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Le cache sert sur les postes, les runners de CI et les serveurs de build</span></li><li class="flex gap-3"><svg data-lucide="check" class="mt-0.5 h-[18px] w-[18px] shrink-0 text-moss-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Couvre les proc-macros, les build scripts et l'édition de liens</span></li><li class="flex gap-3"><svg data-lucide="check" class="mt-0.5 h-[18px] w-[18px] shrink-0 text-moss-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Compilez sur une machine distante via SSH</span></li><li class="flex gap-3"><svg data-lucide="check" class="mt-0.5 h-[18px] w-[18px] shrink-0 text-moss-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Toujours <code class="code">cargo</code> : aucun nouveau système de build à apprendre</span></li></ul>
@@ -1150,7 +1153,7 @@ cargo green supergreen push</code></pre><pre id="panel-use-ci" class="panel hidd
   <span id="use-install" class="absolute top-0 scroll-mt-8" aria-hidden="true"></span><span id="use-build" class="absolute top-0 scroll-mt-8" aria-hidden="true"></span><span id="use-remote" class="absolute top-0 scroll-mt-8" aria-hidden="true"></span><span id="use-share-cache" class="absolute top-0 scroll-mt-8" aria-hidden="true"></span><span id="use-ci" class="absolute top-0 scroll-mt-8" aria-hidden="true"></span>
   <div class="mx-auto max-w-screen px-6">
     <div class="reveal flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between"><div class="max-w-2xl"><h2 class="font-display text-4xl font-semibold leading-[1.1] tracking-[-0.025em] text-white sm:text-[2.75rem]"><a href="#use" class="heading-link">Une installation. Un mot de plus.</a></h2>
-<p class="mt-5 text-[16.5px] leading-relaxed text-slate-400"><code class="code">cargo green</code> est un plugin cargo. Vos commandes, votre <code class="code">Cargo.toml</code> et votre CI ne changent pas.</p></div><a href="/installation/" class="inline-flex shrink-0 items-center gap-2 text-[14px] font-medium text-moss-400 transition hover:text-moss-300">Documentation d'installation complète <svg data-lucide="external-link" class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg></a></div>
+<p class="mt-5 text-[16.5px] leading-relaxed text-slate-400"><code class="code">cargo <span class="cg">green</span></code> est un plugin cargo. Vos commandes, votre <code class="code">Cargo.toml</code> et votre CI ne changent pas.</p></div><a href="/installation/" class="inline-flex shrink-0 items-center gap-2 text-[14px] font-medium text-moss-400 transition hover:text-moss-300">Documentation d'installation complète <svg data-lucide="external-link" class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg></a></div>
     <div class="mt-12 grid gap-5 lg:grid-cols-[1.05fr_1fr]">
       <div class="reveal glass rounded-2xl p-1.5">
         <div class="theme-dark h-full rounded-[13px] bg-[#070A0E]/90">
@@ -1174,22 +1177,22 @@ cargo green supergreen push</code></pre><pre id="panel-use-ci" class="panel hidd
 <span class="c-cmd">cargo</span> clean
 
 <span class="c-dim"># Puis utilisez cargo, avec un mot de plus</span>
-<span class="c-cmd">cargo</span> green build
-<span class="c-cmd">cargo</span> green test
-<span class="c-cmd">cargo</span> green clippy
+<span class="c-cmd">cargo</span> <span class="cg">green</span> build
+<span class="c-cmd">cargo</span> <span class="cg">green</span> test
+<span class="c-cmd">cargo</span> <span class="cg">green</span> clippy
 
 <span class="c-dim"># Ça vous plaît ? Rendez-le invisible</span>
-<span class="c-cmd">alias</span> cargo=<span class="c-str">'cargo green'</span>
+<span class="c-cmd">alias</span> cargo=<span class="c-str">'cargo <span class="cg">green</span>'</span>
 
 <span class="c-dim"># Choisissez votre moteur : docker (par défaut), podman ou nix</span>
 <span class="c-cmd">export</span> <span class="c-var">CARGOGREEN_RUNNER</span>=nix
 
 <span class="c-dim"># Un simple `cargo build` fonctionne toujours ensuite.</span></code></pre><pre id="panel-use-remote" class="panel hidden overflow-x-auto px-6 pb-6 pt-12 sm:pt-6 font-mono text-[13px] leading-[1.85] text-slate-300" role="tabpanel" aria-labelledby="tab-use-remote"><code><span class="c-dim"># Compilez sur la machine à 96 cœurs, exécutez le binaire en local</span>
-<span class="c-var">DOCKER_HOST</span>=ssh://build-farm-01 cargo green test
+<span class="c-var">DOCKER_HOST</span>=ssh://build-farm-01 cargo <span class="cg">green</span> test
 
 <span class="c-dim"># Même idée avec le moteur Nix</span>
 <span class="c-var">CARGOGREEN_RUNNER</span>=nix <span class="c-var">NIX_SSHOPTS</span>=<span class="c-str">"-A"</span> \
-  <span class="c-cmd">cargo</span> green build --release
+  <span class="c-cmd">cargo</span> <span class="cg">green</span> build --release
 
 <span class="c-dim"># Les portables restent silencieux. Les ventilateurs aussi.</span></code></pre><pre id="panel-use-share-cache" class="panel hidden overflow-x-auto px-6 pb-6 pt-12 sm:pt-6 font-mono text-[13px] leading-[1.85] text-slate-300" role="tabpanel" aria-labelledby="tab-use-share-cache"><code><span class="c-dim"># Cargo.toml</span>
 <span class="c-cmd">[package.metadata.green]</span>
@@ -1201,21 +1204,21 @@ cargo green supergreen push</code></pre><pre id="panel-use-ci" class="panel hidd
 ]
 
 <span class="c-dim"># Publiez le cache pour tous les autres</span>
-cargo green supergreen push</code></pre><pre id="panel-use-ci" class="panel hidden overflow-x-auto px-6 pb-6 pt-12 sm:pt-6 font-mono text-[13px] leading-[1.85] text-slate-300" role="tabpanel" aria-labelledby="tab-use-ci"><code><span class="c-dim"># .github/workflows/ci.yml</span>
+cargo <span class="cg">green</span> supergreen push</code></pre><pre id="panel-use-ci" class="panel hidden overflow-x-auto px-6 pb-6 pt-12 sm:pt-6 font-mono text-[13px] leading-[1.85] text-slate-300" role="tabpanel" aria-labelledby="tab-use-ci"><code><span class="c-dim"># .github/workflows/ci.yml</span>
 - <span class="c-var">run</span>: cargo install cargo-green
-- <span class="c-var">run</span>: cargo green test
+- <span class="c-var">run</span>: cargo <span class="cg">green</span> test
   <span class="c-var">env</span>:
     <span class="c-var">CARGOGREEN_CACHE_IMAGES</span>: docker-image://ghcr.io/acme/api
 
 <span class="c-dim"># Téléchargez en ligne, compilez hors ligne</span>
-- <span class="c-var">run</span>: cargo green fetch
-- <span class="c-var">run</span>: cargo green build --frozen</code></pre>
+- <span class="c-var">run</span>: cargo <span class="cg">green</span> fetch
+- <span class="c-var">run</span>: cargo <span class="cg">green</span> build --frozen</code></pre>
           </div>
         </div>
       </div>
       <div class="reveal glass rounded-2xl p-8">
         <h3 class="font-display text-lg font-semibold text-white">Commandes supplémentaires</h3>
-        <p class="mt-2 text-[14.5px] leading-relaxed text-slate-400">Toutes sous <code class="code">cargo green supergreen</code>.</p>
+        <p class="mt-2 text-[14.5px] leading-relaxed text-slate-400">Toutes sous <code class="code">cargo <span class="cg">green</span> supergreen</code>.</p>
         <dl class="mt-7 space-y-3.5"><div class="flex flex-col gap-1 border-b border-white/[0.08] pb-3.5">
             <dt class="font-mono text-[12.5px] text-moss-400"><span class="text-slate-600">$ </span>cargo green supergreen setup</dt>
             <dd class="text-[13.5px] text-slate-400"></dd>
@@ -1240,14 +1243,14 @@ cargo green supergreen push</code></pre><pre id="panel-use-ci" class="panel hidd
 <section id="how" class="border-y border-white/[0.08] bg-white/[.012] scroll-mt-8 pt-16 pb-24 sm:pt-20 sm:pb-32">
   <div class="mx-auto max-w-screen px-6">
     <div class="reveal max-w-2xl"><h2 class="font-display text-4xl font-semibold leading-[1.1] tracking-[-0.025em] text-white sm:text-[2.75rem]"><a href="#how" class="heading-link">Envelopper, traduire, compiler, partager.</a></h2>
-<p class="mt-5 text-[16.5px] leading-relaxed text-slate-400"><code class="code">cargo green</code> se branche sur <code class="code">$RUSTC_WRAPPER</code>, un point d'extension que <code class="code">cargo</code> prend déjà en charge. Quatre étapes s'exécutent entre <code class="code">cargo green build</code> et votre binaire.</p></div>
+<p class="mt-5 text-[16.5px] leading-relaxed text-slate-400"><code class="code">cargo <span class="cg">green</span></code> se branche sur <code class="code">$RUSTC_WRAPPER</code>, un point d'extension que <code class="code">cargo</code> prend déjà en charge. Quatre étapes s'exécutent entre <code class="code">cargo <span class="cg">green</span> build</code> et votre binaire.</p></div>
     <ol class="mt-14 grid gap-5 md:grid-cols-2 xl:grid-cols-4"><li class="reveal glass glass-hover rounded-2xl p-7">
         <div class="flex items-center justify-between">
           <span class="font-mono text-[12px] text-moss-400">01</span>
           <svg data-lucide="git-fork" class="h-5 w-5 text-slate-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="18" r="3" /> <circle cx="6" cy="6" r="3" /> <circle cx="18" cy="6" r="3" /> <path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9" /> <path d="M12 12v3" /></svg>
         </div>
         <h3 class="mt-5 font-display text-lg font-semibold text-white">Envelopper</h3>
-        <p class="mt-2.5 text-[14.5px] leading-relaxed text-slate-400"><code class="code">cargo green</code> définit <code class="code">$RUSTC_WRAPPER</code> et lance <code class="code">cargo</code>. <code class="code">cargo</code> résout et ordonnance toujours votre build.</p>
+        <p class="mt-2.5 text-[14.5px] leading-relaxed text-slate-400"><code class="code">cargo <span class="cg">green</span></code> définit <code class="code">$RUSTC_WRAPPER</code> et lance <code class="code">cargo</code>. <code class="code">cargo</code> résout et ordonnance toujours votre build.</p>
       </li><li class="reveal glass glass-hover rounded-2xl p-7">
         <div class="flex items-center justify-between">
           <span class="font-mono text-[12px] text-moss-400">02</span>
@@ -1275,7 +1278,7 @@ cargo green supergreen push</code></pre><pre id="panel-use-ci" class="panel hidd
         <div class="flex items-center gap-3"><svg data-lucide="lock" class="h-5 w-5 text-moss-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
           <h3 class="font-display text-lg font-semibold text-white">Pourquoi le cache sert aussi sur les autres machines</h3>
         </div>
-        <p class="mt-3 text-[14.5px] leading-relaxed text-slate-400">Deux machines qui compilent le même crate produisent en général des clés différentes. <code class="code">cargo green</code> élimine les différences :</p>
+        <p class="mt-3 text-[14.5px] leading-relaxed text-slate-400">Deux machines qui compilent le même crate produisent en général des clés différentes. <code class="code">cargo <span class="cg">green</span></code> élimine les différences :</p>
         <ul class="mt-6 space-y-3"><li class="flex gap-3 text-[14px] text-slate-400"><svg data-lucide="dot" class="h-[18px] w-[18px] shrink-0 text-moss-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" /></svg><span>L'environnement de build est figé, pas emprunté à l'hôte</span></li><li class="flex gap-3 text-[14px] text-slate-400"><svg data-lucide="dot" class="h-[18px] w-[18px] shrink-0 text-moss-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" /></svg><span>Les chemins sont normalisés : votre <code class="code">$HOME</code> n'entre jamais dans une clé de cache</span></li><li class="flex gap-3 text-[14px] text-slate-400"><svg data-lucide="dot" class="h-[18px] w-[18px] shrink-0 text-moss-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" /></svg><span>Les dépendances git sont figées sur une révision exacte</span></li><li class="flex gap-3 text-[14px] text-slate-400"><svg data-lucide="dot" class="h-[18px] w-[18px] shrink-0 text-moss-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" /></svg><span>Les sorties sont reproductibles, jusqu'aux horodatages des fichiers</span></li></ul>
         <p class="mt-6 text-[13.5px] leading-relaxed text-slate-500">En prime : <em>les builds sont auditables</em>. Vous pouvez montrer ce qui a produit un binaire et le recompiler plus tard pour le prouver.</p>
       </div>
@@ -1299,7 +1302,7 @@ cargo green supergreen push</code></pre><pre id="panel-use-ci" class="panel hidd
             <p class="mt-2.5 text-[13.5px] leading-relaxed text-slate-400">Pour les équipes sous <code class="code">nix</code>. Le cache vit dans un cache binaire Nix, toujours par crate.</p>
             <p class="mt-3 font-mono text-[11.5px] text-slate-500">runner = "nix"</p>
           </div></div>
-        <p class="mt-6 text-[13.5px] leading-relaxed text-slate-500">Les portables n'ont pas besoin de faire tourner un démon. Pointez <code class="code">cargo green</code> vers une machine partagée et c'est elle qui compile.</p>
+        <p class="mt-6 text-[13.5px] leading-relaxed text-slate-500">Les portables n'ont pas besoin de faire tourner un démon. Pointez <code class="code">cargo <span class="cg">green</span></code> vers une machine partagée et c'est elle qui compile.</p>
       </div>
     </div>
   </div>
@@ -1309,7 +1312,7 @@ cargo green supergreen push</code></pre><pre id="panel-use-ci" class="panel hidd
   <span id="offline" class="absolute top-0 scroll-mt-8" aria-hidden="true"></span>
   <div class="mx-auto max-w-screen px-6">
     <div class="reveal flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between"><div class="max-w-2xl"><h2 class="font-display text-4xl font-semibold leading-[1.1] tracking-[-0.025em] text-white sm:text-[2.75rem]"><a href="#security" class="heading-link">Compiler un crate ne devrait pas lui livrer votre <span class="hl">machine</span>.</a></h2>
-<p class="mt-5 text-[16.5px] leading-relaxed text-slate-400">Les build scripts et les proc-macros exécutent du code, le vôtre et celui de vos dépendances. <code class="code">cargo</code> seul l'exécute en votre nom, avec vos fichiers, vos secrets et votre réseau. <code class="code">cargo green</code> exécute chaque appel à <code class="code">rustc</code> et chaque build script dans une étape isolée : un crate compromis ou usurpé ne peut ni lire vos identifiants, ni appeler l'extérieur, ni altérer d'autres paquets pendant sa compilation.</p></div><a href="/security/" class="inline-flex shrink-0 items-center gap-2 text-[14px] font-medium text-moss-400 transition hover:text-moss-300">Lire le modèle de sécurité <svg data-lucide="external-link" class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg></a></div>
+<p class="mt-5 text-[16.5px] leading-relaxed text-slate-400">Les build scripts et les proc-macros exécutent du code, le vôtre et celui de vos dépendances. <code class="code">cargo</code> seul l'exécute en votre nom, avec vos fichiers, vos secrets et votre réseau. <code class="code">cargo <span class="cg">green</span></code> exécute chaque appel à <code class="code">rustc</code> et chaque build script dans une étape isolée : un crate compromis ou usurpé ne peut ni lire vos identifiants, ni appeler l'extérieur, ni altérer d'autres paquets pendant sa compilation.</p></div><a href="/security/" class="inline-flex shrink-0 items-center gap-2 text-[14px] font-medium text-moss-400 transition hover:text-moss-300">Lire le modèle de sécurité <svg data-lucide="external-link" class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg></a></div>
     <div class="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4"><div class="reveal glass glass-hover rounded-2xl p-7">
         <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-moss-400/20 bg-moss-500/10"><svg data-lucide="wifi-off" class="h-5 w-5 text-moss-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h.01" /> <path d="M8.5 16.429a5 5 0 0 1 7 0" /> <path d="M5 12.859a10 10 0 0 1 5.17-2.69" /> <path d="M19 12.859a10 10 0 0 0-2.007-1.523" /> <path d="M2 8.82a15 15 0 0 1 4.177-2.643" /> <path d="M22 8.82a15 15 0 0 0-11.288-3.764" /> <path d="m2 2 20 20" /></svg></div>
         <h3 class="mt-5 font-display text-lg font-semibold text-white">Pas de réseau</h3>
@@ -1333,7 +1336,7 @@ cargo green supergreen push</code></pre><pre id="panel-use-ci" class="panel hidd
           <h3 class="font-display text-lg font-semibold text-white">Ce que le bac à sable ne couvre pas</h3>
         </div>
         <p class="mt-3 text-[14.5px] leading-relaxed text-slate-400">Il désamorce les attaques courantes sur la chaîne d'approvisionnement, pas toutes :</p>
-        <ul class="mt-6 space-y-3"><li class="flex gap-3 text-[14px] text-slate-400"><svg data-lucide="dot" class="h-[18px] w-[18px] shrink-0 text-slate-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" /></svg><span>Ce que vous exécutez n'est pas isolé : <code class="code">cargo green run</code>, <code class="code">test</code> et <code class="code">bench</code> lancent ce qui a été compilé.</span></li><li class="flex gap-3 text-[14px] text-slate-400"><svg data-lucide="dot" class="h-[18px] w-[18px] shrink-0 text-slate-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" /></svg><span><code class="code">rustdoc</code> et <code class="code">clippy-driver</code> tournent sur votre machine, avec les proc-macros qu'ils développent.</span></li><li class="flex gap-3 text-[14px] text-slate-400"><svg data-lucide="dot" class="h-[18px] w-[18px] shrink-0 text-slate-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" /></svg><span>Le <code class="code">[package.metadata.green]</code> d'un projet fait foi : lisez-le avant de compiler du code qui n'est pas le vôtre.</span></li><li class="flex gap-3 text-[14px] text-slate-400"><svg data-lucide="dot" class="h-[18px] w-[18px] shrink-0 text-slate-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" /></svg><span>Les résultats en cache font foi : n'utilisez que des caches où seules des personnes de confiance écrivent.</span></li><li class="flex gap-3 text-[14px] text-slate-400"><svg data-lucide="dot" class="h-[18px] w-[18px] shrink-0 text-slate-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" /></svg><span>Ce sont des conteneurs, pas des machines virtuelles : le noyau est partagé.</span></li></ul>
+        <ul class="mt-6 space-y-3"><li class="flex gap-3 text-[14px] text-slate-400"><svg data-lucide="dot" class="h-[18px] w-[18px] shrink-0 text-slate-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" /></svg><span>Ce que vous exécutez n'est pas isolé : <code class="code">cargo <span class="cg">green</span> run</code>, <code class="code">test</code> et <code class="code">bench</code> lancent ce qui a été compilé.</span></li><li class="flex gap-3 text-[14px] text-slate-400"><svg data-lucide="dot" class="h-[18px] w-[18px] shrink-0 text-slate-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" /></svg><span><code class="code">rustdoc</code> et <code class="code">clippy-driver</code> tournent sur votre machine, avec les proc-macros qu'ils développent.</span></li><li class="flex gap-3 text-[14px] text-slate-400"><svg data-lucide="dot" class="h-[18px] w-[18px] shrink-0 text-slate-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" /></svg><span>Le <code class="code">[package.metadata.green]</code> d'un projet fait foi : lisez-le avant de compiler du code qui n'est pas le vôtre.</span></li><li class="flex gap-3 text-[14px] text-slate-400"><svg data-lucide="dot" class="h-[18px] w-[18px] shrink-0 text-slate-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" /></svg><span>Les résultats en cache font foi : n'utilisez que des caches où seules des personnes de confiance écrivent.</span></li><li class="flex gap-3 text-[14px] text-slate-400"><svg data-lucide="dot" class="h-[18px] w-[18px] shrink-0 text-slate-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" /></svg><span>Ce sont des conteneurs, pas des machines virtuelles : le noyau est partagé.</span></li></ul>
       </div>
       <div class="reveal glass rounded-2xl p-8">
         <div class="flex items-center gap-3"><svg data-lucide="plane" class="h-5 w-5 text-moss-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2" /></svg>
@@ -1341,9 +1344,9 @@ cargo green supergreen push</code></pre><pre id="panel-use-ci" class="panel hidd
         </div>
         <p class="mt-3 text-[14.5px] leading-relaxed text-slate-400">Téléchargez tant que vous êtes en ligne, puis compilez dans l'avion, dans le train ou derrière un réseau isolé.</p>
         <div class="theme-dark mt-6 rounded-xl border border-white/[0.08] bg-[#070A0E]/90">
-          <pre class="overflow-x-auto px-4 py-4 font-mono text-[12px] leading-[1.85] text-slate-300 sm:text-[12.5px]"><code><span class="c-cmd">cargo</span> green fetch
-<span class="c-cmd">cargo</span> green fetch --target aarch64-unknown-linux-gnu
-<span class="c-cmd">cargo</span> green build --target aarch64-unknown-linux-gnu --offline</code></pre>
+          <pre class="overflow-x-auto px-4 py-4 font-mono text-[12px] leading-[1.85] text-slate-300 sm:text-[12.5px]"><code><span class="c-cmd">cargo</span> <span class="cg">green</span> fetch
+<span class="c-cmd">cargo</span> <span class="cg">green</span> fetch --target aarch64-unknown-linux-gnu
+<span class="c-cmd">cargo</span> <span class="cg">green</span> build --target aarch64-unknown-linux-gnu --offline</code></pre>
         </div>
         <ul class="mt-6 space-y-3"><li class="flex gap-3 text-[14px] text-slate-400"><svg data-lucide="check" class="mt-0.5 h-[18px] w-[18px] shrink-0 text-moss-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span><code class="code">fetch</code> récupère vos crates, vos dépendances git et la base de départ de chaque build</span></li><li class="flex gap-3 text-[14px] text-slate-400"><svg data-lucide="check" class="mt-0.5 h-[18px] w-[18px] shrink-0 text-moss-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Compilation croisée ? Un <code class="code">fetch</code> par <code class="code">--target</code> : chacune a sa base, avec sa propre <code class="code">std</code></span></li><li class="flex gap-3 text-[14px] text-slate-400"><svg data-lucide="check" class="mt-0.5 h-[18px] w-[18px] shrink-0 text-moss-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>En ligne ou non, les étapes de build n'ont jamais accès au réseau, sauf si vous l'autorisez</span></li></ul>
       </div>
@@ -1385,7 +1388,7 @@ cargo green supergreen push</code></pre><pre id="panel-use-ci" class="panel hidd
           <svg data-lucide="arrow-up-right" class="h-4 w-4 text-slate-600 transition group-hover:text-moss-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg>
         </div>
         <h3 class="mt-5 font-display text-lg font-semibold text-white">Diagnostic</h3>
-        <p class="mt-2 text-[14px] leading-relaxed text-slate-400">Les journaux, et les réglages exacts utilisés par <code class="code">cargo green</code>, pour quand un build vous surprend.</p>
+        <p class="mt-2 text-[14px] leading-relaxed text-slate-400">Les journaux, et les réglages exacts utilisés par <code class="code">cargo <span class="cg">green</span></code>, pour quand un build vous surprend.</p>
         <div class="mt-5 flex flex-wrap gap-1.5 font-mono text-[11.5px] text-slate-500"><span class="rounded-md border border-white/[0.08] bg-white/[.03] px-2 py-1">$CARGOGREEN_LOG</span><span class="rounded-md border border-white/[0.08] bg-white/[.03] px-2 py-1">$CARGOGREEN_LOG_PATH</span><span class="rounded-md border border-white/[0.08] bg-white/[.03] px-2 py-1">supergreen env</span></div>
       </a><a href="/configuration/#cargogreen_final_path" class="reveal glass glass-hover group block rounded-2xl p-7">
         <div class="flex items-start justify-between">
@@ -1538,7 +1541,7 @@ cargo green supergreen push</code></pre><pre id="panel-use-ci" class="panel hidd
           <span class="font-display text-[16px] font-medium text-white">Dois-je changer ma façon de travailler ?</span>
           <svg data-lucide="chevron-down" class="chev h-[18px] w-[18px] shrink-0 text-slate-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
         </summary>
-        <p class="mt-4 text-[14.5px] leading-relaxed text-slate-400">Non. Lancez <code class="code">cargo clean</code> une fois, puis utilisez <code class="code">cargo green build</code> comme <code class="code">cargo build</code>. Les fichiers produits sont les mêmes. Un simple <code class="code">cargo build</code> fonctionne toujours : vous pouvez arrêter quand vous voulez.</p>
+        <p class="mt-4 text-[14.5px] leading-relaxed text-slate-400">Non. Lancez <code class="code">cargo clean</code> une fois, puis utilisez <code class="code">cargo <span class="cg">green</span> build</code> comme <code class="code">cargo build</code>. Les fichiers produits sont les mêmes. Un simple <code class="code">cargo build</code> fonctionne toujours : vous pouvez arrêter quand vous voulez.</p>
       </details><details class="reveal glass rounded-xl px-6 py-5">
         <summary class="flex items-center justify-between gap-4">
           <span class="font-display text-[16px] font-medium text-white">Est-ce que cela nous enferme ?</span>
@@ -1574,7 +1577,7 @@ cargo green supergreen push</code></pre><pre id="panel-use-ci" class="panel hidd
           <span class="font-display text-[16px] font-medium text-white">Peut-on compiler sans accès réseau ?</span>
           <svg data-lucide="chevron-down" class="chev h-[18px] w-[18px] shrink-0 text-slate-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
         </summary>
-        <p class="mt-4 text-[14.5px] leading-relaxed text-slate-400">Oui. <code class="code">cargo green fetch</code> télécharge à l'avance vos crates, vos dépendances git et les images de base ; <code class="code">cargo green build --offline</code> n'a ensuite plus besoin du réseau. Les étapes de build n'y ont de toute façon pas accès, sauf si vous l'accordez à une dépendance. Les environnements isolés sont pris en charge avec le forfait Entreprise.</p>
+        <p class="mt-4 text-[14.5px] leading-relaxed text-slate-400">Oui. <code class="code">cargo <span class="cg">green</span> fetch</code> télécharge à l'avance vos crates, vos dépendances git et les images de base ; <code class="code">cargo <span class="cg">green</span> build --offline</code> n'a ensuite plus besoin du réseau. Les étapes de build n'y ont de toute façon pas accès, sauf si vous l'accordez à une dépendance. Les environnements isolés sont pris en charge avec le forfait Entreprise.</p>
       </details><details class="reveal glass rounded-xl px-6 py-5">
         <summary class="flex items-center justify-between gap-4">
           <span class="font-display text-[16px] font-medium text-white">Qu'est-ce qui est gratuit ?</span>
@@ -1648,7 +1651,7 @@ cargo green supergreen push</code></pre><pre id="panel-use-ci" class="panel hidd
         <span class="flex items-center gap-1.5"><span class="h-1.5 w-1.5 rounded-full bg-moss-400"></span>Tous les systèmes sont opérationnels</span>
       </div>
     </div>
-    <p class="mt-6 max-w-3xl text-[12px] leading-relaxed text-slate-600">cargo green est un projet indépendant. Il n'est ni affilié à la Rust Foundation ou au Rust Project, ni approuvé ou parrainé par eux. Rust et Cargo sont des marques de la Rust Foundation, citées ici uniquement pour décrire la compatibilité.</p>
+    <p class="mt-6 max-w-3xl text-[12px] leading-relaxed text-slate-600">cargo <span class="cg">green</span> est un projet indépendant. Il n'est ni affilié à la Rust Foundation ou au Rust Project, ni approuvé ou parrainé par eux. Rust et Cargo sont des marques de la Rust Foundation, citées ici uniquement pour décrire la compatibilité.</p>
   </div>
 </footer>
 
@@ -1960,6 +1963,20 @@ cargo green supergreen push</code></pre><pre id="panel-use-ci" class="panel hidd
     return s;
   };
 
+  // "cargo green" shows its green in green, as everywhere on the page (build.py's green_words()).
+  const GREEN = /(^|[^\w-])(cargo\s+)(green)(?![\w-])/g;
+  const greenText = (el, text) => {
+    el.replaceChildren();
+    let last = 0;
+    for (const m of text.matchAll(GREEN)) {
+      const at = m.index + m[1].length + m[2].length;
+      el.append(text.slice(last, at), span('cg', 'green'));
+      last = at + 5;
+    }
+    el.append(text.slice(last));
+    return el;
+  };
+
   // Once the replay is over, the prompt comes back and the same command is typed
   // again, key by key, as if someone were about to run it a second time. The fresh
   // target dir only mattered for the recording, so it isn't retyped.
@@ -1981,7 +1998,7 @@ cargo green supergreen push</code></pre><pre id="panel-use-ci" class="panel hidd
     if (!text) { d.textContent = '\u00A0'; return d; }
     if (kind === 'cmd') {
       d.appendChild(span('ansi-dim', '$ '));
-      d.appendChild(span('', text.replace(/^\$ /, '')));
+      d.appendChild(greenText(span('', ''), text.replace(/^\$ /, '')));
       return d;
     }
     const m = (kind === 'hit' || kind === 'ok' || kind === 'run') && STATUS.exec(text);
@@ -2011,7 +2028,7 @@ cargo green supergreen push</code></pre><pre id="panel-use-ci" class="panel hidd
   function typeCommand() {
     let n = 0;
     const key = () => {
-      typed.textContent = command.slice(0, ++n);
+      greenText(typed, command.slice(0, ++n));
       if (n < command.length) setTimeout(key, 45 + Math.random() * 90);
     };
     setTimeout(key, 700);
@@ -2021,7 +2038,7 @@ cargo green supergreen push</code></pre><pre id="panel-use-ci" class="panel hidd
     term.innerHTML = '';
     L.forEach(([, k, t]) => term.appendChild(lineNode(k, t, true)));
     setStats(CG.crates, CG.wall);
-    typed.textContent = command;
+    greenText(typed, command);
     finish();
   }
 
