@@ -16,6 +16,123 @@
     try { localStorage.setItem('theme', next); } catch (e) { /* private mode: session-only */ }
   });
 
+  /* ---------- Search: the docs' own (Material for MkDocs' worker and index, see build.py) ---------- */
+  // The index (search/search_index.json, written by docs.py) holds the docs and this page; the
+  // worker is the one the docs pages run, so both rank and highlight the same way. Its protocol:
+  // {type: 0, data: index} sets up, answered by {type: 1}; {type: 2, data: query} searches,
+  // answered by {type: 3, data: {items: [[page, ...its sections], ...]}}, best first.
+  const search = document.getElementById('search');
+  if (search) {
+    const openBtn = document.getElementById('search-open');
+    const box = document.getElementById('search-box');
+    const input = document.getElementById('search-input');
+    const meta = document.getElementById('search-meta');
+    const list = document.getElementById('search-results');
+    const hint = meta.textContent;
+    const site = new URL('./', location.href);   // this page sits at the site's root, as the index's locations assume
+    let worker = null, ready = false;
+
+    const start = () => {
+      if (worker) return;
+      worker = new Worker(search.dataset.worker);
+      worker.addEventListener('message', ({ data }) => {
+        if (data.type === 1) { ready = true; query(); }
+        else if (data.type === 3) show(data.data.items);
+      });
+      fetch(new URL(search.dataset.index, site))
+        .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(({ config, docs }) => worker.postMessage({ type: 0, data: { config, docs, options: { suggest: false } } }))
+        .catch(() => { meta.textContent = search.dataset.none; });
+    };
+
+    const query = () => {
+      if (!input.value.trim()) { list.replaceChildren(); meta.textContent = hint; return; }
+      if (ready) worker.postMessage({ type: 2, data: input.value });
+    };
+
+    const link = (item, cls) => {
+      const url = new URL(item.location, site);
+      const a = document.createElement('a');
+      if (url.pathname === location.pathname) {
+        a.href = url.hash || '#';   // here: just scroll, and close
+      } else {
+        // As the docs do with search.highlight: the page marks the words that matched.
+        const terms = Object.keys(item.terms || {}).filter(t => item.terms[t]).join(' ');
+        if (terms) url.searchParams.set('h', terms);
+        a.href = url.href;
+      }
+      a.className = cls;
+      a.innerHTML = '<span class="r-title"></span>' + (item.text && Object.keys(item.terms || {}).length ? '<span class="r-text"></span>' : '');
+      // The index's titles and texts are HTML (mkdocs escapes the docs, docs.py this page) with <mark>s from the worker.
+      a.firstChild.innerHTML = item.title;
+      if (a.children[1]) a.children[1].innerHTML = item.text;
+      return a;
+    };
+
+    const show = (groups) => {
+      if (!input.value.trim()) return;
+      const n = groups.length;
+      meta.textContent = n === 0 ? search.dataset.none : n === 1 ? search.dataset.one : search.dataset.many.replace('#', n);
+      list.replaceChildren(...groups.map(group => {
+        const li = document.createElement('li');
+        const page = group.find(item => !item.location.includes('#')) || group[0];
+        li.appendChild(link(page, 'r-page'));
+        group.filter(item => item !== page).slice(0, 3).forEach(item => li.appendChild(link(item, 'r-section')));
+        return li;
+      }));
+    };
+
+    const isOpen = () => !box.hidden;
+    const open = (value) => {
+      start();
+      box.hidden = false;
+      openBtn.setAttribute('aria-expanded', 'true');
+      if (typeof value === 'string') input.value = value;
+      input.focus();
+      input.select();
+      query();
+    };
+    const close = (refocus) => {
+      if (!isOpen()) return;
+      box.hidden = true;
+      openBtn.setAttribute('aria-expanded', 'false');
+      if (refocus) openBtn.focus();
+    };
+
+    openBtn.addEventListener('click', () => open());
+    // Warm the worker up as soon as someone heads for the lens.
+    openBtn.addEventListener('pointerenter', start, { once: true });
+    openBtn.addEventListener('focus', start, { once: true });
+    input.addEventListener('input', query);
+
+    const links = () => Array.from(list.querySelectorAll('a'));
+    box.addEventListener('keydown', (e) => {
+      const all = links(), at = all.indexOf(document.activeElement);
+      if (e.key === 'Escape') { e.preventDefault(); close(true); }
+      else if (e.key === 'Enter' && e.target === input && all.length) { e.preventDefault(); all[0].click(); }
+      else if (e.key === 'ArrowDown' && all.length) { e.preventDefault(); all[Math.min(at + 1, all.length - 1)].focus(); }
+      else if (e.key === 'ArrowUp' && at >= 0) { e.preventDefault(); (at === 0 ? input : all[at - 1]).focus(); }
+    });
+    list.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) close(false); });
+    document.addEventListener('pointerdown', (e) => { if (isOpen() && !search.contains(e.target)) close(false); });
+    search.addEventListener('focusout', (e) => { if (e.relatedTarget && !search.contains(e.relatedTarget)) close(false); });
+
+    // The docs' shortcuts: f, s or / opens search, wherever the focus isn't already typing.
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || isOpen()) return;
+      if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
+      if (e.key === 'f' || e.key === 's' || e.key === '/') { e.preventDefault(); open(); }
+    });
+
+    // Shared search links (the docs' search.share): ?q=words opens the search on them.
+    const params = new URLSearchParams(location.search);
+    if (params.has('q')) {
+      open(params.get('q'));
+      params.delete('q');
+      history.replaceState(history.state, '', location.pathname + (params.size ? '?' + params : '') + location.hash);
+    }
+  }
+
   /* ---------- Language picker (the inline scripts pick the stored or OS language on load) ---------- */
   // The other language has different heights, so a reload restoring the same pixel offset lands
   // elsewhere. Remember the section on screen and how far into it the reader is instead.

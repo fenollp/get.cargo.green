@@ -1474,36 +1474,56 @@
 
 
 <h1 id="alternatives">Alternatives<a class="headerlink" href="#alternatives" title="Permanent link">&para;</a></h1>
-<p>In no particular order:
-* <strong>ipetkov</strong>'s <code>crane</code>: <a href="https://github.com/ipetkov/crane">A Nix library for building cargo projects. Never build twice thanks to incremental artifact caching.</a>
-  * <a href="https://crane.dev/">crane.dev</a>
-  * <code>=&gt;</code> Very complete! Relies on <code>nix</code> tools and language.
-* <strong>Mozilla</strong>'s <code>sccache</code>: <a href="https://github.com/mozilla/sccache">sccache - Shared Compilation Cache</a>
-  * <a href="https://doc.rust-lang.org/cargo/reference/build-cache.html#shared-cache">Cargo Book ~ Build cache ~ Shared cache</a>
-  * <a href="https://github.com/mozilla/sccache/tree/5d52f91da50fee9b48fa5f6db1f19bc149a7a0f2#known-caveats"><code>sccache</code>'s Known Caveats</a>
-  * <code>=&gt;</code> Relies on everyone having the same paths and doesn't cache all crate types.
-* <strong>garentyler</strong>'s <code>distrustc</code>: <a href="https://github.com/garentyler/distrustc">A Rust-compatible distcc implementation</a>
-  * <a href="https://linux.die.net/man/1/distcc"><code>distcc</code>'s manpage</a>
-* <strong>LukeMathWalker</strong>'s <code>cargo-chef</code>: <a href="https://github.com/LukeMathWalker/cargo-chef">A cargo-subcommand to speed up Rust Docker builds using Docker layer caching.</a>
-  * <a href="https://www.lpalmieri.com/posts/fast-rust-docker-builds/">5x Faster Rust Docker Builds with cargo-chef</a>
-  * <code>=&gt;</code> Relies on everyone having the same paths + cache isn't crate-granular.
-* <strong>Bazel</strong>'s <code>rules_rust</code>: <a href="https://bazelbuild.github.io/rules_rust/">Rules Rust</a>
-  * <a href="https://www.tweag.io/blog/2023-07-27-building-rust-workspace-with-bazel/">Building a Rust workspace with Bazel</a>
-  * <a href="https://github.com/bazelbuild/rules_rust">Rust rules for Bazel</a>
-  * <code>=&gt;</code> Replaces <code>cargo</code> with <code>bazel</code>.
-* <strong>sgeisler</strong>'s <code>cargo-remote</code>: <a href="https://github.com/sgeisler/cargo-remote">cargo subcommand to compile rust projects remotely</a>
-  * <a href="https://www.reddit.com/r/rust/comments/im7bb1/building_on_a_remote_server/">Building on a remote server</a>
-  * <code>=&gt;</code> Uses <code>rsync</code> and <code>ssh</code>; <em>seems unmaintained</em>.
-* <strong>Swatinem</strong>'s <code>rust-cache</code>: <a href="https://github.com/Swatinem/rust-cache">A GitHub Action that implements smart caching for rust/cargo projects</a>
-  * <code>=&gt;</code> A GitHub Action.
-* <strong>cross-rs</strong>'s <code>cargo-cross</code>: <a href="https://github.com/cross-rs/cross">“Zero setup” cross compilation and “cross testing” of Rust crates</a>
-  * Look at all these (compilation + testing) <a href="https://github.com/cross-rs/cross#supported-targets">Supported targets</a>!
-  * Remote building and caching with <a href="https://github.com/cross-rs/cross/blob/main/docs/remote.md#data-volumes">Data Volumes</a>
-  * <code>=&gt;</code> <em>seldomly</em> maintained but a lifesaver for cross compilation.
-See also this article on what <code>cargo-green</code> does (perfect layering):
-* <a href="https://hackmd.io/@kobzol/S17NS71bh">Better support of Docker layer caching in Cargo</a>
-  * <a href="https://www.reddit.com/r/rust/comments/126xeyx/exploring_the_problem_of_faster_cargo_docker/">Exploring the problem of faster Cargo Docker builds</a>
-  * <a href="https://www.reddit.com/r/rust/comments/126whnc/better_support_of_docker_layer_caching_in_cargo/">Another reddit discussion</a></p>
+<p>In no particular order:</p>
+<ul>
+<li><strong>ipetkov</strong>'s <code>crane</code>: <a href="https://github.com/ipetkov/crane">A Nix library for building cargo projects. Never build twice thanks to incremental artifact caching.</a><ul>
+<li><a href="https://crane.dev/">crane.dev</a></li>
+<li><code>=&gt;</code> Very complete! Relies on <code>nix</code> tools and language.</li>
+</ul>
+</li>
+<li><strong>Mozilla</strong>'s <code>sccache</code>: <a href="https://github.com/mozilla/sccache">sccache - Shared Compilation Cache</a><ul>
+<li><a href="https://doc.rust-lang.org/cargo/reference/build-cache.html#shared-cache">Cargo Book ~ Build cache ~ Shared cache</a></li>
+<li><a href="https://github.com/mozilla/sccache/tree/5d52f91da50fee9b48fa5f6db1f19bc149a7a0f2#known-caveats"><code>sccache</code>'s Known Caveats</a></li>
+<li><code>=&gt;</code> Relies on everyone having the same paths and doesn't cache all crate types.</li>
+</ul>
+</li>
+<li><strong>garentyler</strong>'s <code>distrustc</code>: <a href="https://github.com/garentyler/distrustc">A Rust-compatible distcc implementation</a><ul>
+<li><a href="https://linux.die.net/man/1/distcc"><code>distcc</code>'s manpage</a></li>
+</ul>
+</li>
+<li><strong>LukeMathWalker</strong>'s <code>cargo-chef</code>: <a href="https://github.com/LukeMathWalker/cargo-chef">A cargo-subcommand to speed up Rust Docker builds using Docker layer caching.</a><ul>
+<li><a href="https://www.lpalmieri.com/posts/fast-rust-docker-builds/">5x Faster Rust Docker Builds with cargo-chef</a></li>
+<li><code>=&gt;</code> Relies on everyone having the same paths + cache isn't crate-granular.</li>
+</ul>
+</li>
+<li><strong>Bazel</strong>'s <code>rules_rust</code>: <a href="https://bazelbuild.github.io/rules_rust/">Rules Rust</a><ul>
+<li><a href="https://www.tweag.io/blog/2023-07-27-building-rust-workspace-with-bazel/">Building a Rust workspace with Bazel</a></li>
+<li><a href="https://github.com/bazelbuild/rules_rust">Rust rules for Bazel</a></li>
+<li><code>=&gt;</code> Replaces <code>cargo</code> with <code>bazel</code>.</li>
+</ul>
+</li>
+<li><strong>sgeisler</strong>'s <code>cargo-remote</code>: <a href="https://github.com/sgeisler/cargo-remote">cargo subcommand to compile rust projects remotely</a><ul>
+<li><a href="https://www.reddit.com/r/rust/comments/im7bb1/building_on_a_remote_server/">Building on a remote server</a></li>
+<li><code>=&gt;</code> Uses <code>rsync</code> and <code>ssh</code>; <em>seems unmaintained</em>.</li>
+</ul>
+</li>
+<li><strong>Swatinem</strong>'s <code>rust-cache</code>: <a href="https://github.com/Swatinem/rust-cache">A GitHub Action that implements smart caching for rust/cargo projects</a><ul>
+<li><code>=&gt;</code> A GitHub Action.</li>
+</ul>
+</li>
+<li><strong>cross-rs</strong>'s <code>cargo-cross</code>: <a href="https://github.com/cross-rs/cross">“Zero setup” cross compilation and “cross testing” of Rust crates</a><ul>
+<li>Look at all these (compilation + testing) <a href="https://github.com/cross-rs/cross#supported-targets">Supported targets</a>!</li>
+<li>Remote building and caching with <a href="https://github.com/cross-rs/cross/blob/main/docs/remote.md#data-volumes">Data Volumes</a></li>
+<li><code>=&gt;</code> <em>seldomly</em> maintained but a lifesaver for cross compilation.
+See also this article on what <code>cargo-green</code> does (perfect layering):</li>
+</ul>
+</li>
+<li><a href="https://hackmd.io/@kobzol/S17NS71bh">Better support of Docker layer caching in Cargo</a><ul>
+<li><a href="https://www.reddit.com/r/rust/comments/126xeyx/exploring_the_problem_of_faster_cargo_docker/">Exploring the problem of faster Cargo Docker builds</a></li>
+<li><a href="https://www.reddit.com/r/rust/comments/126whnc/better_support_of_docker_layer_caching_in_cargo/">Another reddit discussion</a></li>
+</ul>
+</li>
+</ul>
 <h2 id="origins">Origins<a class="headerlink" href="#origins" title="Permanent link">&para;</a></h2>
 <ul>
 <li>PoC originally written in Bash: https://github.com/fenollp/buildxargs/blob/buildx/tryin.sh</li>
@@ -1601,7 +1621,7 @@ See also this article on what <code>cargo-green</code> does (perfect layering):
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "navigation.tracking", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.tabs.link"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.instant.prefetch", "navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "navigation.tracking", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.tabs.link"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>

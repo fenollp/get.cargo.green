@@ -46,6 +46,8 @@ theme:
         icon: material/weather-night
         name: Switch to dark theme
   features:
+    - navigation.instant            # pages swap in without a full reload (green.js follows along)
+    - navigation.instant.prefetch   # and start loading on hover
     - navigation.tabs
     - navigation.sections
     - navigation.top

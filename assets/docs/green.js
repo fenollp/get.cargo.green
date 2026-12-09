@@ -11,3 +11,15 @@ new MutationObserver(() => {
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 }
+
+/* With instant loading, Material swaps the page's content but keeps the header, so the header's
+   section links (partials/header.html) learn which one is current from the new page's side nav:
+   its top-level items are the same sections, in the same order. */
+document$.subscribe(() => {
+  const items = [...document.querySelectorAll('.md-nav--primary > .md-nav__list > .md-nav__item')];
+  const current = items.findIndex(li => li.classList.contains('md-nav__item--active'));
+  document.querySelectorAll('.md-header .gh-link').forEach((a, i) => {
+    a.classList.toggle('gh-link--active', i === current);
+    if (i === current) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+  });
+});

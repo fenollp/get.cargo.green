@@ -1928,42 +1928,44 @@
 </code></pre></div></p>
 <h3 id="cargogreen_runner"><code>$CARGOGREEN_RUNNER</code><a class="headerlink" href="#cargogreen_runner" title="Permanent link">&para;</a></h3>
 <p>Pick which executor to use: <code>"docker"</code> (default), <code>"podman"</code> or <code>"none"</code>.</p>
-<p>The <a href="https://docs.docker.com/engine/reference/commandline/cli/#environment-variables">runner gets forwarded these environment variables</a>:
-* <code>$BUILDKIT_COLORS</code>
-* <a href="https://docs.docker.com/build/building/variables/#buildkit_host"><code>$BUILDKIT_HOST</code></a>
-* <code>$BUILDKIT_PROGRESS</code>
-* <code>$BUILDKIT_TTY_LOG_LINES</code>
-* <code>$BUILDX_BAKE_GIT_AUTH_HEADER</code>
-* <code>$BUILDX_BAKE_GIT_AUTH_TOKEN</code>
-* <code>$BUILDX_BAKE_GIT_SSH</code>
-* <a href="https://docs.docker.com/build/building/variables/#buildx_builder"><code>$BUILDX_BUILDER</code></a>
-* <a href="https://docs.docker.com/build/buildkit/#getting-started"><code>$DOCKER_BUILDKIT</code></a>
-* <code>$BUILDX_CONFIG</code>
-* <code>$BUILDX_CPU_PROFILE</code>
-* <code>$BUILDX_EXPERIMENTAL</code>
-* <code>$BUILDX_GIT_CHECK_DIRTY</code>
-* <code>$BUILDX_GIT_INFO</code>
-* <code>$BUILDX_GIT_LABELS</code>
-* <code>$BUILDX_MEM_PROFILE</code>
-* <code>$BUILDX_METADATA_PROVENANCE</code>
-* <code>$BUILDX_METADATA_WARNINGS</code>
-* <code>$BUILDX_NO_DEFAULT_ATTESTATIONS</code>
-* <code>$BUILDX_NO_DEFAULT_LOAD</code>
-* <code>$DOCKER_API_VERSION</code>
-* <code>$DOCKER_CERT_PATH</code>
-* <code>$DOCKER_CONFIG</code>
-* <code>$DOCKER_CONTENT_TRUST</code>
-* <code>$DOCKER_CONTENT_TRUST_SERVER</code>
-* <a href="https://docs.docker.com/reference/cli/docker/#environment-variables"><code>$DOCKER_CONTEXT</code></a>
-* <code>$DOCKER_DEFAULT_PLATFORM</code>
-* <code>$DOCKER_HIDE_LEGACY_COMMANDS</code>
-* <a href="https://docs.docker.com/engine/security/protect-access/"><code>$DOCKER_HOST</code></a>
-* <code>$DOCKER_TLS</code>
-* <code>$DOCKER_TLS_VERIFY</code>
-* <code>$EXPERIMENTAL_BUILDKIT_SOURCE_POLICY</code>
-* <code>$HTTP_PROXY</code>
-* <code>$HTTPS_PROXY</code>
-* <code>$NO_PROXY</code></p>
+<p>The <a href="https://docs.docker.com/engine/reference/commandline/cli/#environment-variables">runner gets forwarded these environment variables</a>:</p>
+<ul>
+<li><code>$BUILDKIT_COLORS</code></li>
+<li><a href="https://docs.docker.com/build/building/variables/#buildkit_host"><code>$BUILDKIT_HOST</code></a></li>
+<li><code>$BUILDKIT_PROGRESS</code></li>
+<li><code>$BUILDKIT_TTY_LOG_LINES</code></li>
+<li><code>$BUILDX_BAKE_GIT_AUTH_HEADER</code></li>
+<li><code>$BUILDX_BAKE_GIT_AUTH_TOKEN</code></li>
+<li><code>$BUILDX_BAKE_GIT_SSH</code></li>
+<li><a href="https://docs.docker.com/build/building/variables/#buildx_builder"><code>$BUILDX_BUILDER</code></a></li>
+<li><a href="https://docs.docker.com/build/buildkit/#getting-started"><code>$DOCKER_BUILDKIT</code></a></li>
+<li><code>$BUILDX_CONFIG</code></li>
+<li><code>$BUILDX_CPU_PROFILE</code></li>
+<li><code>$BUILDX_EXPERIMENTAL</code></li>
+<li><code>$BUILDX_GIT_CHECK_DIRTY</code></li>
+<li><code>$BUILDX_GIT_INFO</code></li>
+<li><code>$BUILDX_GIT_LABELS</code></li>
+<li><code>$BUILDX_MEM_PROFILE</code></li>
+<li><code>$BUILDX_METADATA_PROVENANCE</code></li>
+<li><code>$BUILDX_METADATA_WARNINGS</code></li>
+<li><code>$BUILDX_NO_DEFAULT_ATTESTATIONS</code></li>
+<li><code>$BUILDX_NO_DEFAULT_LOAD</code></li>
+<li><code>$DOCKER_API_VERSION</code></li>
+<li><code>$DOCKER_CERT_PATH</code></li>
+<li><code>$DOCKER_CONFIG</code></li>
+<li><code>$DOCKER_CONTENT_TRUST</code></li>
+<li><code>$DOCKER_CONTENT_TRUST_SERVER</code></li>
+<li><a href="https://docs.docker.com/reference/cli/docker/#environment-variables"><code>$DOCKER_CONTEXT</code></a></li>
+<li><code>$DOCKER_DEFAULT_PLATFORM</code></li>
+<li><code>$DOCKER_HIDE_LEGACY_COMMANDS</code></li>
+<li><a href="https://docs.docker.com/engine/security/protect-access/"><code>$DOCKER_HOST</code></a></li>
+<li><code>$DOCKER_TLS</code></li>
+<li><code>$DOCKER_TLS_VERIFY</code></li>
+<li><code>$EXPERIMENTAL_BUILDKIT_SOURCE_POLICY</code></li>
+<li><code>$HTTP_PROXY</code></li>
+<li><code>$HTTPS_PROXY</code></li>
+<li><code>$NO_PROXY</code></li>
+</ul>
 <p>When runner is set to <code>none</code> the above runner-specific environment variables are ineffective and they are ignored.
 Except for those picking where builds run, which then make for an error rather than a silently local build:
 <code>$BUILDKIT_HOST</code>, <code>$BUILDX_BUILDER</code>, <code>$CONTAINER_CONNECTION</code>, <code>$CONTAINER_HOST</code>, <code>$DOCKER_CONTEXT</code> and <code>$DOCKER_HOST</code>.</p>
@@ -2002,26 +2004,34 @@ Except for those picking where builds run, which then make for an error rather t
 </tbody>
 </table>
 <p><strong>The managed builder</strong></p>
-<p><code>cargo green</code> takes care of this builder so that you don't have to:
-* it is created when missing, with the <a href="https://docs.docker.com/build/builders/drivers/docker-container/"><code>docker-container</code> driver</a> running <code>$CARGOGREEN_BUILDER_IMAGE</code> (which defaults to the latest <code>moby/buildkit</code> image)
-* it is re-created when it does not run <code>$CARGOGREEN_BUILDER_IMAGE</code>, when it runs a BuildKit older than the latest release <code>cargo green</code> knows of, or when it points at another endpoint than its daemon's (e.g. not at the connection pool, see below). Re-creating first tries to keep the builder's state (its build cache), with <code>docker buildx rm --keep-state</code>.</p>
-<p>Where it runs depends on which daemon is configured, checked in this order:
-1. <a href="https://docs.docker.com/build/building/variables/#buildkit_host"><code>$BUILDKIT_HOST</code></a> (e.g. <code>ssh://host</code>, <code>tcp://host:1234</code>, <code>unix:///run/buildkit/buildkitd.sock</code>): builds go straight to that BuildKit daemon, through a <a href="https://docs.docker.com/build/builders/drivers/remote/"><code>remote</code> driver</a> builder named <code>"supergreen-buildkit-&lt;address&gt;"</code>. No container gets created there, so <code>$CARGOGREEN_BUILDER_IMAGE</code> cannot apply, and re-creating that builder does not upgrade the daemon.
-1. <a href="https://docs.docker.com/reference/cli/docker/#environment-variables"><code>$DOCKER_HOST</code></a> (e.g. <code>ssh://host</code>, <code>tcp://host:2376</code>, <code>unix:///run/user/1000/docker.sock</code>): the builder's container runs on that docker daemon, and is named after its address (e.g. <code>"supergreen-&lt;host&gt;"</code>). The default <code>unix:///var/run/docker.sock</code> counts as local (the builder is then just <code>"supergreen"</code>).
-1. A <a href="https://docs.docker.com/engine/manage-resources/contexts/">docker context</a>, from <a href="https://docs.docker.com/reference/cli/docker/#environment-variables"><code>$DOCKER_CONTEXT</code></a> or <code>docker context use</code>, whose daemon is on an <code>ssh://</code> or <code>tcp://</code> host: this is the same as setting <code>$DOCKER_HOST</code> to that address (along with the context's TLS settings).
-1. Otherwise: the builder runs on the local docker daemon and is named <code>"supergreen"</code>.</p>
+<p><code>cargo green</code> takes care of this builder so that you don't have to:</p>
+<ul>
+<li>it is created when missing, with the <a href="https://docs.docker.com/build/builders/drivers/docker-container/"><code>docker-container</code> driver</a> running <code>$CARGOGREEN_BUILDER_IMAGE</code> (which defaults to the latest <code>moby/buildkit</code> image)</li>
+<li>it is re-created when it does not run <code>$CARGOGREEN_BUILDER_IMAGE</code>, when it runs a BuildKit older than the latest release <code>cargo green</code> knows of, or when it points at another endpoint than its daemon's (e.g. not at the connection pool, see below). Re-creating first tries to keep the builder's state (its build cache), with <code>docker buildx rm --keep-state</code>.</li>
+</ul>
+<p>Where it runs depends on which daemon is configured, checked in this order:</p>
+<ol>
+<li><a href="https://docs.docker.com/build/building/variables/#buildkit_host"><code>$BUILDKIT_HOST</code></a> (e.g. <code>ssh://host</code>, <code>tcp://host:1234</code>, <code>unix:///run/buildkit/buildkitd.sock</code>): builds go straight to that BuildKit daemon, through a <a href="https://docs.docker.com/build/builders/drivers/remote/"><code>remote</code> driver</a> builder named <code>"supergreen-buildkit-&lt;address&gt;"</code>. No container gets created there, so <code>$CARGOGREEN_BUILDER_IMAGE</code> cannot apply, and re-creating that builder does not upgrade the daemon.</li>
+<li><a href="https://docs.docker.com/reference/cli/docker/#environment-variables"><code>$DOCKER_HOST</code></a> (e.g. <code>ssh://host</code>, <code>tcp://host:2376</code>, <code>unix:///run/user/1000/docker.sock</code>): the builder's container runs on that docker daemon, and is named after its address (e.g. <code>"supergreen-&lt;host&gt;"</code>). The default <code>unix:///var/run/docker.sock</code> counts as local (the builder is then just <code>"supergreen"</code>).</li>
+<li>A <a href="https://docs.docker.com/engine/manage-resources/contexts/">docker context</a>, from <a href="https://docs.docker.com/reference/cli/docker/#environment-variables"><code>$DOCKER_CONTEXT</code></a> or <code>docker context use</code>, whose daemon is on an <code>ssh://</code> or <code>tcp://</code> host: this is the same as setting <code>$DOCKER_HOST</code> to that address (along with the context's TLS settings).</li>
+<li>Otherwise: the builder runs on the local docker daemon and is named <code>"supergreen"</code>.</li>
+</ol>
 <p>Each daemon thus gets a builder of its own, and switching between daemons does not re-create builders back and forth.</p>
 <p><strong>Remote daemons and the connection pool</strong></p>
-<p>Builds talking to an <code>ssh://</code> or <code>tcp://</code> daemon open many connections: at least one per crate. With the <code>docker</code> runner, <code>cargo green</code> pools these so the whole build only pays for a few handshakes:
-* <code>ssh://</code> uses your <code>ssh</code> command and so your <code>~/.ssh/config</code> (aliases, <code>ProxyJump</code>, <code>IdentityFile</code>, ...). Use an <code>ssh-agent</code> (or a key without a passphrase): a few connections get opened, and each would prompt otherwise.
-* <code>$DOCKER_HOST=tcp://…</code> reads <a href="https://docs.docker.com/reference/cli/docker/#environment-variables"><code>$DOCKER_TLS_VERIFY</code></a> and <a href="https://docs.docker.com/reference/cli/docker/#environment-variables"><code>$DOCKER_CERT_PATH</code></a> the way <code>docker</code> does (<a href="https://docs.docker.com/reference/cli/docker/#environment-variables"><code>$DOCKER_TLS</code></a> alone, ie. without verification, is unsupported). See <a href="https://docs.docker.com/engine/security/protect-access/#use-tls-https-to-protect-the-docker-daemon-socket">protecting the daemon socket with TLS</a>. <code>$BUILDKIT_HOST=tcp://…</code> reads <a href="#cargogreen_buildkit_tlsdir"><code>$CARGOGREEN_BUILDKIT_TLSDIR</code></a>.
-* The pool is a local socket that only exists while <code>cargo green</code> runs. The managed builder points at it, so outside of <code>cargo green</code>, <code>docker buildx ls</code> shows that builder as erroring: this is expected.
-* Without a remote daemon (no <code>$DOCKER_HOST</code>, <code>$BUILDKIT_HOST</code> nor remote docker context), there is no pool: builds are local.</p>
+<p>Builds talking to an <code>ssh://</code> or <code>tcp://</code> daemon open many connections: at least one per crate. With the <code>docker</code> runner, <code>cargo green</code> pools these so the whole build only pays for a few handshakes:</p>
+<ul>
+<li><code>ssh://</code> uses your <code>ssh</code> command and so your <code>~/.ssh/config</code> (aliases, <code>ProxyJump</code>, <code>IdentityFile</code>, ...). Use an <code>ssh-agent</code> (or a key without a passphrase): a few connections get opened, and each would prompt otherwise.</li>
+<li><code>$DOCKER_HOST=tcp://…</code> reads <a href="https://docs.docker.com/reference/cli/docker/#environment-variables"><code>$DOCKER_TLS_VERIFY</code></a> and <a href="https://docs.docker.com/reference/cli/docker/#environment-variables"><code>$DOCKER_CERT_PATH</code></a> the way <code>docker</code> does (<a href="https://docs.docker.com/reference/cli/docker/#environment-variables"><code>$DOCKER_TLS</code></a> alone, ie. without verification, is unsupported). See <a href="https://docs.docker.com/engine/security/protect-access/#use-tls-https-to-protect-the-docker-daemon-socket">protecting the daemon socket with TLS</a>. <code>$BUILDKIT_HOST=tcp://…</code> reads <a href="#cargogreen_buildkit_tlsdir"><code>$CARGOGREEN_BUILDKIT_TLSDIR</code></a>.</li>
+<li>The pool is a local socket that only exists while <code>cargo green</code> runs. The managed builder points at it, so outside of <code>cargo green</code>, <code>docker buildx ls</code> shows that builder as erroring: this is expected.</li>
+<li>Without a remote daemon (no <code>$DOCKER_HOST</code>, <code>$BUILDKIT_HOST</code> nor remote docker context), there is no pool: builds are local.</li>
+</ul>
 <p>Remote podman (<a href="https://docs.podman.io/en/latest/markdown/podman.1.html#environment-variables"><code>$CONTAINER_HOST</code></a>, <a href="https://docs.podman.io/en/latest/markdown/podman.1.html#environment-variables"><code>$CONTAINER_CONNECTION</code></a>) is not supported yet: with the <code>podman</code> runner, builds run locally.</p>
 <p><strong>Picking your own builder</strong></p>
-<p>Set <code>$BUILDX_BUILDER</code> to the name of a builder you created to have builds run there. <code>cargo green</code> then never creates, re-creates nor upgrades it:
-* when it does not run <code>$CARGOGREEN_BUILDER_IMAGE</code>, that is an error
-* when its BuildKit is outdated, a warning shows how to re-create it yourself</p>
+<p>Set <code>$BUILDX_BUILDER</code> to the name of a builder you created to have builds run there. <code>cargo green</code> then never creates, re-creates nor upgrades it:</p>
+<ul>
+<li>when it does not run <code>$CARGOGREEN_BUILDER_IMAGE</code>, that is an error</li>
+<li>when its BuildKit is outdated, a warning shows how to re-create it yourself</li>
+</ul>
 <p><code>BUILDX_BUILDER=mine cargo green supergreen builder create</code> creates a builder set up like the managed one, with a data dir (so a build cache) of its own. Without <code>$BUILDX_BUILDER</code>, this creates the managed builder.</p>
 <p>For instance, to build on a remote docker daemon with a builder of your own:
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># once: create the builder on that daemon, and start it</span>
@@ -2029,28 +2039,36 @@ Except for those picking where builds run, which then make for an error rather t
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
 <a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="c1"># then, each time:</span>
 <a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="nv">DOCKER_HOST</span><span class="o">=</span>ssh://me@host<span class="w"> </span><span class="nv">BUILDX_BUILDER</span><span class="o">=</span>mine<span class="w"> </span>cargo<span class="w"> </span>green<span class="w"> </span>build
-</code></pre></div>
-* Without <code>--driver</code>, <code>docker buildx create … ssh://host</code> makes a <a href="https://docs.docker.com/build/builders/drivers/remote/"><code>remote</code> driver</a> builder: it expects a bare BuildKit daemon on <code>host</code>, and builds then fail with <code>context deadline exceeded</code> when there is none.
-* Without <code>--bootstrap</code>, a builder only gets its container (and its BuildKit version) once started: until then, <code>cargo green</code> cannot inspect it and its BuildKit shows as outdated. <code>docker buildx inspect --bootstrap mine</code> starts it.
-* Nothing gets (re-)created on the remote daemon for you, as noted above.</p>
-<p>Builds with your builder go through the connection pool (see above) when all of these hold:
-* <code>$DOCKER_HOST</code> (or a docker context) points at an <code>ssh://</code> or <code>tcp://</code> daemon, with the <code>docker</code> runner
-* your builder was created on that same daemon: the address it was created with (or the docker context it was created on) names the same user, host, port and socket path. These are compared by name, not resolved: <code>ssh://host</code> and <code>ssh://me@host</code> are told apart, and so are <code>tcp://localhost:2375</code> and <code>tcp://127.0.0.1:2375</code>, even when both reach the same daemon.
-* it uses the <code>docker-container</code> (or <code>docker</code>) driver</p>
+</code></pre></div></p>
+<ul>
+<li>Without <code>--driver</code>, <code>docker buildx create … ssh://host</code> makes a <a href="https://docs.docker.com/build/builders/drivers/remote/"><code>remote</code> driver</a> builder: it expects a bare BuildKit daemon on <code>host</code>, and builds then fail with <code>context deadline exceeded</code> when there is none.</li>
+<li>Without <code>--bootstrap</code>, a builder only gets its container (and its BuildKit version) once started: until then, <code>cargo green</code> cannot inspect it and its BuildKit shows as outdated. <code>docker buildx inspect --bootstrap mine</code> starts it.</li>
+<li>Nothing gets (re-)created on the remote daemon for you, as noted above.</li>
+</ul>
+<p>Builds with your builder go through the connection pool (see above) when all of these hold:</p>
+<ul>
+<li><code>$DOCKER_HOST</code> (or a docker context) points at an <code>ssh://</code> or <code>tcp://</code> daemon, with the <code>docker</code> runner</li>
+<li>your builder was created on that same daemon: the address it was created with (or the docker context it was created on) names the same user, host, port and socket path. These are compared by name, not resolved: <code>ssh://host</code> and <code>ssh://me@host</code> are told apart, and so are <code>tcp://localhost:2375</code> and <code>tcp://127.0.0.1:2375</code>, even when both reach the same daemon.</li>
+<li>it uses the <code>docker-container</code> (or <code>docker</code>) driver</li>
+</ul>
 <p>Otherwise your builder still works, but without pooling: each build opens its own connections. A warning says so when your builder is not on <code>$DOCKER_HOST</code>'s daemon, which includes a builder created with another name for that daemon. Better point <code>$DOCKER_HOST</code> at your builder's daemon anyway: <code>cargo green</code> also uses it to inspect your builder.</p>
 <p>How this works: buildx dials a builder at the address recorded when it was created, ignoring <code>$DOCKER_HOST</code>. So <code>cargo green</code> gives docker calls a private <code>$BUILDX_CONFIG</code>: a copy of buildx's state directory (<code>$BUILDX_CONFIG</code>, else <code>$DOCKER_CONFIG/buildx</code>) made of links to the real one, except for builders on the pooled daemon, whose copies point at the pool's socket. Your builders' definitions and their containers stay untouched (the pool reaches the same daemon), and that copy is removed when <code>cargo green</code> exits.</p>
 <p>With <code>$BUILDX_BUILDER=""</code>, the same applies to buildx's current builder, when <code>docker buildx install</code> made <code>docker build</code> use it.</p>
 <p><code>$BUILDKIT_HOST</code> only ever selects the managed builder: buildx does not read <code>$BUILDKIT_HOST</code>, so setting it along with a non-empty <code>$BUILDX_BUILDER</code> (even <code>"supergreen"</code>) is an error.</p>
 <p><strong>Other unsupported combinations</strong></p>
-<p>These are errors:
-* <code>$CARGOGREEN_BUILDER_IMAGE</code> with <code>$BUILDX_BUILDER=""</code> (no builder to run that image)
-* both <code>$BUILDKIT_HOST</code> and <code>$DOCKER_HOST</code> (a <code>remote</code> builder does not use <code>$DOCKER_HOST</code>)</p>
-<p>See also
-* <code>$DOCKER_HOST</code>, <code>$DOCKER_CONTEXT</code>, <code>$DOCKER_CONFIG</code>, <code>$DOCKER_TLS</code>, <code>$DOCKER_TLS_VERIFY</code>, <code>$DOCKER_CERT_PATH</code>: <a href="https://docs.docker.com/reference/cli/docker/#environment-variables">https://docs.docker.com/reference/cli/docker/#environment-variables</a>
-* Docker over TLS (<code>$DOCKER_TLS_VERIFY</code>, <code>$DOCKER_CERT_PATH</code>): <a href="https://docs.docker.com/engine/security/protect-access/#use-tls-https-to-protect-the-docker-daemon-socket">https://docs.docker.com/engine/security/protect-access/#use-tls-https-to-protect-the-docker-daemon-socket</a>
-* Docker contexts: <a href="https://docs.docker.com/engine/manage-resources/contexts/">https://docs.docker.com/engine/manage-resources/contexts/</a>
-* <code>$BUILDKIT_HOST</code>: <a href="https://docs.docker.com/build/building/variables/#buildkit_host">https://docs.docker.com/build/building/variables/#buildkit_host</a>
-* <code>$CONTAINER_HOST</code>, <code>$CONTAINER_CONNECTION</code>: <a href="https://docs.podman.io/en/latest/markdown/podman.1.html#environment-variables">https://docs.podman.io/en/latest/markdown/podman.1.html#environment-variables</a></p>
+<p>These are errors:</p>
+<ul>
+<li><code>$CARGOGREEN_BUILDER_IMAGE</code> with <code>$BUILDX_BUILDER=""</code> (no builder to run that image)</li>
+<li>both <code>$BUILDKIT_HOST</code> and <code>$DOCKER_HOST</code> (a <code>remote</code> builder does not use <code>$DOCKER_HOST</code>)</li>
+</ul>
+<p>See also</p>
+<ul>
+<li><code>$DOCKER_HOST</code>, <code>$DOCKER_CONTEXT</code>, <code>$DOCKER_CONFIG</code>, <code>$DOCKER_TLS</code>, <code>$DOCKER_TLS_VERIFY</code>, <code>$DOCKER_CERT_PATH</code>: <a href="https://docs.docker.com/reference/cli/docker/#environment-variables">https://docs.docker.com/reference/cli/docker/#environment-variables</a></li>
+<li>Docker over TLS (<code>$DOCKER_TLS_VERIFY</code>, <code>$DOCKER_CERT_PATH</code>): <a href="https://docs.docker.com/engine/security/protect-access/#use-tls-https-to-protect-the-docker-daemon-socket">https://docs.docker.com/engine/security/protect-access/#use-tls-https-to-protect-the-docker-daemon-socket</a></li>
+<li>Docker contexts: <a href="https://docs.docker.com/engine/manage-resources/contexts/">https://docs.docker.com/engine/manage-resources/contexts/</a></li>
+<li><code>$BUILDKIT_HOST</code>: <a href="https://docs.docker.com/build/building/variables/#buildkit_host">https://docs.docker.com/build/building/variables/#buildkit_host</a></li>
+<li><code>$CONTAINER_HOST</code>, <code>$CONTAINER_CONNECTION</code>: <a href="https://docs.podman.io/en/latest/markdown/podman.1.html#environment-variables">https://docs.podman.io/en/latest/markdown/podman.1.html#environment-variables</a></li>
+</ul>
 <h3 id="cargogreen_builder_image"><code>$CARGOGREEN_BUILDER_IMAGE</code><a class="headerlink" href="#cargogreen_builder_image" title="Permanent link">&para;</a></h3>
 <p>Sets which BuildKit builder version to use.</p>
 <p>See <a href="https://docs.docker.com/build/builders/">https://docs.docker.com/build/builders/</a></p>
@@ -2073,12 +2091,14 @@ Except for those picking where builds run, which then make for an error rather t
 <h3 id="cargogreen_registry_mirrors"><code>$CARGOGREEN_REGISTRY_MIRRORS</code><a class="headerlink" href="#cargogreen_registry_mirrors" title="Permanent link">&para;</a></h3>
 <p>Registry mirrors for Docker Hub (docker.io). Defaults to GCP &amp; AWS mirrors.</p>
 <p>See <a href="https://docs.docker.com/build/buildkit/configure/#registry-mirror">https://docs.docker.com/build/buildkit/configure/#registry-mirror</a></p>
-<p>Namely hosts with maybe a port and a path:
-* <code>dockerhub.timeweb.cloud</code>
-* <code>dockerhub1.beget.com</code>
-* <code>localhost:5000</code>
-* <code>mirror.gcr.io</code>
-* <code>public.ecr.aws/docker</code></p>
+<p>Namely hosts with maybe a port and a path:</p>
+<ul>
+<li><code>dockerhub.timeweb.cloud</code></li>
+<li><code>dockerhub1.beget.com</code></li>
+<li><code>localhost:5000</code></li>
+<li><code>mirror.gcr.io</code></li>
+<li><code>public.ecr.aws/docker</code></li>
+</ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">registry-mirrors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">"mirror.gcr.io"</span><span class="p">,</span><span class="w"> </span><span class="s2">"public.ecr.aws/docker"</span><span class="w"> </span><span class="p">]</span>
 </code></pre></div>
 <p><em>This environment variable takes precedence over any <code>Cargo.toml</code> settings:</em>
@@ -2088,9 +2108,11 @@ Except for those picking where builds run, which then make for an error rather t
 <h3 id="cargogreen_cache_images"><code>$CARGOGREEN_CACHE_IMAGES</code><a class="headerlink" href="#cargogreen_cache_images" title="Permanent link">&para;</a></h3>
 <p>Both read and write cached data to and from image registries</p>
 <p>Exactly a combination of [Cache::from_images] and [Cache::to_images].</p>
-<p>See
-* <code>type=registry</code> at <a href="https://docs.docker.com/build/cache/backends/">https://docs.docker.com/build/cache/backends/</a>
-* and <a href="https://docs.docker.com/build/cache/backends/registry/">https://docs.docker.com/build/cache/backends/registry/</a></p>
+<p>See</p>
+<ul>
+<li><code>type=registry</code> at <a href="https://docs.docker.com/build/cache/backends/">https://docs.docker.com/build/cache/backends/</a></li>
+<li>and <a href="https://docs.docker.com/build/cache/backends/registry/">https://docs.docker.com/build/cache/backends/registry/</a></li>
+</ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">cache-images</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">"docker-image://my.org/team/my-project"</span><span class="p">,</span><span class="w"> </span><span class="s2">"docker-image://some.org/global/cache"</span><span class="w"> </span><span class="p">]</span>
 </code></pre></div>
 <p><em>This environment variable takes precedence over any <code>Cargo.toml</code> settings:</em>
@@ -2127,9 +2149,11 @@ Except for those picking where builds run, which then make for an error rather t
 <p>On top of this, <a href="https://rustup.rs/">rustup</a> installs the toolchain.
 This toolchain is picked by your local Rust installation or through <code>cargo +toolchain ..</code>.</p>
 <p>If needing additional envs to be passed to rustc or build script, set them in the base image.</p>
-<p>See also:
-* <code>components</code>
-* <code>add</code></p>
+<p>See also:</p>
+<ul>
+<li><code>components</code></li>
+<li><code>add</code></li>
+</ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="n">base-image</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"docker-image://docker.io/library/debian:trixie-slim"</span>
 </code></pre></div>
 <p>For remote builds, make sure this image is accessible non-locally.
@@ -2146,8 +2170,10 @@ This toolchain is picked by your local Rust installation or through <code>cargo 
 <h3 id="cargogreen_set_envs"><code>$CARGOGREEN_SET_ENVS</code><a class="headerlink" href="#cargogreen_set_envs" title="Permanent link">&para;</a></h3>
 <p>Pass environment variables through to build runner.</p>
 <p>May be useful if a build script exported some vars that a package then reads.
-See also:
-* <code>packages</code></p>
+See also:</p>
+<ul>
+<li><code>packages</code></li>
+</ul>
 <p>See about <code>$GIT_AUTH_TOKEN</code>: <a href="https://docs.docker.com/build/building/secrets/#git-authentication-for-remote-contexts">https://docs.docker.com/build/building/secrets/#git-authentication-for-remote-contexts</a></p>
 <p>NOTE: this doesn't (yet) accumulate dependencies' set-envs values!
 Meaning only the top-level crate's setting is used, for all crates/dependencies.</p>
@@ -2190,13 +2216,17 @@ A grant covers both compiling the package and running its build script.</p>
 </code></pre></div></p>
 <h3 id="cargogreen_add_apt"><code>$CARGOGREEN_ADD_APT</code><a class="headerlink" href="#cargogreen_add_apt" title="Permanent link">&para;</a></h3>
 <p>Adds OS packages to the base image with <code>apt install</code>.</p>
-<p>Supported syntax:
-* <code>libssl-dev</code>
-* <code>libssl-dev(&gt;=3.5)</code>
-* <code>libssl-dev(=3.5.5-1~deb13u2)</code> <em>is the encouraged usage for better build cache hits</em></p>
-<p>See also:
-* <code>add.apk</code>
-* <code>base-image</code></p>
+<p>Supported syntax:</p>
+<ul>
+<li><code>libssl-dev</code></li>
+<li><code>libssl-dev(&gt;=3.5)</code></li>
+<li><code>libssl-dev(=3.5.5-1~deb13u2)</code> <em>is the encouraged usage for better build cache hits</em></li>
+</ul>
+<p>See also:</p>
+<ul>
+<li><code>add.apk</code></li>
+<li><code>base-image</code></li>
+</ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="k">[package.metadata.green]</span>
 <a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="n">add</span><span class="p">.</span><span class="n">apt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">"libpq-dev"</span><span class="p">,</span><span class="w"> </span><span class="s2">"pkg-config"</span><span class="w"> </span><span class="p">]</span>
 </code></pre></div>
@@ -2209,9 +2239,11 @@ A grant covers both compiling the package and running its build script.</p>
 </code></pre></div></p>
 <h3 id="cargogreen_add_apk"><code>$CARGOGREEN_ADD_APK</code><a class="headerlink" href="#cargogreen_add_apk" title="Permanent link">&para;</a></h3>
 <p>Adds OS packages to the base image with <code>apk add</code>.</p>
-<p>See also:
-* <code>add.apt</code>
-* <code>base-image</code></p>
+<p>See also:</p>
+<ul>
+<li><code>add.apt</code></li>
+<li><code>base-image</code></li>
+</ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="n">add</span><span class="p">.</span><span class="n">apk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">"libpq-dev"</span><span class="p">,</span><span class="w"> </span><span class="s2">"pkgconf"</span><span class="w"> </span><span class="p">]</span>
 </code></pre></div>
 <p><em>This environment variable takes precedence over any <code>Cargo.toml</code> settings:</em>
@@ -2225,63 +2257,67 @@ A grant covers both compiling the package and running its build script.</p>
 <p>A comma-separated list of names of features to activate.</p>
 <p>A name that does not match exactly is ignored, with a warning.</p>
 <ul>
-<li><code>bitrepro</code>:</li>
-<li>Make BuildKit's build cache bit-reproducible (as far as Containerfiles go):
-    RUNs <code>touch</code> what they wrote to <code>$SOURCE_DATE_EPOCH</code>, and <code>rm</code> logs &amp; caches.</li>
-<li>When disabled: rely on cache keys being made of contents (not mtimes) &amp; on
-    the TAR exporter rewriting results' timestamps.</li>
 <li>
-<p>Results are bit-reproducible either way.</p>
+<p><code>bitrepro</code>:</p>
+<ul>
+<li>Make BuildKit's build cache bit-reproducible (as far as Containerfiles go):
+  RUNs <code>touch</code> what they wrote to <code>$SOURCE_DATE_EPOCH</code>, and <code>rm</code> logs &amp; caches.</li>
+<li>When disabled: rely on cache keys being made of contents (not mtimes) &amp; on
+  the TAR exporter rewriting results' timestamps.</li>
+<li>Results are bit-reproducible either way.</li>
+</ul>
 </li>
 <li>
 <p><code>buildscriptsources</code>:</p>
-</li>
-<li>
-<p>Mounts build scripts' dependencies' sources so build scripts that
-    read a dependency's bundled files at execution time may find them
-    (eg. <a href="https://lib.rs/crates/protoc-bin-vendored">https://lib.rs/crates/protoc-bin-vendored</a> ships <code>protoc</code> binaries).</p>
+<ul>
+<li>Mounts build scripts' dependencies' sources so build scripts that
+  read a dependency's bundled files at execution time may find them
+  (eg. <a href="https://lib.rs/crates/protoc-bin-vendored">https://lib.rs/crates/protoc-bin-vendored</a> ships <code>protoc</code> binaries).</li>
+</ul>
 </li>
 <li>
 <p><code>cachebuildkit</code>:</p>
-</li>
+<ul>
 <li>Write BuildKit build cache to disk</li>
-<li>
-<p>Reuse it from disk</p>
+<li>Reuse it from disk</li>
+</ul>
 </li>
 <li>
 <p><code>finalpathcomments</code>:</p>
-</li>
+<ul>
 <li>Write final containerfile on every rustc call.</li>
 <li>Contains internal debugging structs: as commented TOML</li>
-<li>
-<p>Helps e.g. debug builds failing too early.</p>
+<li>Helps e.g. debug builds failing too early.</li>
+</ul>
 </li>
 <li>
 <p><code>finalpathnonprimary</code>:</p>
-</li>
+<ul>
 <li>Write final containerfile on every rustc call.</li>
 <li>Perfect format to share the file.</li>
-<li>
-<p>Helps e.g. debug builds failing too early.</p>
+<li>Helps e.g. debug builds failing too early.</li>
+</ul>
 </li>
 <li>
 <p><code>incremental</code>:</p>
-</li>
+<ul>
 <li>Also wrap incremental compilation.</li>
-<li>
-<p>See <a href="https://doc.rust-lang.org/cargo/reference/config.html#buildincremental">https://doc.rust-lang.org/cargo/reference/config.html#buildincremental</a></p>
+<li>See <a href="https://doc.rust-lang.org/cargo/reference/config.html#buildincremental">https://doc.rust-lang.org/cargo/reference/config.html#buildincremental</a></li>
+</ul>
 </li>
 <li>
 <p><code>repro</code>:</p>
-</li>
+<ul>
 <li>Try and test for builds hermeticity and reproducibility.</li>
-<li>
-<p>See <a href="https://docs.docker.com/reference/cli/docker/buildx/build/#no-cache-filter">https://docs.docker.com/reference/cli/docker/buildx/build/#no-cache-filter</a></p>
+<li>See <a href="https://docs.docker.com/reference/cli/docker/buildx/build/#no-cache-filter">https://docs.docker.com/reference/cli/docker/buildx/build/#no-cache-filter</a></li>
+</ul>
 </li>
 <li>
 <p><code>rerunswarn</code>:</p>
-</li>
+<ul>
 <li>Only warn instead of failing when steps that should be in cache are ran again (eg. after BuildKit's GC).</li>
+</ul>
+</li>
 </ul>
 <p><em>Use by setting this environment variable (no <code>Cargo.toml</code> setting):</em>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">CARGOGREEN_EXPERIMENT</span><span class="o">=</span><span class="s2">"finalpathnonprimary,repro"</span>
@@ -2394,7 +2430,7 @@ A grant covers both compiling the package and running its build script.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "navigation.tracking", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.tabs.link"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.instant.prefetch", "navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "navigation.tracking", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.tabs.link"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>

@@ -19,6 +19,7 @@ that command's reference from the Cargo Book, as is, at the tag recorded in docs
 
 from __future__ import annotations
 
+import html
 import json
 import os
 import re
@@ -28,6 +29,7 @@ import sys
 import tomllib
 import urllib.request
 from datetime import date
+from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -221,6 +223,7 @@ def readme_pages(readme: str) -> tuple[dict[str, list[tuple[str, str]]], dict[st
             warn(f"README section {title!r} is new: it gets its own page, /{page}/ (see SECTIONS)")
             REFERENCE.append(page)
         first = page not in pages
+        body = gfm_lists(body)
         pages.setdefault(page, []).append((title, body))
         if nav:
             titles[page] = nav
@@ -234,6 +237,50 @@ def readme_pages(readme: str) -> tuple[dict[str, list[tuple[str, str]]], dict[st
             if m:
                 anchors[github_slug(m.group(1))] = (page, github_slug(m.group(1)))
     return pages, anchors, titles
+
+
+LIST_ITEM = re.compile(r"^( *)(?:[*+-]|\d{1,9}[.)])[ \t]")
+
+
+def gfm_lists(text: str) -> str:
+    """Lists as GitHub reads them, written so Python-Markdown reads them the same:
+    - GitHub starts a list right under a paragraph; Python-Markdown needs a blank line first, or
+      the `* item` lines run on as text;
+    - GitHub nests an item indented by 2 or 3 spaces; Python-Markdown wants 4 per level, or the
+      sub-items flatten into their parent's text.
+    Code blocks are left alone."""
+    out: list[str] = []
+    stack: list[tuple[int, int]] = []     # (indent in the source, indent written) of the open items
+    fenced = after_blank = False
+    for line in text.splitlines():
+        if line.lstrip().startswith(("```", "~~~")):
+            fenced = not fenced
+            stack = [] if not line[0].isspace() else stack
+        elif not fenced:
+            indent = len(line) - len(line.lstrip(" "))
+            item = LIST_ITEM.match(line)
+            if item:
+                if out and out[-1].strip() and not stack:
+                    out.append("")
+                while stack and stack[-1][0] > indent:
+                    stack.pop()
+                if stack and stack[-1][0] == indent:
+                    written = stack.pop()[1]
+                elif stack:
+                    written = stack[-1][1] + 4
+                else:
+                    written = 0 if indent < 4 else indent
+                stack.append((indent, written))
+                line = " " * written + line[indent:]
+            elif line.strip() and stack:
+                if after_blank and not indent:
+                    stack = []        # a paragraph after the list
+                else:                 # an item's own text, moved along with its item
+                    owner = [w - i for i, w in stack if i < indent]
+                    line = " " * (indent + (owner[-1] if owner else 0)) + line[indent:]
+            after_blank = not line.strip()
+        out.append(line)
+    return "\n".join(out) + ("\n" if text.endswith("\n") else "")
 
 
 def rewrite_readme_links(text: str, page: str, anchors: dict[str, tuple[str, str]], commit: str) -> str:
@@ -449,6 +496,114 @@ def render(config: Path) -> Path:
     return WORK / "site"
 
 
+class Landing(HTMLParser):
+    """The landing page's English text, cut where its headings link to themselves (#problem,
+    #how, ...): one search entry per piece, the text above the first one being the page's own."""
+
+    SKIP = {"script", "style", "svg", "template", "button", "select"}
+    BLOCKS = {"p", "li", "dt", "dd", "h1", "h2", "h3", "h4", "summary", "pre", "td", "th", "div", "section", "details"}
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.entries = [{"location": "", "title": "", "text": []}]
+        self.skipping = 0
+        self.in_main = False
+        self.in_title = self.in_heading_link = False
+        self.in_pre = False
+        self.heading: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list) -> None:
+        a = dict(attrs)
+        if tag == "main" and a.get("id") == "main":
+            self.in_main = True
+        if tag == "title":
+            self.in_title = True
+        if not self.in_main:
+            return
+        if tag in self.SKIP or a.get("id") == "term" or "hidden" in a:
+            self.skipping += 1
+        elif self.skipping:
+            return
+        elif tag == "a" and "heading-link" in (a.get("class") or "").split() and a.get("href", "").startswith("#"):
+            self.entries.append({"location": a["href"], "title": "", "text": []})
+            self.in_heading_link, self.heading = True, []
+        elif tag in self.BLOCKS:
+            self.entries[-1]["text"].append("\n")
+            self.in_pre = self.in_pre or tag == "pre"
+        elif tag == "code":
+            self.entries[-1]["text"].append("<code>")
+
+    def handle_startendtag(self, tag: str, attrs: list) -> None:
+        if self.in_main and not self.skipping and tag == "br":
+            self.entries[-1]["text"].append(" ")
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "title":
+            self.in_title = False
+        if not self.in_main:
+            return
+        if tag == "main":
+            self.in_main = False
+        elif self.skipping:
+            if tag in self.SKIP or tag == "div":   # #term and [hidden] are divs; good enough for this page
+                self.skipping -= 1
+        elif tag == "a" and self.in_heading_link:
+            self.in_heading_link = False
+            self.entries[-1]["title"] = " ".join("".join(self.heading).split())
+        elif tag == "code":
+            self.entries[-1]["text"].append("</code>")
+        elif tag in self.BLOCKS:
+            self.entries[-1]["text"].append("\n")
+            self.in_pre = self.in_pre and tag != "pre"
+
+    def handle_data(self, data: str) -> None:
+        if self.in_title and not self.entries[0]["title"]:
+            self.entries[0]["title"] = " ".join(data.split())
+        if not self.in_main or self.skipping:
+            return
+        if self.in_heading_link:
+            self.heading.append(data)
+        else:
+            if self.in_pre:   # a code block's lines stay together, as one paragraph
+                data = data.replace("\n", "\0")
+            self.entries[-1]["text"].append(html.escape(data, quote=False))
+
+
+def landing_search(page: Path) -> list[dict[str, str]]:
+    """Search entries for the landing page (index.html, from ./build.py), in mkdocs' format."""
+    english = page.read_text(encoding="utf-8").split("<template", 1)[0]
+    parser = Landing()
+    parser.feed(english)
+    # The header's link to a section names it ("Enterprise"), often in words its heading doesn't use.
+    header = re.search(r'<header id="nav".*?</header>', english, re.S)
+    names = dict(reversed(re.findall(r'<a href="(#[\w-]+)"[^>]*>([^<]+)</a>', header.group(0) if header else "")))
+    docs = []
+    for entry in parser.entries:
+        name = names.get(entry["location"], "")
+        if name and name.lower() not in entry["title"].lower():
+            entry["text"].insert(0, html.escape(name, quote=False) + "\n")
+        paragraphs = ["".join(p.split()) and " ".join(p.split()) for p in "".join(entry["text"]).split("\n")]
+        text = " ".join(f"<p>{p}</p>" for p in paragraphs if p).replace("\0", "\n")
+        text = re.sub(r"<code>\s*</code>", "", text)
+        if entry["title"] and text:
+            docs.append({"location": entry["location"], "title": entry["title"], "text": text})
+    return docs
+
+
+def add_landing(site: Path) -> int:
+    """Index the landing page next to the docs, so that searching from any page finds both."""
+    page = ROOT / "index.html"
+    if not page.exists():
+        warn("no index.html to index: run `make` first, then `make docs`, or search won't find the landing page")
+        return 0
+    path = site / "search" / "search_index.json"
+    index = json.loads(path.read_text(encoding="utf-8"))
+    entries = landing_search(page)
+    index["docs"] = entries + index["docs"]
+    path.write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return len(entries)
+
+
 def redirect(to: str) -> str:
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -501,10 +656,12 @@ def build() -> None:
     lock = json.loads(LOCK.read_text(encoding="utf-8"))
     config, commands = compose(lock)
     site = render(config)
+    landing = add_landing(site)
     files = publish(site, lock)
     pages = sum(1 for f in files if f.endswith("index.html"))
     print(f"built {pages} docs pages ({len(commands)} commands) from supergreen@{lock['supergreen']['commit'][:10]}, "
-          f"cargo {lock['cargo']['tag']}: {len(files)} files listed in {PUBLISHED.relative_to(ROOT)}")
+          f"cargo {lock['cargo']['tag']}, and {landing} search entries for the landing page: "
+          f"{len(files)} files listed in {PUBLISHED.relative_to(ROOT)}")
 
 
 def main() -> None:
