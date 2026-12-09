@@ -2302,6 +2302,8 @@ A grant covers both compiling the package and running its build script.</p>
 <p><code>incremental</code>:</p>
 <ul>
 <li>Also wrap incremental compilation.</li>
+<li>When disabled: <code>$CARGO_INCREMENTAL</code> is set to <code>0</code>, as incremental compilation passes
+  <code>-Cincremental=&lt;random path&gt;</code>, making for different bits, busting cache.</li>
 <li>See <a href="https://doc.rust-lang.org/cargo/reference/config.html#buildincremental">https://doc.rust-lang.org/cargo/reference/config.html#buildincremental</a></li>
 </ul>
 </li>
@@ -2323,7 +2325,7 @@ A grant covers both compiling the package and running its build script.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">CARGOGREEN_EXPERIMENT</span><span class="o">=</span><span class="s2">"finalpathnonprimary,repro"</span>
 </code></pre></div></p>
 <div class="upstream">
-<p>This page is the <em>Configuration</em> section of <a href="https://github.com/fenollp/supergreen/blob/0aae0bcbd40522522ce24f9eb139043591e6943d/README.md#configuration">supergreen's README</a>.</p>
+<p>This page is the <em>Configuration</em> section of <a href="https://github.com/fenollp/supergreen/blob/0ef5ae35132c0b116ad0cff0c5975a81cbea2d1e/README.md#configuration">supergreen's README</a>.</p>
 </div>
 
 
