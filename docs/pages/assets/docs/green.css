@@ -514,3 +514,8 @@ html { font-size: 125%; }
 }
 .md-typeset .upstream a.edit:hover, .md-typeset .upstream a.edit:focus-visible { color: rgb(var(--g-moss-400)); }
 .md-typeset .upstream a.edit svg { width: 1.1em; height: 1.1em; }
+/* Material's edit button, on our own pages (overrides/partials/actions.html): the same pencil */
+.md-typeset .md-content__button.gh-edit { margin: .5em 0 0 .8em; padding: 0; color: rgb(var(--g-slate-500)); transition: color .15s ease; }
+.md-typeset .md-content__button.gh-edit:hover, .md-typeset .md-content__button.gh-edit:focus-visible { color: rgb(var(--g-moss-400)); }
+.md-typeset .md-content__button.gh-edit svg { width: .9rem; height: .9rem; }
+
