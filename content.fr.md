@@ -668,6 +668,11 @@ skip: Aller au contenu
 theme_label: Basculer entre thème clair et sombre
 theme_title: Changer de thème
 language: Langue
+search: Rechercher
+search_hint: Saisissez des mots pour chercher dans le site et sa documentation (en anglais)
+search_none: Aucun document trouvé
+search_one: 1 document trouvé
+search_many: # documents trouvés
 baseline: cargo install classique :
 restored: Restaurés
 hit_rate: Taux de succès

@@ -703,6 +703,11 @@ skip: Skip to content
 theme_label: Toggle light and dark theme
 theme_title: Toggle theme
 language: Language
+search: Search
+search_hint: Type to search the site and its docs
+search_none: No matching documents
+search_one: 1 matching document
+search_many: # matching documents
 baseline: plain cargo install:
 restored: Restored
 hit_rate: Hit rate

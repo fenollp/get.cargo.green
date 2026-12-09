@@ -284,6 +284,42 @@ def lang_select(ui: Block, lang: str) -> str:
             f'title="{html.escape(ui.get("language"), quote=True)}">{options}</select>')
 
 
+@functools.cache
+def search_worker() -> str:
+    """Material's search worker, as ./docs.py publishes it (its name carries a hash), or ""."""
+    found = sorted(p.relative_to(ROOT).as_posix() for p in (ASSETS / "javascripts" / "workers").glob("search.*.min.js"))
+    if len(found) > 1:
+        raise SystemExit(f"several search workers: {', '.join(found)}")
+    if not found:
+        print(bold("warning: no search worker in assets/javascripts/workers/: run `make docs` for the search button"),
+              file=sys.stderr)
+    return found[0] if found else ""
+
+
+def render_search(ui: Block) -> str:
+    """The docs' search, from the landing page: a lens that opens a field. app.js runs the docs'
+    own search worker over their index (search/search_index.json, which indexes this page too)."""
+    worker = search_worker()
+    if not worker:
+        return ""
+    attr = lambda key: html.escape(ui.get(key), quote=True)
+    return f"""<div id="search" class="search" data-worker="{worker}" data-index="search/search_index.json" data-none="{attr('search_none')}" data-one="{attr('search_one')}" data-many="{attr('search_many')}">
+          <button type="button" id="search-open" class="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 text-slate-300 transition hover:border-white/20 hover:text-white" aria-label="{attr('search')}" title="{attr('search')}" aria-expanded="false" aria-controls="search-box">
+            {icon('search', 'h-4 w-4')}
+          </button>
+          <div id="search-box" class="search-box" role="search" hidden>
+            <label class="search-field">
+              {icon('search', 'search-lens')}
+              <input id="search-input" type="search" placeholder="{attr('search')}" aria-label="{attr('search')}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-controls="search-results">
+            </label>
+            <div class="search-output">
+              <div id="search-meta" class="search-meta" aria-live="polite">{esc(ui.get('search_hint'))}</div>
+              <ol id="search-results" class="search-results"></ol>
+            </div>
+          </div>
+        </div>"""
+
+
 def render_nav(nav: Block, meta: Block, ui: Block, lang: str) -> str:
     links = "".join(
         f'<a href="{href}" class="text-[13.5px] font-medium text-slate-400 transition hover:text-white">'
@@ -307,6 +343,7 @@ def render_nav(nav: Block, meta: Block, ui: Block, lang: str) -> str:
         <button type="button" id="theme-toggle" class="theme-toggle flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 text-slate-300 transition hover:border-white/20 hover:text-white" aria-label="{html.escape(ui.get('theme_label'), quote=True)}" title="{html.escape(ui.get('theme_title'), quote=True)}">
           {icon('sun', 'i-sun h-4 w-4')}{icon('moon', 'i-moon h-4 w-4')}
         </button>
+        {render_search(ui)}
         {lang_select(ui, lang)}
         <a href="{meta.get('repo')}" class="hidden items-center gap-2 rounded-lg border border-white/10 px-3 py-1.5 text-[13px] font-medium text-slate-300 transition hover:border-white/20 hover:text-white sm:flex">
           {icon('github', 'h-4 w-4')} GitHub

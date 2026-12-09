@@ -206,6 +206,9 @@ body * { scrollbar-width: thin; scrollbar-color: rgb(var(--g-white) / .14) trans
   transition: border-color .15s cubic-bezier(.4, 0, .2, 1), color .15s cubic-bezier(.4, 0, .2, 1);
 }
 .md-header .gh-icon[hidden] { display: none; }
+/* Material shows the checked option's label as a block (.md-option:checked + label), which once
+   clicked would drop the flex centring: the icon jumped to the corner and the square resized. */
+.md-header .md-option:checked + .gh-icon:not([hidden]) { display: flex; }
 .md-header .gh-icon:hover { border-color: rgb(var(--g-white) / .2); color: rgb(var(--g-white)); }
 .md-header .gh-icon svg, .gh-github svg { width: 16px; height: 16px; stroke-width: 1.6; }
 @media screen and (min-width: 60em) { .md-header .gh-search-button { display: none; } }

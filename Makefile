@@ -8,7 +8,8 @@ all: Makefile content.md content.fr.md build.py assets/theme.css assets/app.js a
 	./build.py --out $(OUT)
 
 ## docs: render the docs pages (/build, /configuration, /guides/...) next to index.html; needs docker
-docs:
+##       (it indexes index.html for search, so it builds that first)
+docs: all
 	./docs.py build
 
 ## docs-fetch: refresh docs/upstream/ from supergreen's main and cargo's latest stable tag

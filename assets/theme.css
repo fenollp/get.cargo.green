@@ -195,3 +195,55 @@
   [data-theme="light"] .theme-toggle .i-sun { display: none; }
   .lang-select option { background-color: rgb(var(--page)); color: rgb(var(--c-slate-200)); }
 
+
+  /* ---------- Search: the docs' field (assets/docs/green.css), behind a lens ----------
+     The lens opens a 32px field that grows leftwards over the nav links, results below it. */
+  .search { position: relative; }
+  .search-box {
+    position: absolute; top: 0; right: 0; z-index: 50; width: min(560px, calc(100vw - 48px));
+  }
+  @media (max-width: 639px) {
+    .search-box { position: fixed; top: 16px; left: 16px; right: 16px; width: auto; }
+  }
+  .search-field {
+    display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px;
+    border: 1px solid rgb(52 211 153 / .35); border-radius: 8px 8px 0 0;
+    background: rgb(var(--c-ink-900)); color: rgb(var(--c-slate-300));
+  }
+  .search-lens { flex: none; width: 16px; height: 16px; }
+  .search-field input {
+    flex: 1; min-width: 0; height: 30px; background: transparent; outline: none;
+    font-size: 13px; font-weight: 500; color: rgb(var(--c-slate-200));
+  }
+  .search-field input::placeholder { color: rgb(var(--c-slate-400)); }
+  .search-field input::-webkit-search-cancel-button { cursor: pointer; }
+  .search-output {
+    max-height: min(70vh, 640px); overflow-y: auto; overscroll-behavior: contain;
+    scrollbar-width: thin; scrollbar-color: rgb(var(--c-white) / .14) transparent;
+    background: rgb(var(--c-ink-900)); border: 1px solid rgb(52 211 153 / .2); border-top: 0;
+    border-radius: 0 0 12px 12px; box-shadow: 0 24px 60px -30px rgb(0 0 0 / .9);
+  }
+  .search-meta {
+    padding: 10px 14px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px;
+    letter-spacing: .12em; text-transform: uppercase; color: rgb(var(--c-slate-500));
+  }
+  .search-results > li { border-top: 1px solid rgb(var(--c-white) / .06); }
+  .search-results a {
+    display: block; padding: 10px 14px 10px 38px; outline: none; transition: background-color .15s ease;
+  }
+  .search-results a:hover, .search-results a:focus-visible { background: rgb(52 211 153 / .06); }
+  .search-results a:focus-visible { box-shadow: inset 2px 0 0 rgb(var(--c-moss-400)); border-radius: 0; }
+  .search-results a + a { padding-top: 6px; }
+  .search-results .r-title {
+    display: block; font-family: "Instrument Sans", system-ui, sans-serif; font-size: 15px; font-weight: 600;
+    line-height: 1.35; color: rgb(var(--c-white));
+  }
+  .search-results .r-section .r-title { font-size: 13.5px; font-weight: 500; color: rgb(var(--c-slate-200)); }
+  .search-results .r-text {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+    margin-top: 2px; font-size: 12.5px; line-height: 1.6; color: rgb(var(--c-slate-400));
+  }
+  .search-results .r-text p { display: inline; }
+  .search-results .r-text p + p::before { content: " "; }
+  .search-results code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .92em; color: rgb(var(--c-slate-200)); }
+  .search-results mark { background: none; color: rgb(var(--c-moss-400)); }

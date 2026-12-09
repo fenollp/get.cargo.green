@@ -1407,25 +1407,33 @@
 
 
 <h1 id="crate-version-expressions">Crate version expressions<a class="headerlink" href="#crate-version-expressions" title="Permanent link">&para;</a></h1>
-<p>Entries under <code>[package.metadata.green.deps]</code> allow some per-dependency settings using <em>version expressions</em>. See also:
-* <a href="../configuration/#cargogreen_deps_network"><code>$CARGOGREEN_DEPS_NETWORK</code></a></p>
-<p>An expression as in <a href="https://doc.rust-lang.org/cargo/reference/pkgid-spec.html">package ID specs</a> is one of:
-* <code>name</code>: all versions of that crate
-* <code>name@version</code>: that version only, a partial one such as <code>1.4</code> being any <code>1.4.x</code>
-* <code>name:requirement</code>: the versions matching that <em>requirement</em></p>
-<p>Requirements are the same as <code>cargo</code>'s, as written in <a href="https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html#version-requirement-syntax"><code>[dependencies]</code></a>:
-* <code>name:&gt;=1.2</code>, <code>name:&lt;1.5</code> or <code>name:&gt;=1.2, &lt;1.5</code>: comparisons comma (<code>,</code>) separated, all of which must hold
-* <code>name:1.2.3</code>: <code>&gt;=1.2.3, &lt;2.0.0</code>
-* <code>name:0.1.5</code>: <code>&gt;=0.1.5, &lt;0.2.0</code>
-* <code>name:~1.2.3</code>: <code>&gt;=1.2.3, &lt;1.3.0</code>
-* Note that pre-releases only match requirements naming one, such as <code>name:&gt;=1.0.0-alpha</code></p>
-<p>Each set of versions has one spelling. For instance write:
-* <code>name@1.2.3</code>, not <code>name@=1.2.3</code> nor <code>name:=1.2.3</code>
-* <code>name@1.2</code>, not <code>name:~1.2</code> nor <code>name:1.2.*</code>
-* <code>name@1</code>, not <code>name:1</code>
-* <code>name:1.2</code>, not <code>name:^1.2.0</code>
-* <code>name:&gt;=0.11, &lt;1</code>, not <code>name:0, &gt;=0.11</code>
-* <code>name</code>, not <code>name:*</code> (the former also matches pre-releases)</p>
+<p>Entries under <code>[package.metadata.green.deps]</code> allow some per-dependency settings using <em>version expressions</em>. See also:</p>
+<ul>
+<li><a href="../configuration/#cargogreen_deps_network"><code>$CARGOGREEN_DEPS_NETWORK</code></a></li>
+</ul>
+<p>An expression as in <a href="https://doc.rust-lang.org/cargo/reference/pkgid-spec.html">package ID specs</a> is one of:</p>
+<ul>
+<li><code>name</code>: all versions of that crate</li>
+<li><code>name@version</code>: that version only, a partial one such as <code>1.4</code> being any <code>1.4.x</code></li>
+<li><code>name:requirement</code>: the versions matching that <em>requirement</em></li>
+</ul>
+<p>Requirements are the same as <code>cargo</code>'s, as written in <a href="https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html#version-requirement-syntax"><code>[dependencies]</code></a>:</p>
+<ul>
+<li><code>name:&gt;=1.2</code>, <code>name:&lt;1.5</code> or <code>name:&gt;=1.2, &lt;1.5</code>: comparisons comma (<code>,</code>) separated, all of which must hold</li>
+<li><code>name:1.2.3</code>: <code>&gt;=1.2.3, &lt;2.0.0</code></li>
+<li><code>name:0.1.5</code>: <code>&gt;=0.1.5, &lt;0.2.0</code></li>
+<li><code>name:~1.2.3</code>: <code>&gt;=1.2.3, &lt;1.3.0</code></li>
+<li>Note that pre-releases only match requirements naming one, such as <code>name:&gt;=1.0.0-alpha</code></li>
+</ul>
+<p>Each set of versions has one spelling. For instance write:</p>
+<ul>
+<li><code>name@1.2.3</code>, not <code>name@=1.2.3</code> nor <code>name:=1.2.3</code></li>
+<li><code>name@1.2</code>, not <code>name:~1.2</code> nor <code>name:1.2.*</code></li>
+<li><code>name@1</code>, not <code>name:1</code></li>
+<li><code>name:1.2</code>, not <code>name:^1.2.0</code></li>
+<li><code>name:&gt;=0.11, &lt;1</code>, not <code>name:0, &gt;=0.11</code></li>
+<li><code>name</code>, not <code>name:*</code> (the former also matches pre-releases)</li>
+</ul>
 <p>A setting for some version wins over the crate's versionless one.
 A setting for an <code>@</code>-specific version wins over a <code>:</code>-expression.
 Note that <code>:</code>-expressions must not overlap.
@@ -1541,7 +1549,7 @@ Make sure your <code>Cargo.lock</code> is up to date as <code>cargo green</code>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "navigation.tracking", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.tabs.link"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.instant.prefetch", "navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "navigation.tracking", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.tabs.link"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
